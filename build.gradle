@@ -1,0 +1,5 @@
+// Top-level build file. Plugin versions are pinned here so the Android Gradle
+// Plugin resolves the same way locally and on GitHub Actions.
+plugins {
+    id 'com.android.application' version '8.2.2' apply false
+}

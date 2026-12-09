@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the mini-app paper colour so the first frame does not flash white. -->
+    <color name="paper">#FAF8F4</color>
+    <color name="icon_background">#273B59</color>
+</resources>
