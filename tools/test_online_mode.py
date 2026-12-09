@@ -105,6 +105,11 @@ def main():
           "public void onCloseWindow(WebView window)" in java and "closePopup();" in java)
     check("popup closes when the flow returns to the app origin",
           'url.startsWith("https://progress-kim.github.io/")' in java)
+    check("windows opened inside the sign-in popup are not hosted (auth popup survives)",
+          "if (!main) {" in java and "return false;" in java
+          and "not ours to host" in java)
+    check("external link in a visible sign-in popup keeps the popup open",
+          "if (fromPopup && !popupShown) {" in java)
     back_body = java[java.index("public void onBackPressed()"):]
     check("back button closes the popup before using history",
           back_body.index("if (popupDialog != null)") < back_body.index("canGoBack()"))

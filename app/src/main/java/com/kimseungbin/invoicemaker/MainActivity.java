@@ -144,7 +144,7 @@ public class MainActivity extends Activity {
         target.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         target.setWebViewClient(new AppWebViewClient(mainFrame));
-        target.setWebChromeClient(new AppChromeClient());
+        target.setWebChromeClient(new AppChromeClient(mainFrame));
         target.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition,
@@ -273,7 +273,9 @@ public class MainActivity extends Activity {
         }
         // Anything else leaves the app: buymeacoffee.com, github.com, mailto:, tel: …
         openExternally(uri);
-        if (fromPopup) {
+        if (fromPopup && !popupShown) {
+            // window.open(external link): nothing was ever shown, so drop the empty popup.
+            // An already visible sign-in page stays up so the login is not interrupted.
             closePopup();
         }
         return true;
@@ -291,7 +293,7 @@ public class MainActivity extends Activity {
         if (h.startsWith("www.")) {
             h = h.substring(4);
         }
-        if (h.equals("progress-kim.github.io") || h.equals("github.io")) {
+        if (h.equals("progress-kim.github.io")) {
             return true;
         }
         return h.equals("google.com") || h.endsWith(".google.com")
@@ -299,9 +301,6 @@ public class MainActivity extends Activity {
                 || h.equals("googleapis.com") || h.endsWith(".googleapis.com")
                 || h.equals("googleusercontent.com") || h.endsWith(".googleusercontent.com")
                 || h.equals("firebaseapp.com") || h.endsWith(".firebaseapp.com")
-                || h.equals("firebaseio.com") || h.endsWith(".firebaseio.com")
-                || h.equals("web.app") || h.endsWith(".web.app")
-                || h.equals("gvt1.com") || h.endsWith(".gvt1.com")
                 || h.equals("google.co.kr") || h.endsWith(".google.co.kr");
     }
 
@@ -333,9 +332,20 @@ public class MainActivity extends Activity {
 
     private class AppChromeClient extends WebChromeClient {
 
+        private final boolean main;
+
+        AppChromeClient(boolean mainFrame) {
+            this.main = mainFrame;
+        }
+
         @Override
         public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture,
                                       Message resultMsg) {
+            if (!main) {
+                // A window opened from inside the sign-in popup (help, policy link…).
+                // It is not ours to host: let the page treat it as a blocked popup.
+                return false;
+            }
             if (resultMsg == null || !(resultMsg.obj instanceof WebView.WebViewTransport)) {
                 return false;
             }
