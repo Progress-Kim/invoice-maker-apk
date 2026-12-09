@@ -1780,7 +1780,7 @@ function applyKind(row, kind){
       priceEl.disabled = false;
       priceEl.placeholder = k === 'discount' ? '할인액' : '0';
     }
-    if (fxMini) fxMini.hidden = false;
+    if (fxMini) fxMini.hidden = (k === 'discount');
     if (k === 'discount' && qtyEl && !(num(qtyEl.value) > 0)) qtyEl.value = '1';
   }
   /* 서비스·할인 줄은 원화 금액으로만 다룬다 */
