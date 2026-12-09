@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- The app opens the online build (https://progress-kim.github.io/invoice-maker-web/)
+         with Google / e-mail sign-in and cloud sync. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- Android 9 and below: needed to write the exported PNG into the public Downloads folder.
          Android 10+ uses MediaStore and needs no permission. -->
     <uses-permission
