@@ -597,6 +597,30 @@ textarea.input{resize:vertical;min-height:66px;line-height:1.5;}
 .fx-rate input:focus{outline:0;}
 .fx-rate em{font-style:normal;color:var(--ink-3);font-size:10px;flex:0 0 auto;white-space:nowrap;}
 .fx-rate > span{flex:0 0 auto;white-space:nowrap;}
+.fx-add{display:flex;gap:6px;margin-top:6px;}
+.fx-add[hidden]{display:none;}
+.fx-add-sel{
+  flex:1 1 auto;min-width:0;border:1px dashed var(--line);background:var(--paper-2);
+  border-radius:8px;padding:5px 7px;font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--ink-3);-webkit-appearance:none;appearance:none;
+}
+.fx-add-sel:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 2px var(--navy-tint);}
+.fx-drop{
+  margin-left:auto;border:0;background:transparent;color:var(--navy-ink);opacity:.6;
+  font-size:12px;line-height:1;padding:0 0 0 5px;cursor:pointer;
+}
+.fx-cell.is-extra{grid-column:1 / -1;}
+.fx-cell.is-extra .fx-dot{margin-left:0;}
+.fx-cell.is-extra .fx-amt{text-align:right;}
+.fx-rates-extra:empty{display:none;}
+.cur-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:9px;}
+.cur-pick .input{font-size:12px;padding:7px 8px;}
+.cur-pick .f > span{font-size:11px;}
+.cur-ref{
+  display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:-.02em;
+}
+.cur-ref[hidden]{display:none;}
 .fx-note{margin:7px 0 0;font-size:10.5px;line-height:1.45;color:var(--ink-3);letter-spacing:-.01em;}
 .fx-note b{color:var(--ink-2);font-weight:700;}
 .fx-sum{margin-top:7px;font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:-.02em;}
@@ -1090,6 +1114,8 @@ body[data-tab="create"] .actionbar{display:flex;}
 .sl b{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
 .sl.grand{border-bottom:0;border-top:2px solid var(--ink);margin-top:3px;padding-top:5px;font-size:10.5px;font-weight:800;color:var(--ink);}
 .sl.grand b{font-size:13.5px;font-weight:700;}
+.sheet-cur{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:5px;font-family:var(--mono);font-size:8.5px;color:var(--ink-3);letter-spacing:-.01em;}
+.sheet-cur b{font-weight:700;color:var(--ink-2);}
 
 .sheet-memo{margin-top:12px;border-top:1px dotted var(--line-2);padding-top:7px;}
 .sheet-memo .memo-label{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--ink-3);margin-bottom:3px;}
@@ -1595,13 +1621,13 @@ body[data-tab="create"] .toast{bottom:calc(102px + env(safe-area-inset-bottom));
     <section class="block" id="fxBlock">
       <div class="block-head">
         <span class="block-no">04</span><h2 data-i18n="block.fx">환율 · 환산</h2>
-        <span class="aside">KRW · USD · RMB</span>
+        <span class="aside">KRW · USD · CNY · +8</span>
         <button type="button" class="fx-fold" id="btnFxFold" aria-expanded="true" aria-controls="fxBody" aria-label="환율 환산 접기" data-i18n-aria="fx.foldAria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
         </button>
       </div>
       <div class="fx-body" id="fxBody">
-        <div class="fx-board">
+        <div class="fx-board" id="fxBoard">
           <label class="fx-cell" data-cur="KRW">
             <span class="fx-code">KRW <em class="krw-word">원</em><b class="fx-dot" data-role="anchor" hidden data-i18n="fx.anchor">기준</b></span>
             <span class="fx-amt-wrap"><input class="fx-amt" id="fxKrwIn" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="원화 금액" data-i18n-aria="fx.aria.krw"><em data-i18n="cur.krw">원</em></span>
@@ -1610,16 +1636,20 @@ body[data-tab="create"] .toast{bottom:calc(102px + env(safe-area-inset-bottom));
             <span class="fx-code">USD <em>$</em><b class="fx-dot" data-role="anchor" hidden data-i18n="fx.anchor">기준</b></span>
             <span class="fx-amt-wrap"><input class="fx-amt" id="fxUsdIn" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="달러 금액" data-i18n-aria="fx.aria.usd"><em>$</em></span>
           </label>
-          <label class="fx-cell" data-cur="RMB">
-            <span class="fx-code">RMB <em>¥</em><b class="fx-dot" data-role="anchor" hidden data-i18n="fx.anchor">기준</b></span>
+          <label class="fx-cell" data-cur="CNY">
+            <span class="fx-code">CNY <em>¥</em><b class="fx-dot" data-role="anchor" hidden data-i18n="fx.anchor">기준</b></span>
             <span class="fx-amt-wrap"><input class="fx-amt" id="fxRmbIn" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="위안 금액" data-i18n-aria="fx.aria.rmb"><em>¥</em></span>
           </label>
+        </div>
+        <div class="fx-add">
+          <select class="fx-add-sel" id="fxAddSel" aria-label="환산할 통화 추가" data-i18n-aria="cur.addAria"></select>
         </div>
         <div class="fx-rates">
           <label class="fx-rate"><span>1 $ =</span><input id="fxUsdKrw" type="text" inputmode="decimal" autocomplete="off" aria-label="1달러 원화 환율" data-i18n-aria="fx.aria.usdKrw"><em data-i18n="cur.krw">원</em></label>
           <label class="fx-rate"><span>1 ¥ =</span><input id="fxRmbKrw" type="text" inputmode="decimal" autocomplete="off" aria-label="1위안 원화 환율" data-i18n-aria="fx.aria.rmbKrw"><em data-i18n="cur.krw">원</em></label>
           <label class="fx-rate"><span>1 $ =</span><input id="fxUsdRmb" type="text" inputmode="decimal" autocomplete="off" aria-label="1달러 위안 환율" data-i18n-aria="fx.aria.usdRmb"><em>¥</em></label>
         </div>
+        <div class="fx-rates fx-rates-extra" id="fxRateExtra"></div>
         <p class="fx-sum" id="fxSumNote" hidden></p>
         <p class="fx-note" id="fxNote">두 칸만 채우면 나머지 금액과 환율이 자동으로 맞춰져요.</p>
         <div class="fx-rev">
@@ -1643,11 +1673,24 @@ body[data-tab="create"] .toast{bottom:calc(102px + env(safe-area-inset-bottom));
 
     <section class="block">
       <div class="block-head"><span class="block-no">05</span><h2 data-i18n="block.amount">금액</h2></div>
+      <div class="cur-pick">
+        <label class="f"><span data-i18n="cur.main">표시 통화</span>
+          <select class="input mono" id="fCur" aria-label="표시 통화" data-i18n-aria="cur.main">
+            <option value="KRW" selected>KRW ₩</option><option value="USD">USD $</option><option value="CNY">CNY ¥</option><option value="EUR">EUR €</option><option value="JPY">JPY ¥</option><option value="GBP">GBP £</option><option value="CAD">CAD C$</option><option value="AUD">AUD A$</option><option value="HKD">HKD HK$</option><option value="TWD">TWD NT$</option><option value="SGD">SGD S$</option>
+          </select>
+        </label>
+        <label class="f"><span data-i18n="cur.second">보조 표시 통화</span>
+          <select class="input mono" id="fCur2" aria-label="보조 표시 통화" data-i18n-aria="cur.second">
+            <option value="" data-i18n="cur.none">없음</option><option value="KRW">KRW ₩</option><option value="USD">USD $</option><option value="CNY">CNY ¥</option><option value="EUR">EUR €</option><option value="JPY">JPY ¥</option><option value="GBP">GBP £</option><option value="CAD">CAD C$</option><option value="AUD">AUD A$</option><option value="HKD">HKD HK$</option><option value="TWD">TWD NT$</option><option value="SGD">SGD S$</option>
+          </select>
+        </label>
+      </div>
       <div class="totals">
         <div class="trow"><span data-i18n="t.supply">공급가액</span><b id="tSupply">0원</b></div>
         <div class="trow"><span id="tVatLabel" data-i18n="t.vat10">부가세 (10%)</span><b id="tVat">0원</b></div>
         <div class="trow grand"><span data-i18n="t.grand">합계금액</span><b id="tGrand">0원</b></div>
       </div>
+      <div class="cur-ref" id="tCurRef" hidden></div>
       <div class="korean" id="tKor">일금 영원정</div>
     </section>
 
@@ -1932,9 +1975,19 @@ ko: {
   'cur.krw': '원',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': '없음',
+  'cur.main': '표시 통화',
+  'cur.second': '보조 표시 통화',
+  'cur.add': '＋ 통화',
+  'cur.addAria': '환산할 통화 추가',
+  'cur.removeAria': '이 통화 빼기',
+  'cur.rateAria': '1 {{code}} 원화 환율',
+  'cur.amtAria': '{{code}} 금액',
+  'cur.baseLabel': '기준 금액',
+  'cur.refKrw': '원화 환산 {{amt}}',
   'fx.note': '두 칸만 채우면 나머지 금액과 환율이 자동으로 맞춰져요.',
   'fx.noteManual1': '기준 환율로 나머지 두 칸을 채웠어요.',
-  'fx.rateNote': '두 금액으로 환율을 맞췄어요 · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': '두 금액으로 환율을 맞췄어요 · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': '기준',
   'fx.revTitle': '총액 → 단가 역산',
   'fx.useTotal': '현재 합계 넣기',
@@ -1948,8 +2001,9 @@ ko: {
   'btn.undo': '↩ 적용 전 단가로 되돌리기',
   'fx.revNote': '목표 합계를 넣고 역산하면 품목 비율대로 단가를 다시 계산해요.',
   'fx.revPreview': '공급가액 {{s}} · 부가세 {{v}} · 합계 {{g}}',
-  'fx.itemHint': '품목 줄의 통화를 $ · ¥로 바꾸면 외화 단가로 입력할 수 있어요.',
+  'fx.itemHint': '품목 줄의 통화를 바꾸면 그 통화 단가로 입력할 수 있어요.',
   'fx.sum': '품목 합계 <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': '품목 합계 {{parts}}',
   'fx.aria.krw': '원화 금액',
   'fx.aria.usd': '달러 금액',
   'fx.aria.rmb': '위안 금액',
@@ -2216,9 +2270,19 @@ en: {
   'cur.krw': 'KRW',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': 'None',
+  'cur.main': 'Display currency',
+  'cur.second': 'Secondary display',
+  'cur.add': '＋ Currency',
+  'cur.addAria': 'Add a currency to convert',
+  'cur.removeAria': 'Remove this currency',
+  'cur.rateAria': 'KRW per 1 {{code}}',
+  'cur.amtAria': 'Amount in {{code}}',
+  'cur.baseLabel': 'Base amount',
+  'cur.refKrw': 'Base {{amt}}',
   'fx.note': 'Fill in two cells and the other amount and rate follow automatically.',
   'fx.noteManual1': 'The other two cells were filled with the base rate.',
-  'fx.rateNote': 'Rate set from the two amounts · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': 'Rate set from the two amounts · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': 'Base',
   'fx.revTitle': 'Total → unit price',
   'fx.useTotal': 'Use current total',
@@ -2232,8 +2296,9 @@ en: {
   'btn.undo': '↩ Restore previous prices',
   'fx.revNote': 'Enter a target total and the prices are recalculated in proportion to the items.',
   'fx.revPreview': 'Supply {{s}} · VAT {{v}} · Total {{g}}',
-  'fx.itemHint': 'Switch an item’s currency to $ or ¥ to enter a foreign price.',
+  'fx.itemHint': 'Switch an item’s currency to enter its price in that currency.',
   'fx.sum': 'Items total <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': 'Items total {{parts}}',
   'fx.aria.krw': 'Amount in KRW',
   'fx.aria.usd': 'Amount in USD',
   'fx.aria.rmb': 'Amount in RMB',
@@ -2500,9 +2565,19 @@ ja: {
   'cur.krw': 'ウォン',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': 'なし',
+  'cur.main': '表示通貨',
+  'cur.second': 'サブ表示通貨',
+  'cur.add': '＋通貨',
+  'cur.addAria': '換算する通貨を追加',
+  'cur.removeAria': 'この通貨を削除',
+  'cur.rateAria': '1{{code}}のウォン相場',
+  'cur.amtAria': '{{code}}の金額',
+  'cur.baseLabel': '基準金額',
+  'cur.refKrw': 'ウォン換算 {{amt}}',
   'fx.note': '2つの欄を埋めると、残りの金額と為替が自動で合います。',
   'fx.noteManual1': '基準の為替で残りの2欄を埋めました。',
-  'fx.rateNote': '2つの金額から為替を合わせました · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': '2つの金額から為替を合わせました · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': '基準',
   'fx.revTitle': '合計 → 単価の逆算',
   'fx.useTotal': '現在の合計を入れる',
@@ -2516,8 +2591,9 @@ ja: {
   'btn.undo': '↩ 適用前の単価に戻す',
   'fx.revNote': '目標合計を入れて逆算すると、品目の比率どおりに単価を計算し直します。',
   'fx.revPreview': '供給価額 {{s}} · 税 {{v}} · 合計 {{g}}',
-  'fx.itemHint': '品目行の通貨を $・¥ に変えると、外貨単価で入力できます。',
+  'fx.itemHint': '品目行の通貨を変えると、その通貨の単価で入力できます。',
   'fx.sum': '品目合計 <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': '品目合計 {{parts}}',
   'fx.aria.krw': 'ウォン金額',
   'fx.aria.usd': 'ドル金額',
   'fx.aria.rmb': '元金額',
@@ -2784,9 +2860,19 @@ zh: {
   'cur.krw': '韩元',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': '无',
+  'cur.main': '显示货币',
+  'cur.second': '辅助显示货币',
+  'cur.add': '＋货币',
+  'cur.addAria': '添加要换算的货币',
+  'cur.removeAria': '移除此货币',
+  'cur.rateAria': '1{{code}}兑韩元汇率',
+  'cur.amtAria': '{{code}}金额',
+  'cur.baseLabel': '基准金额',
+  'cur.refKrw': '韩元折算 {{amt}}',
   'fx.note': '填两格，其余金额和汇率会自动对齐。',
   'fx.noteManual1': '已按基准汇率填好另外两格。',
-  'fx.rateNote': '已按两个金额对齐汇率 · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': '已按两个金额对齐汇率 · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': '基准',
   'fx.revTitle': '总额 → 反推单价',
   'fx.useTotal': '填入当前合计',
@@ -2800,8 +2886,9 @@ zh: {
   'btn.undo': '↩ 恢复到应用前的单价',
   'fx.revNote': '填入目标合计并反推，会按项目比例重新计算单价。',
   'fx.revPreview': '不含税 {{s}} · 税额 {{v}} · 合计 {{g}}',
-  'fx.itemHint': '把项目行的货币改成 $ 或 ¥ 即可输入外币单价。',
+  'fx.itemHint': '把项目行的货币改成所需货币，即可输入该货币单价。',
   'fx.sum': '项目合计 <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': '项目合计 {{parts}}',
   'fx.aria.krw': '韩元金额',
   'fx.aria.usd': '美元金额',
   'fx.aria.rmb': '人民币金额',
@@ -3068,9 +3155,19 @@ es: {
   'cur.krw': 'KRW',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': 'Ninguna',
+  'cur.main': 'Moneda de visualización',
+  'cur.second': 'Moneda secundaria',
+  'cur.add': '＋ Moneda',
+  'cur.addAria': 'Añadir una moneda para convertir',
+  'cur.removeAria': 'Quitar esta moneda',
+  'cur.rateAria': 'KRW por 1 {{code}}',
+  'cur.amtAria': 'Importe en {{code}}',
+  'cur.baseLabel': 'Importe base',
+  'cur.refKrw': 'Base {{amt}}',
   'fx.note': 'Rellena dos casillas y el importe y el tipo de cambio se ajustan solos.',
   'fx.noteManual1': 'Las otras dos casillas se rellenaron con el tipo base.',
-  'fx.rateNote': 'Tipo ajustado con los dos importes · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': 'Tipo ajustado con los dos importes · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': 'Base',
   'fx.revTitle': 'Total → precio unitario',
   'fx.useTotal': 'Usar el total actual',
@@ -3084,8 +3181,9 @@ es: {
   'btn.undo': '↩ Volver a los precios anteriores',
   'fx.revNote': 'Escribe un total objetivo y los precios se recalculan en proporción a los conceptos.',
   'fx.revPreview': 'Base {{s}} · IVA {{v}} · Total {{g}}',
-  'fx.itemHint': 'Cambia la moneda de una línea a $ o ¥ para escribir un precio en divisa.',
+  'fx.itemHint': 'Cambia la moneda de una línea para escribir su precio en esa moneda.',
   'fx.sum': 'Total de conceptos <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': 'Total de conceptos {{parts}}',
   'fx.aria.krw': 'Importe en KRW',
   'fx.aria.usd': 'Importe en USD',
   'fx.aria.rmb': 'Importe en RMB',
@@ -3352,9 +3450,19 @@ fr: {
   'cur.krw': 'KRW',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': 'Aucune',
+  'cur.main': 'Devise d’affichage',
+  'cur.second': 'Devise secondaire',
+  'cur.add': '＋ Devise',
+  'cur.addAria': 'Ajouter une devise à convertir',
+  'cur.removeAria': 'Retirer cette devise',
+  'cur.rateAria': 'KRW pour 1 {{code}}',
+  'cur.amtAria': 'Montant en {{code}}',
+  'cur.baseLabel': 'Montant de base',
+  'cur.refKrw': 'Base {{amt}}',
   'fx.note': 'Remplissez deux cases et le montant et le taux se règlent tout seuls.',
   'fx.noteManual1': 'Les deux autres cases ont été remplies avec le taux de base.',
-  'fx.rateNote': 'Taux ajusté à partir des deux montants · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': 'Taux ajusté à partir des deux montants · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': 'Base',
   'fx.revTitle': 'Total → prix unitaire',
   'fx.useTotal': 'Utiliser le total actuel',
@@ -3368,8 +3476,9 @@ fr: {
   'btn.undo': '↩ Revenir aux prix précédents',
   'fx.revNote': 'Saisissez un total visé et les prix sont recalculés au prorata des articles.',
   'fx.revPreview': 'Base {{s}} · TVA {{v}} · Total {{g}}',
-  'fx.itemHint': 'Passez la devise d’une ligne en $ ou ¥ pour saisir un prix en devise.',
+  'fx.itemHint': 'Changez la devise d’une ligne pour saisir son prix dans cette devise.',
   'fx.sum': 'Total des articles <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': 'Total des articles {{parts}}',
   'fx.aria.krw': 'Montant en KRW',
   'fx.aria.usd': 'Montant en USD',
   'fx.aria.rmb': 'Montant en RMB',
@@ -3636,9 +3745,19 @@ de: {
   'cur.krw': 'KRW',
   'cur.usd': '$',
   'cur.rmb': '¥',
+  'cur.none': 'Keine',
+  'cur.main': 'Anzeigewährung',
+  'cur.second': 'Zusatzwährung',
+  'cur.add': '＋ Währung',
+  'cur.addAria': 'Währung zum Umrechnen hinzufügen',
+  'cur.removeAria': 'Diese Währung entfernen',
+  'cur.rateAria': 'KRW je 1 {{code}}',
+  'cur.amtAria': 'Betrag in {{code}}',
+  'cur.baseLabel': 'Grundbetrag',
+  'cur.refKrw': 'Basis {{amt}}',
   'fx.note': 'Fülle zwei Felder, dann stimmen Betrag und Kurs automatisch.',
   'fx.noteManual1': 'Die anderen zwei Felder wurden mit dem Basiskurs gefüllt.',
-  'fx.rateNote': 'Kurs aus den zwei Beträgen gesetzt · 1 $ = <b>{{rate}}{{unit}}</b>',
+  'fx.rateNote': 'Kurs aus den zwei Beträgen gesetzt · 1 {{code}} = <b>{{rate}}{{unit}}</b>',
   'fx.anchor': 'Basis',
   'fx.revTitle': 'Summe → Einzelpreis',
   'fx.useTotal': 'Aktuelle Summe einsetzen',
@@ -3652,8 +3771,9 @@ de: {
   'btn.undo': '↩ Vorherige Preise wiederherstellen',
   'fx.revNote': 'Gib eine Zielsumme ein und die Preise werden im Verhältnis der Positionen neu berechnet.',
   'fx.revPreview': 'Netto {{s}} · MwSt. {{v}} · Summe {{g}}',
-  'fx.itemHint': 'Ändere die Währung einer Zeile auf $ oder ¥, um einen Fremdwährungspreis einzugeben.',
+  'fx.itemHint': 'Ändere die Währung einer Zeile, um den Preis in dieser Währung einzugeben.',
   'fx.sum': 'Positionssumme <b>{{krw}}</b> · <b>${{usd}}</b> · <b>¥{{rmb}}</b>',
+  'fx.sumPick': 'Summe der Positionen {{parts}}',
   'fx.aria.krw': 'Betrag in KRW',
   'fx.aria.usd': 'Betrag in USD',
   'fx.aria.rmb': 'Betrag in RMB',
@@ -3955,6 +4075,7 @@ function setLang(code, manual, silent){
   applyI18nDOM();
   if (!silent){
     applyAllRowLabels();
+    fxRenderAddSel();
     syncSegUI();
     updateBankButton();
     fxUpdateHint();
@@ -4088,7 +4209,7 @@ var STAMP_DEFS = '<svg class="svg-defs" aria-hidden="true" focusable="false"><de
 /* ---------------- state ---------------- */
 var state = {
   tab: 'create',
-  form: { type: 'statement', vatMode: 'exclusive' },
+  form: { type: 'statement', vatMode: 'exclusive', cur: 'KRW', cur2: '' },
   invoices: [],
   filter: 'all',
   query: '',
@@ -4332,7 +4453,7 @@ function loadFavs(){
       spec: String(f.spec == null ? '' : f.spec),
       qty: Number(f.qty) || 1,
       price: price,
-      cur: (f.cur === 'USD' || f.cur === 'RMB') ? f.cur : 'KRW',
+      cur: curKnown(f.cur) ? curCode(f.cur) : 'KRW',
       fx: fxRound2(Number(f.fx) || 0),
       kind: normKind(f.kind)
     });
@@ -4391,7 +4512,7 @@ function renderFavs(){
     var kind = normKind(f.kind);
     var tag = kind === 'service' ? '<span class="tag tag-svc">' + esc(tr('kind.service')) + '</span>' : (kind === 'discount' ? '<span class="tag tag-disc">' + esc(tr('kind.discount')) + '</span>' : '');
     var priceText = kind === 'service' ? tr('sheet.free') : (kind === 'discount' ? tr('kind.discount') + ' ' + comma(f.price) + moneyUnitText() :
-      (f.cur === 'KRW' ? comma(f.price) + moneyUnitText() : (f.cur === 'USD' ? '$' : '¥') + fxAmtText(f.cur, f.fx > 0 ? f.fx : f.price)));
+      (curCode(f.cur) === 'KRW' ? comma(f.price) + moneyUnitText() : curSym(f.cur) + fxAmtText(f.cur, f.fx > 0 ? f.fx : f.price)));
     var meta = [];
     if (f.spec) meta.push(f.spec);
     if (Number(f.qty) !== 1) meta.push('×' + trimNum(f.qty));
@@ -4421,7 +4542,7 @@ function rowToFav(row){
   var spec = specEl ? String(specEl.value).trim() : '';
   var qty = qtyEl ? num(qtyEl.value) : 1;
   var price = priceEl ? Math.round(Math.abs(num(priceEl.value))) : 0;
-  var cur = curEl && (curEl.value === 'USD' || curEl.value === 'RMB') ? curEl.value : 'KRW';
+  var cur = fxCurOf(curEl);
   var fxv = fxEl ? fxRound2(num(fxEl.value)) : 0;
   if (kind !== 'normal' || cur === 'KRW'){ cur = 'KRW'; fxv = 0; }
   return { name: name, spec: spec, qty: qty || 1, price: price, cur: cur, fx: fxv, kind: kind };
@@ -4634,7 +4755,7 @@ function fillRow(row, item){
   row.querySelector('[data-f="price"]').value = pnum ? comma(pnum) : '';
   var curSel = row.querySelector('[data-f="fxcur"]');
   var fxIn = row.querySelector('[data-f="fx"]');
-  var cur = (item.fxCur === 'USD' || item.fxCur === 'RMB') ? item.fxCur : 'KRW';
+  var cur = curKnown(item.fxCur) ? curCode(item.fxCur) : 'KRW';
   if (curSel) curSel.value = cur;
   if (fxIn) fxIn.value = (cur !== 'KRW' && item.fx > 0) ? String(fxRound2(item.fx)) : '';
   applyKind(row, item.kind);
@@ -4667,7 +4788,7 @@ function addItemRow(item){
         '</select>' +
         '<span class="fx-mini">' +
           '<select class="fx-cur" data-f="fxcur" aria-label="' + esc(tr('item.curAria')) + '" data-i18n-aria="item.curAria">' +
-            '<option value="KRW" data-i18n="cur.krw">' + esc(tr('cur.krw')) + '</option><option value="USD">$</option><option value="RMB">¥</option>' +
+            curOptionsHTML('KRW') +
           '</select>' +
           '<input class="fx-in" data-f="fx" type="text" inputmode="decimal" placeholder="' + esc(tr('item.fxPh')) + '" data-i18n-ph="item.fxPh" aria-label="' + esc(tr('item.fxAria')) + '" data-i18n-aria="item.fxAria" hidden>' +
         '</span>' +
@@ -4714,7 +4835,7 @@ function readItems(){
     var price = Math.round(num(r.querySelector('[data-f="price"]').value));
     var curEl = r.querySelector('[data-f="fxcur"]');
     var fxEl = r.querySelector('[data-f="fx"]');
-    var cur = curEl && (curEl.value === 'USD' || curEl.value === 'RMB') ? curEl.value : 'KRW';
+    var cur = fxCurOf(curEl);
     var fxv = fxEl ? fxRound2(num(fxEl.value)) : 0;
     if (kind !== 'normal' || cur === 'KRW'){ fxv = 0; cur = 'KRW'; }
     if (!name && !price && !fxv) continue;
@@ -4734,66 +4855,210 @@ function readItems(){
   return out;
 }
 
+/* ---------------- currencies (통화) ----------------
+   통화 목록·기호·소수 자리·기본 환율(1단위 = ?원). 환율은 화면에서 고칠 수 있다. */
+var CUR_DEF = [
+  { code: 'KRW', sym: '₩', dec: 0, krw: 1 },
+  { code: 'USD', sym: '$', dec: 2, krw: 1345 },
+  { code: 'CNY', sym: '¥', dec: 2, krw: 186, alias: 'RMB' },
+  { code: 'EUR', sym: '€', dec: 2, krw: 1450 },
+  { code: 'JPY', sym: '¥', dec: 0, krw: 8.9 },
+  { code: 'GBP', sym: '£', dec: 2, krw: 1700 },
+  { code: 'CAD', sym: 'C$', dec: 2, krw: 965 },
+  { code: 'AUD', sym: 'A$', dec: 2, krw: 880 },
+  { code: 'HKD', sym: 'HK$', dec: 2, krw: 172 },
+  { code: 'TWD', sym: 'NT$', dec: 0, krw: 41.5 },
+  { code: 'SGD', sym: 'S$', dec: 2, krw: 1000 }
+];
+var CUR_INFO = {}, CURS = [], CUR_ALIAS = {};
+(function(){
+  for (var i = 0; i < CUR_DEF.length; i++){
+    var d = CUR_DEF[i];
+    CUR_INFO[d.code] = d;
+    CURS.push(d.code);
+    if (d.alias) CUR_ALIAS[d.alias] = d.code;
+  }
+})();
+/* 예전 저장값의 RMB 를 CNY 로 받아 준다. 모르는 값은 원화로 */
+function curCode(c){
+  var s = String(c == null ? '' : c).trim().toUpperCase();
+  if (CUR_ALIAS[s]) return CUR_ALIAS[s];
+  return CUR_INFO[s] ? s : 'KRW';
+}
+function curMeta(c){ return CUR_INFO[curCode(c)] || CUR_INFO.KRW; }
+function curSym(c){ return curMeta(c).sym; }
+function curDec(c){ return curMeta(c).dec; }
+function curKnown(c){
+  var s = String(c == null ? '' : c).trim().toUpperCase();
+  return !!(CUR_INFO[CUR_ALIAS[s] || s]);
+}
+function curRate0(c){ return curMeta(c).krw; }
+/* 통화 선택지: KRW 만 언어별 단위(원/KRW…)를 쓰고 나머지는 코드+기호 */
+function curOptionHTML(c, selected){
+  var code = curCode(c);
+  var label = code === 'KRW' ? tr('cur.krw') : code + ' ' + curMeta(code).sym;
+  var on = selected !== undefined && curCode(selected) === code;
+  if (code === 'KRW'){
+    return '<option value="KRW" data-i18n="cur.krw"' + (on ? ' selected' : '') + '>' + esc(label) + '</option>';
+  }
+  return '<option value="' + code + '"' + (on ? ' selected' : '') + '>' + esc(label) + '</option>';
+}
+function curOptionsHTML(selected){
+  var out = '';
+  for (var i = 0; i < CURS.length; i++) out += curOptionHTML(CURS[i], selected);
+  return out;
+}
+
+/* 금액 표기: 원화는 언어별 단위를 붙이고, 그 밖의 통화는 기호를 앞에 둔다 */
+function moneyFor(cur, v){
+  var c = curCode(cur);
+  if (c === 'KRW') return won(v);
+  return curSym(c) + fxAmtText(c, v);
+}
+/* 계산서·PNG 금액 칸: 원화는 숫자만(단위는 말표기·머리글에), 외화는 기호를 붙인다 */
+function sheetMoney(cur, v){
+  var c = curCode(cur);
+  return c === 'KRW' ? comma(v) : curSym(c) + fxAmtText(c, v);
+}
+/* 원화 합계를 표시 통화로. rate 는 1단위=몇 원(발행 시점 환율). 합계는 공급가+부가세의 합으로 맞춘다 */
+function curDispTotals(t, cur, rate){
+  var c = curCode(cur);
+  if (c === 'KRW') return { supply: t.supply, vat: t.vat, grand: t.grand };
+  var p = fxPer(fx.rates);
+  var per = fxNum(rate) > 0 ? fxNum(rate) : p[c];
+  if (!(per > 0)) return { supply: t.supply, vat: t.vat, grand: t.grand };
+  var s = fxRound(c, fxNum(t.supply) / per);
+  var v = fxRound(c, fxNum(t.vat) / per);
+  return { supply: s, vat: v, grand: fxRound(c, s + v) };
+}
+/* 저장된 계산서는 발행 때의 환율로 보여 준다(환율이 바뀌어도 금액이 흔들리지 않게) */
+function invRate(inv, code){
+  var c = curCode(code);
+  if (c === 'KRW') return 1;
+  var live = fxPer(fx.rates)[c];
+  if (!inv) return live;
+  var m = curCode(inv.cur);
+  var s = String(inv.cur2 == null ? '' : inv.cur2).trim() ? curCode(inv.cur2) : '';
+  if (c === m && fxNum(inv.curRate) > 0) return fxNum(inv.curRate);
+  if (c === s && fxNum(inv.curRate2) > 0) return fxNum(inv.curRate2);
+  return live;
+}
+function invConv(inv, krw, code){
+  var r = invRate(inv, code);
+  return r > 0 ? fxNum(krw) / r : 0;
+}
+
 /* ---------------- currency / exchange (환율 · 환산) ---------------- */
 var FX_KEY = 'fx_rates';
-var FX_DEFAULT = { usdKrw: 1345, rmbKrw: 186 };
-var FX_CURS = ['KRW', 'USD', 'RMB'];
-var FX_INPUT = { KRW: 'fxKrwIn', USD: 'fxUsdIn', RMB: 'fxRmbIn' };
-var FX_SIGN = { KRW: '원', USD: '$', RMB: '¥' };
+var FX_CURS = ['KRW', 'USD', 'CNY'];     /* 보드에 기본으로 놓이는 세 칸 */
+var FX_INPUT = { KRW: 'fxKrwIn', USD: 'fxUsdIn', CNY: 'fxRmbIn', RMB: 'fxRmbIn' };
 
 var fx = {
-  rates: { usdKrw: FX_DEFAULT.usdKrw, rmbKrw: FX_DEFAULT.rmbKrw },
-  manual: { KRW: false, USD: false, RMB: false },
+  rates: null,
+  manual: {},
   order: [],
-  anchor: null
+  anchor: null,
+  extras: []        /* 보드에 추가로 띄운 통화(기본 세 칸 제외) */
 };
+(function(){
+  for (var i = 0; i < CURS.length; i++) fx.manual[CURS[i]] = false;
+})();
 
 function fxNum(v){ var n = Number(v); return isFinite(n) ? n : 0; }
 function fxRound2(v){ return Math.round(fxNum(v) * 100) / 100; }
-function fxRound(cur, v){ return cur === 'KRW' ? Math.round(fxNum(v)) : fxRound2(v); }
+/* 통화별 소수 자리: KRW·JPY·TWD 는 정수 */
+function fxRound(cur, v){
+  var d = curDec(cur);
+  return d ? Math.round(fxNum(v) * 100) / 100 : Math.round(fxNum(v));
+}
+/* 1단위가 몇 원인지(원화=1). 예전 {usdKrw, rmbKrw} 도 그대로 받는다 */
 function fxPer(rates){
   var r = rates || fx.rates;
-  var u = fxNum(r.usdKrw), m = fxNum(r.rmbKrw);
-  return { KRW: 1, USD: u > 0 ? u : 0, RMB: m > 0 ? m : 0 };
-}
-function fxConvert(value, from, to, rates){
-  var p = fxPer(rates);
-  if (!p[from] || !p[to]) return 0;
-  return fxNum(value) * p[from] / p[to];
-}
-/* 두 통화 금액에서 암묵 환율을 구한다: KRW+USD -> 1$ = ?원, KRW+RMB -> 1¥ = ?원, USD+RMB -> 1$ = ?¥ */
-function fxPairRates(curA, amtA, curB, amtB, rates){
-  var out = { usdKrw: fxNum(rates && rates.usdKrw), rmbKrw: fxNum(rates && rates.rmbKrw) };
-  var a = fxNum(amtA), b = fxNum(amtB);
-  if (!(a > 0) || !(b > 0) || curA === curB) return out;
-  function amountOf(cur){ return curA === cur ? a : b; }
-  var v = 0;
-  if ((curA === 'KRW' && curB === 'USD') || (curA === 'USD' && curB === 'KRW')){
-    v = amountOf('KRW') / amountOf('USD');
-    if (v > 0 && isFinite(v)) out.usdKrw = v;
-  } else if ((curA === 'KRW' && curB === 'RMB') || (curA === 'RMB' && curB === 'KRW')){
-    v = amountOf('KRW') / amountOf('RMB');
-    if (v > 0 && isFinite(v)) out.rmbKrw = v;
-  } else if ((curA === 'USD' && curB === 'RMB') || (curA === 'RMB' && curB === 'USD')){
-    if (out.usdKrw > 0){
-      v = out.usdKrw * amountOf('USD') / amountOf('RMB');
-      if (v > 0 && isFinite(v)) out.rmbKrw = v;
+  var out = { KRW: 1 };
+  var i, c, v;
+  for (i = 0; i < CURS.length; i++){
+    c = CURS[i];
+    out[c] = c === 'KRW' ? 1 : curRate0(c);
+  }
+  if (!r) return out;
+  if (r.per && typeof r.per === 'object'){
+    for (i = 0; i < CURS.length; i++){
+      c = CURS[i];
+      if (c === 'KRW') continue;
+      v = fxNum(r.per[c]);
+      if (v > 0) out[c] = v;
     }
+  } else {
+    if (fxNum(r.usdKrw) > 0) out.USD = fxNum(r.usdKrw);
+    if (fxNum(r.rmbKrw) > 0) out.CNY = fxNum(r.rmbKrw);
   }
   return out;
 }
-function fxSanitizeRates(r){
-  var out = { usdKrw: FX_DEFAULT.usdKrw, rmbKrw: FX_DEFAULT.rmbKrw };
-  var u = fxNum(r && r.usdKrw), m = fxNum(r && r.rmbKrw);
-  if (u > 0 && u < 100000) out.usdKrw = u;
-  if (m > 0 && m < 100000) out.rmbKrw = m;
+function fxConvert(value, from, to, rates){
+  var p = fxPer(rates);
+  var a = curCode(from), b = curCode(to);
+  if (!(p[a] > 0) || !(p[b] > 0)) return 0;
+  return fxNum(value) * p[a] / p[b];
+}
+/* 두 통화 금액에서 암묵 환율을 구한다: 원화+USD -> 1$ = ?원, USD+CNY -> 1$ = ?¥ 처럼
+   기준 통화(원화 > USD > 나머지)의 환율은 그대로 두고 상대 통화의 환율을 맞춘다 */
+function fxCurRank(c){
+  var code = curCode(c);
+  if (code === 'KRW') return 0;
+  if (code === 'USD') return 1;
+  return CURS.indexOf(code) + 2;
+}
+function fxPairRates(curA, amtA, curB, amtB, rates){
+  var per = fxPer(rates);
+  var out = { usdKrw: per.USD, rmbKrw: per.CNY, per: per };
+  var A = curCode(curA), B = curCode(curB);
+  var a = fxNum(amtA), b = fxNum(amtB);
+  if (!(a > 0) || !(b > 0) || A === B) return out;
+  if (!(per[A] > 0)) return out;
+  var fixed = fxCurRank(A) <= fxCurRank(B) ? A : B;
+  var adj = fixed === A ? B : A;
+  var fixedAmt = fixed === A ? a : b;
+  var adjAmt = adj === A ? a : b;
+  if (!(fixedAmt > 0) || !(adjAmt > 0)) return out;
+  var next = {};
+  for (var k in per) if (Object.prototype.hasOwnProperty.call(per, k)) next[k] = per[k];
+  next[adj] = per[fixed] * fixedAmt / adjAmt;
+  if (!(next[adj] > 0) || !isFinite(next[adj])) return out;
+  next.KRW = 1;
+  out.per = next;
+  out.usdKrw = next.USD;
+  out.rmbKrw = next.CNY;
   return out;
 }
-/* 0.00 자리를 유지하는 금액 표기: KRW 는 정수, USD/RMB 는 소수 둘째 자리 */
+function fxSanitizeRates(r){
+  var per = {};
+  var i, c, v;
+  for (i = 0; i < CURS.length; i++){
+    c = CURS[i];
+    per[c] = c === 'KRW' ? 1 : curRate0(c);
+  }
+  var hasPer = !!(r && r.per && typeof r.per === 'object');
+  if (hasPer){
+    for (i = 0; i < CURS.length; i++){
+      c = CURS[i];
+      if (c === 'KRW') continue;
+      v = fxNum(r.per[c]);
+      if (v > 0 && v < 1e7) per[c] = v;
+    }
+  } else {
+    var u = fxNum(r && r.usdKrw), m = fxNum(r && r.rmbKrw);
+    if (u > 0 && u < 100000) per.USD = u;
+    if (m > 0 && m < 100000) per.CNY = m;
+  }
+  per.KRW = 1;
+  return { usdKrw: per.USD, rmbKrw: per.CNY, per: per };
+}
+/* 0.00 자리를 유지하는 금액 표기: KRW·JPY·TWD 는 정수, 나머지는 소수 둘째 자리 */
 function fxAmtText(cur, v){
-  var n = fxRound(cur, v);
+  var c = curCode(cur);
+  var n = fxRound(c, v);
   var neg = n < 0 ? '-' : '';
-  var s = cur === 'KRW' ? String(Math.abs(n)) : Math.abs(n).toFixed(2);
+  var s = Math.abs(n).toFixed(curDec(c));
   var p = s.split('.');
   return neg + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : '');
 }
@@ -4812,14 +5077,32 @@ function fxLoadRates(){
   fx.rates = fxSanitizeRates(lsGet(FX_KEY));
 }
 function fxSaveRates(){
-  lsSet(FX_KEY, { usdKrw: fxRound2(fx.rates.usdKrw), rmbKrw: fxRound2(fx.rates.rmbKrw) });
+  var p = fxPer(fx.rates);
+  var per = {};
+  for (var i = 0; i < CURS.length; i++){
+    var c = CURS[i];
+    per[c] = c === 'KRW' ? 1 : fxRound2(p[c]);
+  }
+  lsSet(FX_KEY, { usdKrw: per.USD, rmbKrw: per.CNY, per: per });
 }
-function fxField(cur){ return $(FX_INPUT[cur]); }
+function fxBoardCurs(){ return FX_CURS.concat(fx.extras); }
+function fxField(cur){
+  var c = curCode(cur);
+  if (FX_INPUT[c]) return document.getElementById(FX_INPUT[c]);
+  return document.getElementById('fxIn_' + c);
+}
+function fxRateField(cur){
+  var c = curCode(cur);
+  if (c === 'USD') return $('fxUsdKrw');
+  if (c === 'CNY') return $('fxRmbKrw');
+  return document.getElementById('fxRate_' + c);
+}
 function fxRead(){
   var out = {};
-  for (var i = 0; i < FX_CURS.length; i++){
-    var el = fxField(FX_CURS[i]);
-    out[FX_CURS[i]] = el ? num(el.value) : 0;
+  var bc = fxBoardCurs();
+  for (var i = 0; i < bc.length; i++){
+    var el = fxField(bc[i]);
+    out[bc[i]] = el ? num(el.value) : 0;
   }
   return out;
 }
@@ -4835,15 +5118,23 @@ function fxSetRate(id, v){
   if (document.activeElement === el) return;
   el.value = v > 0 ? fxRateText(v) : '';
 }
+function fxSetRateEl(code, v){
+  var el = fxRateField(code);
+  if (!el) return;
+  if (document.activeElement === el) return;
+  el.value = v > 0 ? fxRateText(v) : '';
+}
 function fxRenderRates(){
-  var u = fx.rates.usdKrw, m = fx.rates.rmbKrw;
-  fxSetRate('fxUsdKrw', u);
-  fxSetRate('fxRmbKrw', m);
-  fxSetRate('fxUsdRmb', m > 0 ? u / m : 0);
+  var p = fxPer(fx.rates);
+  fxSetRate('fxUsdKrw', p.USD);
+  fxSetRate('fxRmbKrw', p.CNY);
+  fxSetRate('fxUsdRmb', p.CNY > 0 ? p.USD / p.CNY : 0);
+  for (var i = 0; i < fx.extras.length; i++) fxSetRateEl(fx.extras[i], p[fx.extras[i]]);
 }
 function fxRenderAnchor(){
-  for (var i = 0; i < FX_CURS.length; i++){
-    var cur = FX_CURS[i];
+  var bc = fxBoardCurs();
+  for (var i = 0; i < bc.length; i++){
+    var cur = bc[i];
     var cell = document.querySelector('.fx-cell[data-cur="' + cur + '"]');
     if (!cell) continue;
     var on = fx.anchor === cur;
@@ -4860,18 +5151,24 @@ function fxTouch(cur){
   next.push(cur);
   fx.order = next;
 }
+/* 안내문: 두 금액을 채웠으면 어느 통화의 환율이 맞춰졌는지 보여 준다 */
 function fxUpdateHint(){
   var note = $('fxNote');
   if (!note) return;
   var vals = fxRead();
+  var bc = fxBoardCurs();
   var useBtn = $('btnUseTotal');
   if (useBtn) useBtn.textContent = vals.KRW > 0 ? tr('fx.useTotalFx') : tr('fx.useTotal');
-  var manualN = 0;
-  for (var i = 0; i < FX_CURS.length; i++){
-    if (fx.manual[FX_CURS[i]] && vals[FX_CURS[i]] > 0) manualN++;
+  var manualN = 0, last = '';
+  for (var i = 0; i < bc.length; i++){
+    var c = bc[i];
+    if (fx.manual[c] && vals[c] > 0){ manualN++; if (c !== 'KRW') last = c; }
   }
-  if (manualN >= 2 && fx.rates.usdKrw > 0){
-    note.innerHTML = tr('fx.rateNote', { rate: fxRateText(fx.rates.usdKrw), unit: moneyUnitText() });
+  var p = fxPer(fx.rates);
+  if (manualN >= 2 && (last ? p[last] > 0 : p.USD > 0)){
+    var unitCur = last || 'USD';
+    var rate = last ? p[last] : p.USD;
+    note.innerHTML = tr('fx.rateNote', { rate: fxRateText(rate), unit: moneyUnitText(), code: curSym(unitCur) });
   } else if (manualN === 1){
     note.textContent = tr('fx.noteManual1');
   } else {
@@ -4880,65 +5177,73 @@ function fxUpdateHint(){
 }
 /* 한 칸에 금액을 넣으면 나머지 칸을 채우고, 두 칸이면 그 둘로 환율을 맞춘다 */
 function fxOnAmountInput(cur){
+  var cur0 = curCode(cur);
+  var bc = fxBoardCurs();
   var vals = fxRead();
-  var v = vals[cur];
+  var v = vals[cur0];
+  var i, c;
   if (!(v > 0)){
-    fx.manual[cur] = false;
-    fx.order = fx.order.filter(function(c){ return c !== cur; });
-    if (fx.anchor === cur) fx.anchor = fx.order.length ? fx.order[fx.order.length - 1] : null;
-    for (var i = 0; i < FX_CURS.length; i++){
-      var c = FX_CURS[i];
-      if (c !== cur && !fx.manual[c]) fxSet(c, '');
+    fx.manual[cur0] = false;
+    fx.order = fx.order.filter(function(x){ return x !== cur0; });
+    if (fx.anchor === cur0) fx.anchor = fx.order.length ? fx.order[fx.order.length - 1] : null;
+    for (i = 0; i < bc.length; i++){
+      c = bc[i];
+      if (c === cur0) continue;
+      /* 값이 사라진 칸은 더 이상 '직접 넣은 금액'이 아니다 */
+      if (!(vals[c] > 0)){
+        fx.manual[c] = false;
+        fxSet(c, '');
+      }
     }
     fxRenderAnchor();
     fxUpdateHint();
     return;
   }
-  fx.manual[cur] = true;
-  fxTouch(cur);
-  fx.anchor = cur;
+  fx.manual[cur0] = true;
+  fxTouch(cur0);
+  fx.anchor = cur0;
   var partner = null;
   for (var j = fx.order.length - 2; j >= 0; j--){
     var c2 = fx.order[j];
     if (fx.manual[c2] && vals[c2] > 0){ partner = c2; break; }
   }
   if (partner){
-    var rates = fxPairRates(cur, v, partner, vals[partner], fx.rates);
-    var changed = Math.abs(rates.usdKrw - fx.rates.usdKrw) > 1e-9 || Math.abs(rates.rmbKrw - fx.rates.rmbKrw) > 1e-9;
-    fx.rates = rates;
+    var before = fxPer(fx.rates);
+    var rates = fxPairRates(cur0, v, partner, vals[partner], fx.rates);
+    var after = fxPer(rates);
+    var changed = false;
+    for (i = 0; i < CURS.length; i++){
+      if (Math.abs(before[CURS[i]] - after[CURS[i]]) > 1e-9){ changed = true; break; }
+    }
+    fx.rates = fxSanitizeRates(rates);
     fxSaveRates();
     if (changed) fxRenderRates();
   }
-  for (var k = 0; k < FX_CURS.length; k++){
-    var c3 = FX_CURS[k];
-    if (c3 === cur || c3 === partner) continue;
-    if (fx.manual[c3]) continue;
-    fxSet(c3, fxAmtText(c3, fxRound(c3, fxConvert(v, cur, c3, fx.rates))));
+  for (i = 0; i < bc.length; i++){
+    c = bc[i];
+    if (c === cur0 || c === partner) continue;
+    if (fx.manual[c]) continue;
+    fxSet(c, fxAmtText(c, fxRound(c, fxConvert(v, cur0, c, fx.rates))));
   }
   fxRenderAnchor();
   fxUpdateHint();
 }
-/* 환율을 직접 고치면 기준 칸은 그대로 두고 나머지를 다시 계산한다 */
-function fxOnRateInput(which){
-  var el = $(which);
-  if (!el) return;
-  var v = num(el.value);
-  if (!(v > 0)) return;
-  if (which === 'fxUsdKrw') fx.rates.usdKrw = v;
-  else if (which === 'fxRmbKrw') fx.rates.rmbKrw = v;
-  else if (which === 'fxUsdRmb'){ if (fx.rates.usdKrw > 0) fx.rates.rmbKrw = fx.rates.usdKrw / v; }
-  fx.rates = fxSanitizeRates(fx.rates);
+/* 환율 칸을 고치면 그 통화의 원화 환율만 바뀌고, 기준 칸에서 나머지를 다시 계산한다 */
+function fxApplyPer(per){
+  per.KRW = 1;
+  fx.rates = fxSanitizeRates({ per: per });
   fxSaveRates();
   fxRenderRates();
   var anchor = fx.anchor;
   if (anchor){
-    for (var i = 0; i < FX_CURS.length; i++) fx.manual[FX_CURS[i]] = (FX_CURS[i] === anchor);
+    for (var i = 0; i < CURS.length; i++) fx.manual[CURS[i]] = (CURS[i] === anchor);
     fx.order = [anchor];
     var vals = fxRead();
     var base = vals[anchor];
     if (base > 0){
-      for (var j = 0; j < FX_CURS.length; j++){
-        var cur = FX_CURS[j];
+      var bc = fxBoardCurs();
+      for (var j = 0; j < bc.length; j++){
+        var cur = bc[j];
         if (cur === anchor) continue;
         fxSet(cur, fxAmtText(cur, fxRound(cur, fxConvert(base, anchor, cur, fx.rates))));
       }
@@ -4946,10 +5251,34 @@ function fxOnRateInput(which){
   }
   fxUpdateHint();
 }
+function fxOnRateInput(which){
+  var el = $(which);
+  if (!el) return;
+  var v = num(el.value);
+  if (!(v > 0)) return;
+  var per = fxPer(fx.rates);
+  if (which === 'fxUsdKrw') per.USD = v;
+  else if (which === 'fxRmbKrw') per.CNY = v;
+  else if (which === 'fxUsdRmb'){
+    if (!(per.USD > 0)) return;
+    per.CNY = per.USD / v;
+  }
+  fxApplyPer(per);
+}
+function fxOnCurRate(code){
+  var el = fxRateField(code);
+  if (!el) return;
+  var v = num(el.value);
+  if (!(v > 0)) return;
+  var per = fxPer(fx.rates);
+  per[curCode(code)] = v;
+  fxApplyPer(per);
+}
 function fxClearAmounts(){
-  for (var i = 0; i < FX_CURS.length; i++){
-    fx.manual[FX_CURS[i]] = false;
-    var el = fxField(FX_CURS[i]);
+  var bc = fxBoardCurs();
+  for (var i = 0; i < CURS.length; i++) fx.manual[CURS[i]] = false;
+  for (var j = 0; j < bc.length; j++){
+    var el = fxField(bc[j]);
     if (el) el.value = '';
   }
   fx.order = [];
@@ -4963,13 +5292,150 @@ function fxClearAmounts(){
   fxUpdateRevNote();
 }
 
+/* ---------------- extra currency cells (통화 추가) ---------------- */
+function fxExtraCellHTML(c){
+  var m = curMeta(c);
+  return '<label class="fx-cell is-extra" data-cur="' + c + '">' +
+    '<span class="fx-code">' + c + ' <em>' + esc(m.sym) + '</em>' +
+      '<b class="fx-dot" data-role="anchor" hidden>' + esc(tr('fx.anchor')) + '</b>' +
+      '<button type="button" class="fx-drop" data-act="fxdrop" data-cur="' + c + '" aria-label="' + esc(tr('cur.removeAria')) + '">×</button>' +
+    '</span>' +
+    '<span class="fx-amt-wrap"><input class="fx-amt" id="fxIn_' + c + '" data-cur="' + c + '" type="text" inputmode="' + (curDec(c) ? 'decimal' : 'numeric') + '" placeholder="0" autocomplete="off" aria-label="' + esc(tr('cur.amtAria', { code: c })) + '"><em>' + esc(m.sym) + '</em></span>' +
+  '</label>';
+}
+function fxExtraRateHTML(c){
+  return '<label class="fx-rate is-extra"><span>1 ' + c + ' =</span>' +
+    '<input id="fxRate_' + c + '" data-cur="' + c + '" type="text" inputmode="decimal" autocomplete="off" aria-label="' + esc(tr('cur.rateAria', { code: c })) + '">' +
+    '<em data-i18n="cur.krw">' + esc(tr('cur.krw')) + '</em></label>';
+}
+function fxRenderAddSel(){
+  var sel = $('fxAddSel');
+  if (!sel) return;
+  var shown = fxBoardCurs();
+  var opts = '', n = 0;
+  for (var i = 0; i < CURS.length; i++){
+    var c = CURS[i];
+    if (c === 'KRW' || shown.indexOf(c) >= 0) continue;
+    opts += '<option value="' + c + '">' + esc(c + ' ' + curMeta(c).sym) + '</option>';
+    n++;
+  }
+  sel.innerHTML = '<option value="">' + esc(tr('cur.add')) + '</option>' + opts;
+  sel.value = '';
+  var box = sel.parentNode;
+  if (box && box.classList && box.classList.contains('fx-add')) box.hidden = (n === 0);
+}
+function fxBindExtraCell(cell){
+  if (!cell) return;
+  var input = cell.querySelector('.fx-amt');
+  if (input){
+    input.addEventListener('input', function(){
+      var raw = String(this.value).replace(/[^0-9.]/g, '');
+      if (raw !== this.value) this.value = raw;
+      fxOnAmountInput(this.getAttribute('data-cur'));
+    });
+    input.addEventListener('change', function(){
+      var c = this.getAttribute('data-cur');
+      var v = num(this.value);
+      this.value = v > 0 ? fxAmtText(c, v) : '';
+    });
+    input.addEventListener('focus', function(){
+      var box = this.closest ? this.closest('.fx-cell') : null;
+      if (box && box.classList) box.classList.add('is-focus');
+    });
+    input.addEventListener('blur', function(){
+      var box = this.closest ? this.closest('.fx-cell') : null;
+      if (box && box.classList) box.classList.remove('is-focus');
+    });
+  }
+  var drop = cell.querySelector('[data-act="fxdrop"]');
+  if (drop) drop.addEventListener('click', function(){
+    fxRemoveCur(this.getAttribute('data-cur'));
+  });
+}
+function fxRenderExtras(){
+  /* 칸을 다시 그리기 전에 지금 보이는 금액을 기억한다(추가·삭제 때 값이 지워지지 않게) */
+  var keep = fxRead();
+  var board = $('fxBoard');
+  if (board){
+    var olds = board.querySelectorAll('.fx-cell.is-extra');
+    for (var i = olds.length - 1; i >= 0; i--){
+      if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+    }
+    for (var j = 0; j < fx.extras.length; j++){
+      var wrap = document.createElement('div');
+      wrap.innerHTML = fxExtraCellHTML(fx.extras[j]);
+      var cell = wrap.firstChild;
+      if (cell){
+        board.appendChild(cell);
+        fxBindExtraCell(cell);
+      }
+    }
+    for (var r = 0; r < fx.extras.length; r++){
+      var rc = fx.extras[r];
+      if (keep[rc] > 0) fxSet(rc, fxAmtText(rc, keep[rc]));
+    }
+  }
+  var rateBox = $('fxRateExtra');
+  if (rateBox){
+    var html = '';
+    for (var k = 0; k < fx.extras.length; k++) html += fxExtraRateHTML(fx.extras[k]);
+    rateBox.innerHTML = html;
+    for (var m = 0; m < fx.extras.length; m++){
+      (function(code){
+        var el = fxRateField(code);
+        if (!el) return;
+        el.addEventListener('input', function(){ fxOnCurRate(code); });
+        el.addEventListener('change', function(){ fxOnCurRate(code); fxRenderRates(); });
+      })(fx.extras[m]);
+    }
+  }
+  fxRenderAddSel();
+}
+function fxAddCur(code){
+  var c = curCode(code);
+  if (!curKnown(code) || c === 'KRW') return false;
+  if (FX_CURS.indexOf(c) >= 0 || fx.extras.indexOf(c) >= 0) return false;
+  fx.extras.push(c);
+  fx.manual[c] = false;
+  fxRenderExtras();
+  fxRenderRates();
+  fxRenderAnchor();
+  var anchor = fx.anchor;
+  if (anchor){
+    var base = fxRead()[anchor];
+    if (base > 0) fxSet(c, fxAmtText(c, fxRound(c, fxConvert(base, anchor, c, fx.rates))));
+  }
+  fxUpdateHint();
+  return true;
+}
+function fxRemoveCur(code){
+  var c = curCode(code);
+  var at = fx.extras.indexOf(c);
+  if (at < 0) return false;
+  fx.extras.splice(at, 1);
+  fx.manual[c] = false;
+  fx.order = fx.order.filter(function(x){ return x !== c; });
+  if (fx.anchor === c) fx.anchor = fx.order.length ? fx.order[fx.order.length - 1] : null;
+  fxRenderExtras();
+  fxRenderAnchor();
+  fxUpdateHint();
+  return true;
+}
+
 /* ---------------- items <-> foreign price ---------------- */
+/* 품목 줄의 통화 선택값을 정규화(예전 RMB 포함) */
+function fxCurOf(el){
+  if (!el) return 'KRW';
+  var v = String(el.value == null ? '' : el.value).trim();
+  if (!v) return 'KRW';
+  return curKnown(v) ? curCode(v) : 'KRW';
+}
 function fxRowSyncCur(row, convert){
   if (!row || !row.querySelector) return;
   var curEl = row.querySelector('[data-f="fxcur"]');
   var fxEl = row.querySelector('[data-f="fx"]');
   if (!curEl || !fxEl) return;
-  var cur = (curEl.value === 'USD' || curEl.value === 'RMB') ? curEl.value : 'KRW';
+  var cur = fxCurOf(curEl);
   fxEl.hidden = cur === 'KRW';
   if (cur === 'KRW'){
     fxEl.value = '';
@@ -4983,7 +5449,7 @@ function fxRowInfo(row){
   var priceEl = row.querySelector('[data-f="price"]');
   var fxEl = row.querySelector('[data-f="fx"]');
   var curEl = row.querySelector('[data-f="fxcur"]');
-  var cur = curEl && (curEl.value === 'USD' || curEl.value === 'RMB') ? curEl.value : 'KRW';
+  var cur = fxCurOf(curEl);
   return {
     row: row,
     el: { qty: qtyEl, price: priceEl, fx: fxEl, cur: curEl },
@@ -5009,30 +5475,46 @@ function fxRowConvert(row){
   var price = Math.round(info.fx * p[info.cur]);
   if (info.el.price) info.el.price.value = price ? comma(price) : '';
 }
+/* 품목 합계: 원화를 축으로 모든 통화 금액을 같이 보여 준다 */
 function fxItemTotals(){
   var p = fxPer(fx.rates);
   var rows = fxItemRows();
-  var krw = 0, usd = 0, rmb = 0, any = false;
+  var krw = 0, any = false;
+  var used = {};
   for (var i = 0; i < rows.length; i++){
     var r = rows[i];
     var kind = rowKind(r.row);
     if (kind === 'service') continue;
     var sign = kind === 'discount' ? -1 : 1;
     if (!(r.qty > 0)) continue;
-    var k = 0, u = 0, m = 0;
+    var k = 0;
     if (r.cur !== 'KRW' && r.fx > 0 && p[r.cur] > 0){
-      var foreign = r.qty * r.fx;
-      if (r.cur === 'USD'){ u = foreign; k = foreign * p.USD; m = p.RMB > 0 ? k / p.RMB : 0; }
-      else { m = foreign; k = foreign * p.RMB; u = p.USD > 0 ? k / p.USD : 0; }
+      k = r.qty * r.fx * p[r.cur];
+      used[r.cur] = true;
     } else if (r.price > 0){
       k = r.qty * r.price;
-      u = p.USD > 0 ? k / p.USD : 0;
-      m = p.RMB > 0 ? k / p.RMB : 0;
     }
-    krw += sign * k; usd += sign * u; rmb += sign * m;
+    krw += sign * k;
     if (k) any = true;
   }
-  return { krw: Math.round(krw), usd: fxRound2(usd), rmb: fxRound2(rmb), any: any };
+  var out = { krw: Math.round(krw), any: any, per: {}, used: used, curs: ['KRW'] };
+  out.per.KRW = out.krw;
+  for (var j = 0; j < CURS.length; j++){
+    var c = CURS[j];
+    if (c === 'KRW') continue;
+    out.per[c] = fxRound(c, fxConvert(out.krw, 'KRW', c, p));
+  }
+  /* 기본 세 통화는 늘 보여 주고, 그 밖의 통화는 품목에 쓰였을 때만 */
+  out.curs = ['KRW', 'USD', 'CNY'];
+  for (var m = 0; m < CURS.length; m++){
+    var cc = CURS[m];
+    if (out.curs.indexOf(cc) >= 0) continue;
+    if (used[cc]) out.curs.push(cc);
+  }
+  out.usd = out.per.USD;
+  out.cny = out.per.CNY;
+  out.rmb = out.per.CNY;
+  return out;
 }
 function fxUpdateSummary(){
   var el = $('fxSumNote');
@@ -5040,7 +5522,12 @@ function fxUpdateSummary(){
   var t = fxItemTotals();
   if (!t.any){ el.textContent = ''; el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = tr('fx.sum', { krw: won(t.krw), usd: fxAmtText('USD', t.usd), rmb: fxAmtText('RMB', t.rmb) });
+  var parts = [];
+  for (var i = 0; i < t.curs.length; i++){
+    var c = t.curs[i];
+    parts.push('<b>' + esc(moneyFor(c, t.per[c])) + '</b>');
+  }
+  el.innerHTML = tr('fx.sumPick', { parts: parts.join(' · ') });
 }
 /* 환율 적용 → 품목의 원화 단가 채우기 */
 function fxApplyToItems(){
@@ -5056,7 +5543,7 @@ function fxApplyToItems(){
     if (r.el.price) r.el.price.value = price ? comma(price) : '';
     var specEl = r.row.querySelector('[data-f="spec"]');
     if (specEl && !String(specEl.value).trim()){
-      specEl.value = (r.cur === 'USD' ? '$' : '¥') + fxAmtText(r.cur, r.fx);
+      specEl.value = curSym(r.cur) + fxAmtText(r.cur, r.fx);
     }
     n++;
   }
@@ -5206,11 +5693,23 @@ function fxApplySteps(prices, steps){
   for (i = 0; i < steps.length; i++) prices[steps[i].i] += steps[i].d;
   return true;
 }
+function fxMainCur(){ return curCode(state.form.cur); }
+function fxSecondCur(){
+  var s = String(state.form.cur2 == null ? '' : state.form.cur2).trim();
+  return s ? curCode(s) : '';
+}
+/* 목표 합계는 주 통화로 받는다. 단가·합계 계산은 원화로 한다 */
+function fxTargetKrw(v){
+  var c = fxMainCur();
+  return c === 'KRW' ? Math.round(fxNum(v)) : Math.round(fxConvert(v, c, 'KRW', fx.rates));
+}
 function fxUpdateLabels(){
   var el = $('fxTargetLabel');
   if (el){
     var mode = state.form.vatMode;
-    el.textContent = mode === 'inclusive' ? tr('fx.targetIncl') : (mode === 'exempt' ? tr('fx.targetExempt') : tr('fx.target'));
+    var label = mode === 'inclusive' ? tr('fx.targetIncl') : (mode === 'exempt' ? tr('fx.targetExempt') : tr('fx.target'));
+    var c = fxMainCur();
+    el.textContent = c === 'KRW' ? label : label + ' · ' + c;
   }
   fxUpdateRevNote();
 }
@@ -5224,25 +5723,42 @@ function fxUpdateRevNote(){
     return;
   }
   var mode = state.form.vatMode;
-  var tot = totalsFromSum(mode, supplyForTotal(T, mode));
-  el.textContent = tr('fx.revPreview', { s: won(tot.supply), v: won(tot.vat), g: won(tot.grand) });
+  var c = fxMainCur();
+  var tot = totalsFromSum(mode, supplyForTotal(fxTargetKrw(T), mode));
+  var disp = curDispTotals(tot, c);
+  el.textContent = tr('fx.revPreview', {
+    s: moneyFor(c, disp.supply), v: moneyFor(c, disp.vat), g: moneyFor(c, disp.grand)
+  });
 }
 function fxUseTotal(){
   var el = $('fxTarget');
   if (!el) return;
-  var krwEl = $('fxKrwIn');
-  var v = krwEl ? num(krwEl.value) : 0;
+  var c = fxMainCur();
+  var base = $('fxKrwIn');
+  var v = base ? num(base.value) : 0;
   if (!(v > 0)){
     var t = updateTotals();
     v = t && t.grand > 0 ? t.grand : 0;
   }
-  el.value = v > 0 ? comma(Math.round(v)) : '';
+  if (c === 'KRW'){
+    el.value = v > 0 ? comma(Math.round(v)) : '';
+  } else {
+    var cv = v > 0 ? fxRound(c, fxConvert(v, 'KRW', c, fx.rates)) : 0;
+    el.value = cv > 0 ? fxAmtText(c, cv) : '';
+  }
   fxUpdateRevNote();
+}
+/* 표시 통화로 금액 문자열 (되돌리기 안내 등) */
+function fxShownAmt(cur, krw){
+  if (curCode(cur) === 'KRW') return won(krw);
+  return moneyFor(cur, fxRound(cur, fxConvert(krw, 'KRW', cur, fx.rates)));
 }
 function fxReverse(){
   var tEl = $('fxTarget');
-  var target = tEl ? intNum(tEl.value) : 0;
-  if (!(target > 0)){ toast(tr('toast.targetFirst')); return; }
+  var shown = tEl ? intNum(tEl.value) : 0;
+  if (!(shown > 0)){ toast(tr('toast.targetFirst')); return; }
+  var mainCur = fxMainCur();
+  var target = fxTargetKrw(shown);
   var rows = fxItemRows();
   if (!rows.length){ toast(tr('toast.noItems')); return; }
   var p = fxPer(fx.rates);
@@ -5276,9 +5792,9 @@ function fxReverse(){
   refreshCreate();
   fxShowUndo(true);
   var tot = updateTotals();
-  var msg = tr('toast.reversed', { n: normalCount, amt: won(supplyTarget) });
-  if (fixed) msg += tr('toast.reversedDiscount', { amt: won(-fixed) });
-  if (tot.grand !== target) msg += tr('toast.reversedTotal', { amt: won(tot.grand) });
+  var msg = tr('toast.reversed', { n: normalCount, amt: fxShownAmt(mainCur, supplyTarget) });
+  if (fixed) msg += tr('toast.reversedDiscount', { amt: fxShownAmt(mainCur, -fixed) });
+  if (tot.grand !== target) msg += tr('toast.reversedTotal', { amt: fxShownAmt(mainCur, tot.grand) });
   toast(msg);
 }
 
@@ -5308,10 +5824,10 @@ function updateTotals(){
     if (out){
       var curEl = row.querySelector('[data-f="fxcur"]');
       var fxEl = row.querySelector('[data-f="fx"]');
-      var rcur = curEl && (curEl.value === 'USD' || curEl.value === 'RMB') ? curEl.value : 'KRW';
+      var rcur = fxCurOf(curEl);
       var rfx = fxEl ? num(fxEl.value) : 0;
       if (kind === 'normal' && rcur !== 'KRW' && rfx > 0){
-        out.textContent = (rcur === 'USD' ? '$' : '¥') + fxAmtText(rcur, rfx) + ' ≈ ';
+        out.textContent = curSym(rcur) + fxAmtText(rcur, rfx) + ' ≈ ';
         out.hidden = false;
       } else {
         out.textContent = '';
@@ -5320,24 +5836,43 @@ function updateTotals(){
     }
   }
   var t = totalsFromSum(state.form.vatMode, sum);
-  if ($('tSupply')) $('tSupply').textContent = won(t.supply);
-  if ($('tVat')) $('tVat').textContent = won(t.vat);
+  var cur = fxMainCur();
+  var disp = curDispTotals(t, cur);
+  if ($('tSupply')) $('tSupply').textContent = moneyFor(cur, disp.supply);
+  if ($('tVat')) $('tVat').textContent = moneyFor(cur, disp.vat);
   if ($('tVatLabel')) $('tVatLabel').textContent = vatLabel(state.form.vatMode);
-  if ($('tGrand')) $('tGrand').textContent = won(t.grand);
-  if ($('tKor')) $('tKor').textContent = amountWords(state.form.vatMode, t.grand);
-  if ($('barTotal')) $('barTotal').textContent = won(t.grand);
+  if ($('tGrand')) $('tGrand').textContent = moneyFor(cur, disp.grand);
+  if ($('tKor')) $('tKor').textContent = cur === 'KRW' ? amountWords(state.form.vatMode, t.grand) : tr('cur.refKrw', { amt: won(t.grand) });
+  if ($('barTotal')) $('barTotal').textContent = moneyFor(cur, disp.grand);
+  updateCurRef(t, cur);
   return t;
 }
+/* 주 통화 옆에 원화 기준·보조 통화 금액을 참고로 보여 준다 */
+function updateCurRef(t, cur){
+  var el = $('tCurRef');
+  if (!el) return;
+  var second = fxSecondCur();
+  var html = '';
+  if (second && second !== cur){
+    html += '<span>' + esc('≈ ' + curSym(second) + fxAmtText(second, fxConvert(t.grand, 'KRW', second, fx.rates))) + '</span>';
+  }
+  el.innerHTML = html;
+  el.hidden = !html;
+}
 function updateSide(precomputed){
-  var t = precomputed || updateTotals();
+  /* addEventListener 가 넘기는 이벤트 객체는 합계로 쓰지 않는다 */
+  var t = (precomputed && typeof precomputed === 'object' && typeof precomputed.grand === 'number' && typeof precomputed.supply === 'number')
+    ? precomputed : updateTotals();
+  var cur = fxMainCur();
+  var disp = curDispTotals(t, cur);
   var typeLabel = typeLabelOf(state.form.type);
   if ($('sideDoc')) $('sideDoc').textContent = typeLabel;
   if ($('sideNo')) $('sideNo').textContent = ($('fNumber') && $('fNumber').value.trim()) || '—';
   if ($('sideClient')) $('sideClient').textContent = ($('fClient') && $('fClient').value.trim()) || tr('side.clientDefault');
-  if ($('sideSupply')) $('sideSupply').textContent = won(t.supply);
-  if ($('sideVat')) $('sideVat').textContent = won(t.vat);
-  if ($('sideTotal')) $('sideTotal').textContent = won(t.grand);
-  if ($('sideKor')) $('sideKor').textContent = amountWords(state.form.vatMode, t.grand);
+  if ($('sideSupply')) $('sideSupply').textContent = moneyFor(cur, disp.supply);
+  if ($('sideVat')) $('sideVat').textContent = moneyFor(cur, disp.vat);
+  if ($('sideTotal')) $('sideTotal').textContent = moneyFor(cur, disp.grand);
+  if ($('sideKor')) $('sideKor').textContent = cur === 'KRW' ? amountWords(state.form.vatMode, t.grand) : tr('cur.refKrw', { amt: won(t.grand) });
   if ($('typeHint')) $('typeHint').textContent = typeLabel;
 }
 function refreshCreate(){
@@ -5369,6 +5904,10 @@ function readDraft(){
     vatTotal: t.vat,
     grandTotal: t.grand,
     status: 'unpaid',
+    cur: fxMainCur(),
+    cur2: fxSecondCur(),
+    curRate: fxMainCur() === 'KRW' ? 0 : fxRound2(fxPer(fx.rates)[fxMainCur()]),
+    curRate2: fxSecondCur() ? fxRound2(fxPer(fx.rates)[fxSecondCur()]) : 0,
     createdAt: new Date().toISOString()
   };
 }
@@ -5382,11 +5921,20 @@ function resetDraft(){
   numberTouched = false;
   $('fNumber').value = numberForDate(today);
   $('fMemo').value = profile.bank ? tr('memo.bankLine', { bank: profile.bank }) : '';
+  setFormCur('KRW', '');
   $('itemList').innerHTML = '';
   addItemRow(null);
   addItemRow(null);
   fxClearAmounts();
   refreshCreate();
+}
+/* 주/보조 통화 선택기를 폼 상태와 맞춘다 */
+function setFormCur(main, second){
+  state.form.cur = curCode(main);
+  state.form.cur2 = String(second == null ? '' : second).trim() ? curCode(second) : '';
+  var a = $('fCur'), b = $('fCur2');
+  if (a) a.value = state.form.cur;
+  if (b) b.value = state.form.cur2;
 }
 function fillFormFrom(inv){
   state.form.type = TYPES[inv.type] ? inv.type : 'statement';
@@ -5401,6 +5949,7 @@ function fillFormFrom(inv){
   numberTouched = false;
   $('fNumber').value = numberForDate(today);
   $('fMemo').value = inv.memo || '';
+  setFormCur(inv.cur, inv.cur2);
   $('itemList').innerHTML = '';
   var items = inv.items || [];
   if (items.length){ items.forEach(function(it){ addItemRow(it); }); }
@@ -5466,6 +6015,21 @@ function sheetHTML(inv){
   ];
 
   var foot = inv.type === 'receipt' ? tr('sheet.footReceipt') : tr('sheet.footStatement');
+  /* 주 통화·보조 통화 (예전 저장본에는 없으므로 원화로 본다) */
+  var mcur = curCode(inv.cur);
+  var sraw = String(inv.cur2 == null ? '' : inv.cur2).trim();
+  var scur = sraw ? curCode(sraw) : '';
+  if (scur === mcur) scur = '';
+  var disp = curDispTotals(t, mcur, invRate(inv, mcur));
+  var words = mcur === 'KRW' ? amountWords(inv.vatMode, t.grand) : tr('cur.refKrw', { amt: won(t.grand) });
+  var wordsLabel = mcur === 'KRW' ? tr('sheet.wordsLabel') : tr('cur.baseLabel');
+  var curLine = '';
+  if (mcur !== 'KRW' || scur){
+    curLine = '<div class="sheet-cur">' +
+      '<span class="cur-main"><b>' + esc(mcur) + '</b></span>' +
+      (scur ? '<span>' + esc('≈ ' + curSym(scur) + fxAmtText(scur, invConv(inv, t.grand, scur))) + '</span>' : '') +
+    '</div>';
+  }
 
   return '<article class="sheet">' +
     '<header class="sheet-head">' +
@@ -5488,13 +6052,14 @@ function sheetHTML(inv){
       '<tbody>' + rows.join('') + '</tbody>' +
     '</table>' +
     '<div class="sheet-sum">' +
-      '<div class="sheet-kor"><span class="kor-label">' + esc(tr('sheet.wordsLabel')) + '</span><span class="kor-text">' + esc(amountWords(inv.vatMode, t.grand)) + '</span></div>' +
+      '<div class="sheet-kor"><span class="kor-label">' + esc(wordsLabel) + '</span><span class="kor-text">' + esc(words) + '</span></div>' +
       '<div class="sheet-lines">' +
-        '<div class="sl"><span>' + esc(tr('sheet.supply')) + '</span><b>' + comma(t.supply) + '</b></div>' +
-        '<div class="sl"><span>' + esc(vatShort(inv.vatMode)) + '</span><b>' + comma(t.vat) + '</b></div>' +
-        '<div class="sl grand"><span>' + esc(tr('sheet.grand')) + '</span><b>' + comma(t.grand) + '</b></div>' +
+        '<div class="sl"><span>' + esc(tr('sheet.supply')) + '</span><b>' + esc(sheetMoney(mcur, disp.supply)) + '</b></div>' +
+        '<div class="sl"><span>' + esc(vatShort(inv.vatMode)) + '</span><b>' + esc(sheetMoney(mcur, disp.vat)) + '</b></div>' +
+        '<div class="sl grand"><span>' + esc(tr('sheet.grand')) + '</span><b>' + esc(sheetMoney(mcur, disp.grand)) + '</b></div>' +
       '</div>' +
     '</div>' +
+    curLine +
     '<div class="sheet-memo">' +
       '<div class="memo-label">' + esc(tr('sheet.memo')) + '</div>' +
       '<div class="memo-text">' + (inv.memo ? esc(inv.memo) : '—') + '</div>' +
@@ -5590,6 +6155,15 @@ function filteredInvoices(){
     return hay.indexOf(q) >= 0;
   });
 }
+/* 발행 내역 카드의 금액 표기 */
+function invAmtText(inv, krw){
+  var c = curCode(inv && inv.cur);
+  return c === 'KRW' ? comma(krw) : sheetMoney(c, invConv(inv, krw, c));
+}
+function invCurUnit(inv){
+  var c = curCode(inv && inv.cur);
+  return c === 'KRW' ? tr('unit.money').trim() : c;
+}
 function cardHTML(inv){
   var typeLabel = typeLabelOf(inv.type);
   var paid = inv.status === 'paid';
@@ -5603,7 +6177,7 @@ function cardHTML(inv){
     '</div>' +
     '<div class="hcard-main">' +
       '<div class="hclient">' + esc(inv.clientName || tr('card.noName')) + '</div>' +
-      '<div class="hamount">' + comma(inv.grandTotal || 0) + '<span>' + esc(tr('unit.money').trim()) + '</span></div>' +
+      '<div class="hamount">' + esc(invAmtText(inv, inv.grandTotal || 0)) + '<span>' + esc(invCurUnit(inv)) + '</span></div>' +
     '</div>' +
     '<div class="hcard-meta">' + esc(dateDot(inv.issueDate)) + ' · ' + esc(tr('card.metaItems', { n: count })) +
       (inv.dueDate ? ' · ' + esc(tr('card.metaDue', { date: dateDot(inv.dueDate) })) : '') + '</div>' +
@@ -6304,7 +6878,7 @@ function normalizeFav(f){
     spec: String(f && f.spec != null ? f.spec : ''),
     qty: Number(f && f.qty) || 1,
     price: Math.round(Math.abs(Number(f && f.price) || 0)),
-    cur: (f && (f.cur === 'USD' || f.cur === 'RMB')) ? f.cur : 'KRW',
+    cur: (f && curKnown(f.cur)) ? curCode(f.cur) : 'KRW',
     fx: fxRound2(Number(f && f.fx) || 0),
     kind: normKind(f && f.kind)
   };
@@ -6982,14 +7556,21 @@ function exportPNG(inv){
 
     /* totals */
     var t = calcTotals(inv.vatMode, items);
+    var mcur = curCode(inv.cur);
+    var sraw = String(inv.cur2 == null ? '' : inv.cur2).trim();
+    var scur = sraw ? curCode(sraw) : '';
+    if (scur === mcur) scur = '';
+    var disp = curDispTotals(t, mcur, invRate(inv, mcur));
+    var pngWords = mcur === 'KRW' ? amountWords(inv.vatMode, t.grand) : tr('cur.refKrw', { amt: won(t.grand) });
+    var pngWordsLabel = mcur === 'KRW' ? tr('sheet.wordsLabel') : tr('cur.baseLabel');
     var by = ty + headH + rows * rowH + 24;
     ctx.fillStyle = '#F7F4EC';
     rr(L, by, IW, 54, 4); ctx.fill();
     ctx.strokeStyle = '#DED7C8';
     rr(L + 0.5, by + 0.5, IW - 1, 53, 4); ctx.stroke();
-    text(tr('sheet.wordsLabel'), L + 14, by + 20, '700 9.5px ' + SANS, '#8A8578');
-    text(cut(amountWords(inv.vatMode, t.grand), IW - 14 - 20 - 170, '600 12.5px ' + SANS), L + 14, by + 41, '600 12.5px ' + SANS, '#273B59');
-    text(comma(t.grand), R - 14, by + 37, '700 24px ' + MONO, '#18181B', 'right');
+    text(pngWordsLabel, L + 14, by + 20, '700 9.5px ' + SANS, '#8A8578');
+    text(cut(pngWords, IW - 14 - 20 - 170, '600 12.5px ' + SANS), L + 14, by + 41, '600 12.5px ' + SANS, '#273B59');
+    text(sheetMoney(mcur, disp.grand), R - 14, by + 37, '700 24px ' + MONO, '#18181B', 'right');
 
     var dy = by + 54 + 24;
     text(tr('sheet.memo'), L, dy, '700 9.5px ' + SANS, '#8A8578');
@@ -7013,13 +7594,18 @@ function exportPNG(inv){
     var tl = dy;
     var tlx = R - 172;
     text(cut(tr('sheet.supply'), 150, '500 10.5px ' + SANS), tlx, tl, '500 10.5px ' + SANS, '#8A8578');
-    text(comma(t.supply), R, tl, '500 11px ' + MONO, '#18181B', 'right');
+    text(sheetMoney(mcur, disp.supply), R, tl, '500 11px ' + MONO, '#18181B', 'right');
     text(cut(vatShort(inv.vatMode), 150, '500 10.5px ' + SANS), tlx, tl + 19, '500 10.5px ' + SANS, '#8A8578');
-    text(comma(t.vat), R, tl + 19, '500 11px ' + MONO, '#18181B', 'right');
+    text(sheetMoney(mcur, disp.vat), R, tl + 19, '500 11px ' + MONO, '#18181B', 'right');
     ctx.strokeStyle = '#18181B'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(tlx, tl + 27); ctx.lineTo(R, tl + 27); ctx.stroke();
     text(cut(tr('t.grand'), 150, '700 11px ' + SANS), tlx, tl + 46, '700 11px ' + SANS, '#18181B');
-    text(comma(t.grand) + moneyUnitText(), R, tl + 46, '700 14px ' + MONO, '#18181B', 'right');
+    text(mcur === 'KRW' ? comma(t.grand) + moneyUnitText() : sheetMoney(mcur, disp.grand), R, tl + 46, '700 14px ' + MONO, '#18181B', 'right');
+    if (mcur !== 'KRW' || scur){
+      var refTxt = mcur !== 'KRW' ? mcur : '';
+      if (scur) refTxt = (refTxt ? refTxt + ' · ' : '') + '≈ ' + curSym(scur) + fxAmtText(scur, invConv(inv, t.grand, scur));
+      if (refTxt) text(cut(refTxt, 300, '500 9px ' + MONO), R, tl + 62, '500 9px ' + MONO, '#8A8578', 'right');
+    }
 
     text(inv.type === 'receipt' ? tr('sheet.footReceipt') : tr('sheet.footStatement'), W / 2, H - 62, '500 10px ' + SANS, '#8A8578', 'center');
     text(tr('sheet.issueDate') + ' ' + dateLong(inv.issueDate), W / 2, H - 44, '500 9.5px ' + MONO, '#A29C8E', 'center');
@@ -7218,6 +7804,24 @@ function bind(){
     if (undo) undo.addEventListener('click', fxUndoLast);
     var useT = $('btnUseTotal');
     if (useT) useT.addEventListener('click', fxUseTotal);
+    var addSel = $('fxAddSel');
+    if (addSel) addSel.addEventListener('change', function(){
+      var v = String(this.value || '');
+      this.value = '';
+      if (v) fxAddCur(v);
+    });
+    var fcur = $('fCur');
+    if (fcur) fcur.addEventListener('change', function(){
+      state.form.cur = curCode(this.value);
+      this.value = state.form.cur;
+      refreshCreate();
+    });
+    var fcur2 = $('fCur2');
+    if (fcur2) fcur2.addEventListener('change', function(){
+      state.form.cur2 = String(this.value).trim() ? curCode(this.value) : '';
+      this.value = state.form.cur2;
+      refreshCreate();
+    });
     var tgt = $('fxTarget');
     if (tgt){
       tgt.addEventListener('input', function(){
@@ -7383,6 +7987,8 @@ function boot(){
   fxLoadRates();
   fxRenderRates();
   fxRenderAnchor();
+  fxRenderAddSel();
+  setFormCur('KRW', '');
   fxUpdateHint();
   fxUpdateRevNote();
 
@@ -7434,6 +8040,27 @@ if (typeof globalThis !== 'undefined' && globalThis.__invoiceTest){
     fxRound: fxRound,
     fxAmtText: fxAmtText,
     fxRateText: fxRateText,
+    /* 통화 확장 (11종) */
+    curs: function(){ return CURS.slice(); },
+    curInfo: curMeta,
+    curCode: curCode,
+    curSym: curSym,
+    curDec: curDec,
+    curOptionsHTML: curOptionsHTML,
+    moneyFor: moneyFor,
+    sheetMoney: sheetMoney,
+    curDispTotals: curDispTotals,
+    fxPer: fxPer,
+    fxItemTotals: fxItemTotals,
+    fxBoardCurs: fxBoardCurs,
+    fxRates: function(){ return fx.rates; },
+    fxState: function(){ return fx; },
+    fxAddCur: fxAddCur,
+    fxRemoveCur: fxRemoveCur,
+    fxMainCur: fxMainCur,
+    fxSecondCur: fxSecondCur,
+    fxTargetKrw: fxTargetKrw,
+    invRate: invRate,
     supplyForTotal: supplyForTotal,
     allocatePrices: allocatePrices,
     normKind: normKind,
