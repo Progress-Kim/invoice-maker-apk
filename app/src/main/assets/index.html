@@ -435,6 +435,17 @@ textarea.input{resize:vertical;min-height:66px;line-height:1.5;}
 .mini-field{display:block;min-width:0;}
 .mini-field > span{display:block;font-size:10px;font-weight:700;color:var(--ink-3);margin-bottom:3px;}
 .mini-field .input{padding:7px 8px;font-size:13.5px;}
+/* 품목 한 줄의 개별 할인(금액 · %) — 이미 올린 일반 품목에 바로 건다 */
+.item-disc{grid-column:1/-1;display:flex;align-items:center;gap:5px;min-width:0;}
+.item-disc[hidden]{display:none;}
+.item-disc .disc-lab{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.02em;color:var(--ink-3);}
+.item-disc .disc-in{flex:0 1 96px;min-width:56px;padding:4px 6px;font-size:12.5px;text-align:right;}
+.item-disc .kind-sel{max-width:50px;padding:2px 1px 2px 3px;font-size:10px;}
+.item-disc .disc-prev{flex:1 1 auto;min-width:0;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-variant-numeric:tabular-nums;}
+.item-row.has-itemdisc .disc-prev{color:var(--stamp);font-weight:700;}
+.item-row.has-itemdisc .item-amt b{color:var(--stamp);}
+.item-row.has-itemdisc .item-amt .amt-pre{color:var(--stamp);}
 .item-foot{
   display:flex;
   justify-content:space-between;
@@ -1122,6 +1133,10 @@ body[data-tab="create"] .actionbar{display:flex;}
 .sheet-table td.c-price.is-svc{color:var(--ok);}
 .sheet-table td.c-amt.is-disc{color:var(--stamp);}
 .sheet-table td.c-amt.is-svc{color:var(--ink-3);}
+.sheet-table tr.is-itemdisc td.c-amt{color:var(--stamp);}
+.sheet-table .c-name-in{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;overflow:hidden;line-height:1.25;}
+.sheet-table .c-name-in .c-name-t{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sheet-table .c-name-in .tag-note{margin:0;padding:0 3px;font-size:7.5px;line-height:1.5;}
 
 .sheet-sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,138px);gap:7px;margin-top:9px;align-items:start;}
 .sheet-kor{
@@ -1972,6 +1987,7 @@ ko: {
   'item.discountPh': '할인액',
   'item.percentPh': '할인율 (%)',
   'disc.modeAria': '할인 방식',
+  'item.discountAria': '이 품목에 적용할 할인 (금액 또는 %)',
   'disc.amount': '금액',
   'disc.percent': '%',
   'item.freePh': '무상',
@@ -2100,6 +2116,7 @@ ko: {
   'toast.discountTooBig': '할인액이 목표 합계보다 커서 맞출 수 없어요',
   'toast.pctTooBig': '할인율 합계가 100% 이상이라 맞출 수 없어요',
   'toast.reversedPercent': ' · 할인율 {{pct}}% 반영',
+  'toast.reversedItem': ' · 품목 할인 반영',
   'toast.reversed': '{{n}}개 품목에 {{amt}}을 나눴어요',
   'toast.reversedDiscount': ' · 할인 {{amt}} 반영',
   'toast.reversedTotal': ' · 합계 {{amt}}',
@@ -2274,6 +2291,7 @@ en: {
   'item.discountPh': 'Discount',
   'item.percentPh': 'Rate (%)',
   'disc.modeAria': 'Discount type',
+  'item.discountAria': 'Discount for this item (amount or %)',
   'disc.amount': 'Amount',
   'disc.percent': '%',
   'item.freePh': 'Free',
@@ -2402,6 +2420,7 @@ en: {
   'toast.discountTooBig': 'The discount is larger than the target total',
   'toast.pctTooBig': 'The total discount rate is 100% or more, so it cannot be matched',
   'toast.reversedPercent': ' · {{pct}}% discount applied',
+  'toast.reversedItem': ' · item discounts applied',
   'toast.reversed': 'Split {{amt}} across {{n}} items',
   'toast.reversedDiscount': ' · discount {{amt}} applied',
   'toast.reversedTotal': ' · total {{amt}}',
@@ -2576,6 +2595,7 @@ ja: {
   'item.discountPh': '割引額',
   'item.percentPh': '割引率 (%)',
   'disc.modeAria': '割引の種類',
+  'item.discountAria': 'この品目に適用する割引（金額または%）',
   'disc.amount': '金額',
   'disc.percent': '%',
   'item.freePh': '無償',
@@ -2704,6 +2724,7 @@ ja: {
   'toast.discountTooBig': '割引額が目標合計を超えているため合わせられません',
   'toast.pctTooBig': '割引率の合計が100%以上のため合わせられません',
   'toast.reversedPercent': ' · 割引率 {{pct}}% を反映',
+  'toast.reversedItem': ' · 品目ごとの割引を反映',
   'toast.reversed': '{{n}}件の品目に {{amt}} を配分しました',
   'toast.reversedDiscount': ' · 割引 {{amt}} を反映',
   'toast.reversedTotal': ' · 合計 {{amt}}',
@@ -2878,6 +2899,7 @@ zh: {
   'item.discountPh': '折扣额',
   'item.percentPh': '折扣率 (%)',
   'disc.modeAria': '折扣方式',
+  'item.discountAria': '此项目的折扣（金额或 %）',
   'disc.amount': '金额',
   'disc.percent': '%',
   'item.freePh': '赠送',
@@ -3006,6 +3028,7 @@ zh: {
   'toast.discountTooBig': '折扣金额大于目标合计，无法匹配',
   'toast.pctTooBig': '折扣率合计为100%以上，无法匹配',
   'toast.reversedPercent': ' · 已计入折扣率 {{pct}}%',
+  'toast.reversedItem': ' · 已计入项目折扣',
   'toast.reversed': '已将 {{amt}} 分摊到 {{n}} 个项目',
   'toast.reversedDiscount': ' · 已计入折扣 {{amt}}',
   'toast.reversedTotal': ' · 合计 {{amt}}',
@@ -3180,6 +3203,7 @@ es: {
   'item.discountPh': 'Descuento',
   'item.percentPh': 'Tasa (%)',
   'disc.modeAria': 'Tipo de descuento',
+  'item.discountAria': 'Descuento de este concepto (importe o %)',
   'disc.amount': 'Importe',
   'disc.percent': '%',
   'item.freePh': 'Gratis',
@@ -3308,6 +3332,7 @@ es: {
   'toast.discountTooBig': 'El descuento supera el total objetivo',
   'toast.pctTooBig': 'La tasa total de descuento es del 100 % o más, no se puede ajustar',
   'toast.reversedPercent': ' · tasa del {{pct}}% aplicada',
+  'toast.reversedItem': ' · descuentos por concepto aplicados',
   'toast.reversed': 'Se repartieron {{amt}} entre {{n}} conceptos',
   'toast.reversedDiscount': ' · descuento {{amt}} aplicado',
   'toast.reversedTotal': ' · total {{amt}}',
@@ -3482,6 +3507,7 @@ fr: {
   'item.discountPh': 'Remise',
   'item.percentPh': 'Taux (%)',
   'disc.modeAria': 'Type de remise',
+  'item.discountAria': 'Remise de cet article (montant ou %)',
   'disc.amount': 'Montant',
   'disc.percent': '%',
   'item.freePh': 'Offert',
@@ -3610,6 +3636,7 @@ fr: {
   'toast.discountTooBig': 'La remise dépasse le total visé',
   'toast.pctTooBig': 'Le taux total de remise atteint 100 % ou plus, impossible d’ajuster',
   'toast.reversedPercent': ' · taux de {{pct}} % appliqué',
+  'toast.reversedItem': ' · remises par article appliquées',
   'toast.reversed': '{{amt}} répartis sur {{n}} articles',
   'toast.reversedDiscount': ' · remise {{amt}} appliquée',
   'toast.reversedTotal': ' · total {{amt}}',
@@ -3784,6 +3811,7 @@ de: {
   'item.discountPh': 'Rabatt',
   'item.percentPh': 'Satz (%)',
   'disc.modeAria': 'Rabattart',
+  'item.discountAria': 'Rabatt für diese Position (Betrag oder %)',
   'disc.amount': 'Betrag',
   'disc.percent': '%',
   'item.freePh': 'Gratis',
@@ -3912,6 +3940,7 @@ de: {
   'toast.discountTooBig': 'Der Rabatt ist größer als die Zielsumme',
   'toast.pctTooBig': 'Die Rabattsätze ergeben 100 % oder mehr, Anpassung nicht möglich',
   'toast.reversedPercent': ' · {{pct}} % Rabatt berücksichtigt',
+  'toast.reversedItem': ' · Positionsrabatte berücksichtigt',
   'toast.reversed': '{{amt}} auf {{n}} Positionen verteilt',
   'toast.reversedDiscount': ' · Rabatt {{amt}} berücksichtigt',
   'toast.reversedTotal': ' · Summe {{amt}}',
@@ -4402,14 +4431,49 @@ function clampPct(p){
 }
 function discPctOf(it){ return clampPct(Number(it && it.price) || 0); }
 function pctText(p){ return String(Math.round(clampPct(p) * 100) / 100); }
-/* 일반 품목의 할인 전 합계(총액). 퍼센트 할인의 계산 기준이 된다 */
+/* 일반 품목의 할인 전 합계(총액) */
 function normalGross(items){
   var sum = 0;
   (items || []).forEach(function(it){
-    if (normKind(it && it.kind) === 'normal') sum += itemAmount(it);
+    if (normKind(it && it.kind) === 'normal') sum += lineGross(it);
   });
   return sum;
 }
+/* 개별 할인을 뺀 일반 품목 합계. 계산서 전체 할인(퍼센트)의 기준이 된다 */
+function normalNet(items){
+  var sum = 0;
+  (items || []).forEach(function(it){
+    if (normKind(it && it.kind) === 'normal') sum += lineNet(it);
+  });
+  return sum;
+}
+/* 품목 한 줄의 개별 할인: 이미 올린 일반 품목에도 금액·퍼센트로 바로 할인을 건다.
+   itemDiscount(0 이상) + itemDiscountMode('amount' | 'percent'). 일반 품목에만 쓴다. */
+function normItemDiscMode(m){ return m === 'percent' ? 'percent' : 'amount'; }
+function itemDiscModeOf(it){ return normItemDiscMode(it && it.itemDiscountMode); }
+function itemDiscValue(it){
+  var v = Number(it && it.itemDiscount) || 0;
+  return v > 0 ? v : 0;
+}
+/* 품목 한 줄의 할인 전 금액(원화 피벗) */
+function lineGross(it){
+  var q = Number(it && it.qty) || 0;
+  var p = Math.abs(Number(it && it.price) || 0);
+  return Math.round(q * p);
+}
+/* 품목 한 줄의 개별 할인액(원화, 양수). 줄 금액을 넘지 않는다 */
+function lineDiscount(it){
+  var g = lineGross(it);
+  if (!(g > 0)) return 0;
+  var v = itemDiscValue(it);
+  if (!(v > 0)) return 0;
+  var d = itemDiscModeOf(it) === 'percent' ? Math.round(g * clampPct(v) / 100) : Math.round(v);
+  if (d > g) d = g;
+  if (d < 0) d = 0;
+  return d;
+}
+/* 품목 한 줄의 개별 할인 후 금액 */
+function lineNet(it){ return lineGross(it) - lineDiscount(it); }
 /* 퍼센트 할인율 합계(%) — 역산 공식에 쓴다 */
 function discountPctSum(items){
   var s = 0;
@@ -4434,15 +4498,13 @@ function itemAmount(it, base){
   if (kind === 'service') return 0;
   var q = Number(it && it.qty) || 0;
   var p = Math.abs(Number(it && it.price) || 0);
-  if (kind === 'discount'){
-    if (discModeOf(it) === 'percent') return -Math.round((Number(base) || 0) * clampPct(Number(it.price) || 0) / 100);
-    return -Math.round(q * p);
-  }
-  return Math.round(q * p);
+  if (kind === 'normal') return lineNet(it);
+  if (discModeOf(it) === 'percent') return -Math.round((Number(base) || 0) * clampPct(Number(it.price) || 0) / 100);
+  return -Math.round(q * p);
 }
-/* 품목 전체 합계(할인 반영). 퍼센트 할인 기준은 한 번만 구해 모든 줄에 쓴다 */
+/* 품목 전체 합계(할인 반영). 퍼센트 할인 기준(개별 할인 후 일반 합계)은 한 번만 구해 모든 줄에 쓴다 */
 function itemsSum(items){
-  var base = normalGross(items);
+  var base = normalNet(items);
   var sum = 0;
   (items || []).forEach(function(it){ sum += itemAmount(it, base); });
   return sum;
@@ -4462,6 +4524,15 @@ function kindAmountText(it, base){
   var amt = itemAmount(it, base);
   if (kind === 'discount') return amt ? '-' + comma(Math.abs(amt)) : '';
   return amt ? comma(amt) : '';
+}
+/* 미리보기·PNG의 품명 옆 개별 할인 표시: '할인 10% -6,053' */
+function itemDiscNote(it){
+  if (normKind(it && it.kind) !== 'normal') return '';
+  var d = lineDiscount(it);
+  if (!(d > 0)) return '';
+  var head = tr('kind.discount');
+  if (itemDiscModeOf(it) === 'percent') head += ' ' + pctText(itemDiscValue(it)) + '%';
+  return head + ' -' + comma(d);
 }
 /* 문서에 보이는 품명: 퍼센트 할인은 '품명 (10%)' */
 function itemNameText(it){
@@ -4566,7 +4637,9 @@ function loadFavs(){
       cur: curKnown(f.cur) ? curCode(f.cur) : 'KRW',
       fx: fxRound2(Number(f.fx) || 0),
       kind: normKind(f.kind),
-      discountMode: normDiscMode(f.discountMode)
+      discountMode: normDiscMode(f.discountMode),
+      itemDiscount: Math.max(0, Number(f.itemDiscount) || 0),
+      itemDiscountMode: normItemDiscMode(f.itemDiscountMode)
     });
   }
   return out;
@@ -4585,8 +4658,10 @@ function setFavList(list){
   queueCloudSync();
 }
 function favKey(f){
-  return [f && f.name || '', f && f.spec || '', (f && f.cur) || 'KRW', normKind(f && f.kind),
-    normKind(f && f.kind) === 'discount' ? normDiscMode(f && f.discountMode) : ''].join('\u0001');
+  var kind = normKind(f && f.kind);
+  return [f && f.name || '', f && f.spec || '', (f && f.cur) || 'KRW', kind,
+    kind === 'discount' ? normDiscMode(f && f.discountMode) : '',
+    kind === 'normal' ? String(Math.max(0, Number(f && f.itemDiscount) || 0)) + '|' + normItemDiscMode(f && f.itemDiscountMode) : ''].join('\u0001');
 }
 function isFavOpen(){
   var p = $('favPanel');
@@ -4629,6 +4704,9 @@ function renderFavs(){
     if (f.spec) meta.push(f.spec);
     if (Number(f.qty) !== 1) meta.push('×' + trimNum(f.qty));
     meta.push(priceText);
+    if (kind === 'normal' && Number(f.itemDiscount) > 0){
+      meta.push(tr('kind.discount') + (normItemDiscMode(f.itemDiscountMode) === 'percent' ? ' ' + pctText(f.itemDiscount) + '%' : ' ' + comma(f.itemDiscount) + moneyUnitText()));
+    }
     html += '<div class="fav-item">' +
       '<button type="button" class="fav-add" data-act="use" data-i="' + i + '">' +
         '<span class="fav-name">' + tag + esc(f.name || tr('item.namePh')) + '</span>' +
@@ -4659,7 +4737,10 @@ function rowToFav(row){
   var cur = fxCurOf(curEl);
   var fxv = fxEl ? fxRound2(num(fxEl.value)) : 0;
   if (kind !== 'normal' || cur === 'KRW'){ cur = 'KRW'; fxv = 0; }
-  return { name: name, spec: spec, qty: qty || 1, price: price, cur: cur, fx: fxv, kind: kind, discountMode: dmode };
+  var idisc = kind === 'normal' ? rowItemDiscValue(row) : 0;
+  return { name: name, spec: spec, qty: qty || 1, price: price, cur: cur, fx: fxv, kind: kind, discountMode: dmode,
+    itemDiscount: kind === 'normal' ? (rowItemDiscMode(row) === 'percent' ? clampPct(idisc) : Math.round(idisc)) : 0,
+    itemDiscountMode: kind === 'normal' ? rowItemDiscMode(row) : 'amount' };
 }
 function favFromRow(row){
   var fav = rowToFav(row);
@@ -4695,7 +4776,9 @@ function markFavStars(){
 }
 function favToItem(f){
   return { name: f.name, spec: f.spec, qty: f.qty || 1, price: f.price, fxCur: f.cur, fx: f.fx, kind: f.kind,
-    discountMode: normDiscMode(f.discountMode) };
+    discountMode: normDiscMode(f.discountMode),
+    itemDiscount: Math.max(0, Number(f.itemDiscount) || 0),
+    itemDiscountMode: normItemDiscMode(f.itemDiscountMode) };
 }
 function insertFav(i){
   var list = favList();
@@ -4821,6 +4904,28 @@ function rowDiscMode(row){
   var sel = row && row.querySelector ? row.querySelector('[data-f="discmode"]') : null;
   return normDiscMode(sel ? sel.value : 'amount');
 }
+/* 줄의 개별 할인 방식·값 (일반 줄) */
+function rowItemDiscMode(row){
+  var sel = row && row.querySelector ? row.querySelector('[data-f="itemdiscmode"]') : null;
+  return normItemDiscMode(sel ? sel.value : 'amount');
+}
+function rowItemDiscValue(row){
+  var el = row && row.querySelector ? row.querySelector('[data-f="itemdisc"]') : null;
+  var v = el ? num(el.value) : 0;
+  return v > 0 ? v : 0;
+}
+/* 화면의 한 줄을 계산용 품목으로 */
+function rowLine(row){
+  var qEl = row.querySelector('[data-f="qty"]');
+  var pEl = row.querySelector('[data-f="price"]');
+  return {
+    kind: rowKind(row),
+    qty: qEl ? num(qEl.value) : 0,
+    price: pEl ? num(pEl.value) : 0,
+    itemDiscount: rowItemDiscValue(row),
+    itemDiscountMode: rowItemDiscMode(row)
+  };
+}
 /* 줄의 종류(일반/서비스/할인)와 할인 방식에 따라 단가칸 상태를 맞춘다 */
 function applyKind(row, kind){
   if (!row || !row.querySelector) return;
@@ -4880,6 +4985,19 @@ function applyKind(row, kind){
     }
   }
   row.setAttribute('data-disc-prev', isPct ? 'percent' : 'amount');
+  /* 개별 할인 칸은 일반 줄에서만 보인다 */
+  var discBox = row.querySelector('.item-disc');
+  if (discBox) discBox.hidden = (k !== 'normal');
+  var itemModeSel = row.querySelector('[data-f="itemdiscmode"]');
+  var itemPct = false;
+  if (itemModeSel){
+    /* 값이 비어 있으면 기본값(금액)으로 맞춘다 */
+    itemModeSel.value = normItemDiscMode(itemModeSel.value);
+    itemPct = itemModeSel.value === 'percent';
+    itemModeSel.className = 'kind-sel disc-mode' + (itemPct ? ' is-percent' : '');
+  }
+  var itemIn = row.querySelector('[data-f="itemdisc"]');
+  if (itemIn) itemIn.placeholder = itemPct ? '%' : '0';
   /* 서비스·할인 줄은 원화 금액으로만 다룬다 */
   if (k !== 'normal'){
     if (curSel) curSel.value = 'KRW';
@@ -4898,6 +5016,10 @@ function fillRow(row, item){
   row.querySelector('[data-f="price"]').value = pnum ? comma(pnum) : '';
   var discSel = row.querySelector('[data-f="discmode"]');
   if (discSel) discSel.value = normDiscMode(item.discountMode);
+  var itemIn = row.querySelector('[data-f="itemdisc"]');
+  if (itemIn) itemIn.value = itemDiscValue(item) ? trimNum(itemDiscValue(item)) : '';
+  var itemModeSel = row.querySelector('[data-f="itemdiscmode"]');
+  if (itemModeSel) itemModeSel.value = normItemDiscMode(item.itemDiscountMode);
   var curSel = row.querySelector('[data-f="fxcur"]');
   var fxIn = row.querySelector('[data-f="fx"]');
   var cur = curKnown(item.fxCur) ? curCode(item.fxCur) : 'KRW';
@@ -4925,6 +5047,14 @@ function addItemRow(item){
       '<label class="mini-field"><span data-i18n="item.spec">' + esc(tr('item.spec')) + '</span><input class="input" data-f="spec" type="text" placeholder="' + esc(tr('item.specPh')) + '" data-i18n-ph="item.specPh" autocomplete="off"></label>' +
       '<label class="mini-field"><span data-i18n="item.qty">' + esc(tr('item.qty')) + '</span><input class="input mono" data-f="qty" type="text" inputmode="decimal" value="1" autocomplete="off"></label>' +
       '<label class="mini-field"><span data-i18n="item.price">' + esc(tr('item.price')) + '</span><input class="input mono" data-f="price" type="text" inputmode="numeric" placeholder="' + esc(tr('item.pricePh')) + '" autocomplete="off"></label>' +
+      '<div class="item-disc" data-role="itemdisc" hidden>' +
+        '<span class="disc-lab" data-i18n="kind.discount">' + esc(tr('kind.discount')) + '</span>' +
+        '<input class="input mono disc-in" data-f="itemdisc" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="' + esc(tr('item.discountAria')) + '" data-i18n-aria="item.discountAria">' +
+        '<select class="kind-sel disc-mode" data-f="itemdiscmode" aria-label="' + esc(tr('disc.modeAria')) + '" data-i18n-aria="disc.modeAria">' +
+          '<option value="amount" data-i18n="disc.amount">' + esc(tr('disc.amount')) + '</option><option value="percent" data-i18n="disc.percent">%</option>' +
+        '</select>' +
+        '<span class="disc-prev" data-role="discpreview"></span>' +
+      '</div>' +
     '</div>' +
     '<div class="item-foot">' +
       '<span class="item-left">' +
@@ -5004,9 +5134,15 @@ function readItems(){
       kind: kind
     };
     if (kind === 'discount') item.discountMode = dmode;
+    if (kind === 'normal'){
+      var idisc = rowItemDiscValue(r);
+      var imode = rowItemDiscMode(r);
+      item.itemDiscount = imode === 'percent' ? clampPct(idisc) : Math.round(idisc);
+      item.itemDiscountMode = imode;
+    }
     out.push(item);
   }
-  var base = normalGross(out);
+  var base = normalNet(out);
   for (var j = 0; j < out.length; j++) out[j].amount = itemAmount(out[j], base);
   return out;
 }
@@ -5777,10 +5913,26 @@ function fxItemTotals(){
     if (r.price > 0) return r.qty * r.price;
     return 0;
   }
-  /* 퍼센트 할인 기준: 일반 품목의 할인 전 합계(원화) */
+  /* 품목 줄의 개별 할인(원화) */
+  function rowDisc(r, gross){
+    if (!(gross > 0)) return 0;
+    var el = r.row.querySelector('[data-f="itemdisc"]');
+    var v = el ? num(el.value) : 0;
+    if (!(v > 0)) return 0;
+    var sel = r.row.querySelector('[data-f="itemdiscmode"]');
+    var d = normItemDiscMode(sel ? sel.value : 'amount') === 'percent'
+      ? Math.round(gross * clampPct(v) / 100) : Math.round(v);
+    if (d > gross) d = gross;
+    return d > 0 ? d : 0;
+  }
+  function rowNet(r){
+    var g = rowKrw(r);
+    return g - rowDisc(r, g);
+  }
+  /* 퍼센트 할인 기준: 개별 할인을 뺀 일반 품목 합계(원화) */
   var normalKrw = 0, i;
   for (i = 0; i < rows.length; i++){
-    if (rowKind(rows[i].row) === 'normal') normalKrw += rowKrw(rows[i]);
+    if (rowKind(rows[i].row) === 'normal') normalKrw += rowNet(rows[i]);
   }
   for (i = 0; i < rows.length; i++){
     var r = rows[i];
@@ -5791,7 +5943,7 @@ function fxItemTotals(){
       sign = -1;
       k = rowDiscMode(r.row) === 'percent' ? normalKrw * clampPct(r.price) / 100 : rowKrw(r);
     } else {
-      k = rowKrw(r);
+      k = rowNet(r);
     }
     krw += sign * k;
     if (k) any = true;
@@ -5992,6 +6144,103 @@ function fxApplySteps(prices, steps){
   for (i = 0; i < steps.length; i++) prices[steps[i].i] += steps[i].d;
   return true;
 }
+/* 단가 price 일 때의 순액: gross*(1 - pct/100) - amt (원 단위 반올림, 줄 금액을 넘지 않는다) */
+function netAtPrice(price, qty, pct, amt){
+  var g = Math.round(fxNum(qty) * fxNum(price));
+  if (!(g > 0)) return 0;
+  var p = clampPct(fxNum(pct));
+  var d = p > 0 ? Math.round(g * p / 100) : Math.max(0, Math.round(fxNum(amt)));
+  if (d > g) d = g;
+  return g - d;
+}
+/* 남은 차액을 여러 품목 단가를 ±1 씩 움직여 맞추는 조합 찾기 (개별 할인 반영) */
+function fxNetSteps(prices, qty, pct, amt, act, R){
+  function delta(i, sd){
+    if (sd < 0 && prices[i] <= 0) return 0;
+    var d = netAtPrice(prices[i] + sd, qty[i], pct[i], amt[i]) - netAtPrice(prices[i], qty[i], pct[i], amt[i]);
+    return d;
+  }
+  function rec(rem, depth){
+    if (rem === 0) return true;
+    if (depth >= 4) return false;
+    for (var a = 0; a < act.length; a++){
+      var i = act[a];
+      for (var sd = 1; sd >= -1; sd -= 2){
+        var d = delta(i, sd);
+        if (!d) continue;
+        if (Math.abs(rem - d) >= Math.abs(rem)) continue;
+        prices[i] += sd;
+        if (rec(rem - d, depth + 1)) return true;
+        prices[i] -= sd;
+      }
+    }
+    return false;
+  }
+  return rec(R, 0);
+}
+/* 목표 순액(개별 할인 반영 후 일반 합계)을 비중대로 나눠 단가를 맞춘다 */
+function allocateNetPrices(target, rows){
+  var t = Math.round(fxNum(target));
+  var n = rows ? rows.length : 0;
+  var prices = new Array(n);
+  var i;
+  for (i = 0; i < n; i++) prices[i] = 0;
+  if (!n) return { prices: prices, sum: 0, exact: false };
+  var qty = [], w = [], pct = [], amt = [], act = [], tw = 0;
+  for (i = 0; i < n; i++){
+    var q = fxNum(rows[i].qty);
+    qty.push(q > 0 ? q : 0);
+    pct.push(q > 0 ? clampPct(fxNum(rows[i].pct)) : 0);
+    amt.push(q > 0 ? Math.max(0, Math.round(fxNum(rows[i].amt))) : 0);
+    var wi = fxNum(rows[i].weight);
+    w.push(wi > 0 && q > 0 ? wi : 0);
+  }
+  /* 100% 할인된 줄은 순액을 받을 수 없으니 뺀다 */
+  for (i = 0; i < n; i++){
+    if (qty[i] > 0 && pct[i] < 100){ act.push(i); tw += w[i]; }
+  }
+  if (!act.length) return { prices: prices, sum: 0, exact: false };
+  if (tw <= 0){
+    tw = 0;
+    for (i = 0; i < act.length; i++){ w[act[i]] = qty[act[i]]; tw += w[act[i]]; }
+  }
+  function total(){
+    var s = 0;
+    for (var k = 0; k < act.length; k++) s += netAtPrice(prices[act[k]], qty[act[k]], pct[act[k]], amt[act[k]]);
+    return s;
+  }
+  /* 1차: 목표 순액을 비중대로 나누고, 개별 할인을 되돌려 놓을 할인 전 금액을 구한다 */
+  for (i = 0; i < act.length; i++){
+    var idx = act[i];
+    var share = Math.max(0, Math.round(t * (w[idx] / tw)));
+    var g = solveGrossForNet(share + amt[idx], pct[idx] > 0 ? [pct[idx]] : []);
+    var p0 = Math.floor(g / qty[idx]);
+    prices[idx] = p0 > 0 ? p0 : 0;
+  }
+  /* 2차: 원 단위 반올림 차이를 단가 ±1 로 흡수 */
+  var R = t - total();
+  var guard = 0;
+  while (R !== 0 && guard++ < 20000){
+    var pick = -1, pickGap = Math.abs(R), pickDir = 0;
+    for (i = 0; i < act.length; i++){
+      var ii = act[i];
+      for (var sd = 1; sd >= -1; sd -= 2){
+        if (sd < 0 && prices[ii] <= 0) continue;
+        var dlt = netAtPrice(prices[ii] + sd, qty[ii], pct[ii], amt[ii]) - netAtPrice(prices[ii], qty[ii], pct[ii], amt[ii]);
+        if (!dlt) continue;
+        if ((R > 0) !== (dlt > 0)) continue;
+        var gap = Math.abs(R - dlt);
+        if (gap < pickGap){ pickGap = gap; pick = ii; pickDir = sd; }
+      }
+    }
+    if (pick < 0) break;
+    prices[pick] += pickDir;
+    R = t - total();
+  }
+  if (R !== 0 && fxNetSteps(prices, qty, pct, amt, act, R)) R = t - total();
+  var sum = total();
+  return { prices: prices, sum: sum, exact: sum === t };
+}
 function fxMainCur(){ return curCode(state.form.cur); }
 function fxSecondCur(){
   var s = String(state.form.cur2 == null ? '' : state.form.cur2).trim();
@@ -6089,6 +6338,8 @@ function fxReverse(){
   var pctSum = 0;
   var pcts = [];
   var normalCount = 0;
+  var canAdjust = false;
+  var hasItemDisc = false;
   var i;
   for (i = 0; i < rows.length; i++){
     var r = rows[i];
@@ -6110,26 +6361,34 @@ function fxReverse(){
     var weight = 0;
     if (r.cur !== 'KRW' && r.fx > 0 && p[r.cur] > 0) weight = r.qty * r.fx * p[r.cur];
     else if (r.price > 0) weight = r.qty * r.price;
-    list.push({ qty: r.qty, weight: weight });
+    /* 품목 줄 개별 할인(% 또는 금액)도 역산에 반영한다 */
+    var ipct = rowItemDiscMode(r.row) === 'percent' ? clampPct(rowItemDiscValue(r.row)) : 0;
+    var iamt = rowItemDiscMode(r.row) === 'amount' ? Math.max(0, Math.round(rowItemDiscValue(r.row))) : 0;
+    if (r.qty > 0 && ipct < 100) canAdjust = true;
+    if (ipct || iamt) hasItemDisc = true;
+    list.push({ qty: r.qty, weight: weight, pct: ipct, amt: iamt });
   }
   if (!normalCount){ toast(tr('toast.noNormal'), 'warn'); return; }
+  if (!canAdjust){ toast(tr('toast.pctTooBig'), 'warn'); return; }
   if (pctSum >= 100){ toast(tr('toast.pctTooBig'), 'warn'); return; }
-  /* 할인 전 일반 합계: normal_sum*(1 - pct_sum/100) - fixed = 공급가액 목표 */
+  /* 개별 할인 후 일반 합계 S 에서 S*(1 - pct_sum/100) - fixed = 공급가액 목표 */
   var netSupply = supplyForTotal(target, state.form.vatMode);
   if (netSupply - fixed < 0){ toast(tr('toast.discountTooBig'), 'warn'); return; }
-  var preDiscount = netSupply + fixed;
-  var grossTarget = solveGrossForNet(preDiscount, pcts);
-  if (!(grossTarget >= 0)){ toast(tr('toast.discountTooBig'), 'warn'); return; }
-  var res = allocatePrices(grossTarget, list);
+  var netNormalTarget = solveGrossForNet(netSupply + fixed, pcts);
+  if (!(netNormalTarget >= 0)){ toast(tr('toast.discountTooBig'), 'warn'); return; }
+  var res = allocateNetPrices(netNormalTarget, list);
   fxUndo = fxSnapshot();
   for (var j = 0; j < rows.length; j++){
     if (rowKind(rows[j].row) !== 'normal') continue;
+    /* 100% 할인 줄은 순액에 영향이 없으니 입력한 단가를 그대로 둔다 */
+    if (rowItemDiscMode(rows[j].row) === 'percent' && clampPct(rowItemDiscValue(rows[j].row)) >= 100) continue;
     if (rows[j].el.price) rows[j].el.price.value = res.prices[j] ? comma(res.prices[j]) : '';
   }
   refreshCreate();
   fxShowUndo(true);
   var tot = updateTotals();
-  var msg = tr('toast.reversed', { n: normalCount, amt: fxShownAmt(mainCur, grossTarget) });
+  var msg = tr('toast.reversed', { n: normalCount, amt: fxShownAmt(mainCur, netNormalTarget) });
+  if (hasItemDisc) msg += tr('toast.reversedItem');
   if (fixed) msg += tr('toast.reversedDiscount', { amt: fxShownAmt(mainCur, fixed) });
   if (pctSum) msg += tr('toast.reversedPercent', { pct: pctText(pctSum) });
   if (tot.grand !== target) msg += tr('toast.reversedTotal', { amt: fxShownAmt(mainCur, tot.grand) });
@@ -6140,12 +6399,10 @@ function fxReverse(){
 function updateTotals(){
   var rows = $('itemList').querySelectorAll('.item-row');
   var base = 0, i, row, kind, q, p;
-  /* 퍼센트 할인 기준: 일반 품목의 할인 전 합계 */
+  /* 퍼센트 할인 기준: 개별 할인을 뺀 일반 품목 합계 */
   for (i = 0; i < rows.length; i++){
     if (rowKind(rows[i]) !== 'normal') continue;
-    q = num(rows[i].querySelector('[data-f="qty"]').value);
-    p = num(rows[i].querySelector('[data-f="price"]').value);
-    base += Math.round(q * p);
+    base += lineNet(rowLine(rows[i]));
   }
   var sum = 0;
   for (i = 0; i < rows.length; i++){
@@ -6153,7 +6410,8 @@ function updateTotals(){
     kind = rowKind(row);
     q = num(row.querySelector('[data-f="qty"]').value);
     p = num(row.querySelector('[data-f="price"]').value);
-    var a = itemAmount({ kind: kind, qty: q, price: p, discountMode: rowDiscMode(row) }, base);
+    var rl = kind === 'normal' ? rowLine(row) : null;
+    var a = itemAmount(rl || { kind: kind, qty: q, price: p, discountMode: rowDiscMode(row) }, base);
     sum += a;
     var cell = row.querySelector('[data-role="amount"]');
     if (cell) cell.textContent = kind === 'service' ? tr('sheet.free') : comma(a);
@@ -6166,6 +6424,18 @@ function updateTotals(){
       amtBox.classList.toggle('is-svc', kind === 'service');
       amtBox.classList.toggle('is-disc', kind === 'discount');
     }
+    /* 개별 할인 미리보기: 할인 -6,053 → 54,477 */
+    var ldisc = rl ? lineDiscount(rl) : 0;
+    var prev = row.querySelector('[data-role="discpreview"]');
+    if (prev){
+      if (ldisc > 0){
+        prev.textContent = (itemDiscModeOf(rl) === 'percent' ? pctText(itemDiscValue(rl)) + '% · ' : '') +
+          '−' + comma(ldisc) + ' → ' + comma(lineNet(rl));
+      } else {
+        prev.textContent = '';
+      }
+    }
+    if (row.classList) row.classList.toggle('has-itemdisc', ldisc > 0);
     var out = row.querySelector('[data-role="fxout"]');
     if (out){
       var curEl = row.querySelector('[data-f="fxcur"]');
@@ -6333,13 +6603,15 @@ function sheetHTML(inv){
   var typeLabel = typeLabelOf(inv.type);
   var t = calcTotals(inv.vatMode, inv.items);
   var items = inv.items || [];
-  var base = normalGross(items);
+  var base = normalNet(items);
   var rows = items.map(function(it){
     var kind = normKind(it.kind);
     var tag = kind === 'service' ? '<span class="tag tag-svc">' + esc(tr('kind.service')) + '</span>' :
       (kind === 'discount' ? '<span class="tag tag-disc">' + esc(tr('kind.discount')) + '</span>' : '');
-    return '<tr' + (kind === 'service' ? ' class="is-svc"' : (kind === 'discount' ? ' class="is-disc"' : '')) + '>' +
-      '<td class="c-name">' + tag + esc(itemNameText(it)) + '</td>' +
+    var note = itemDiscNote(it);
+    var cls = kind === 'service' ? ' class="is-svc"' : (kind === 'discount' ? ' class="is-disc"' : (note ? ' class="is-itemdisc"' : ''));
+    return '<tr' + cls + '>' +
+      '<td class="c-name">' + (note ? '<div class="c-name-in"><span class="c-name-t">' + tag + esc(itemNameText(it)) + '</span><span class="tag tag-disc tag-note">' + esc(note) + '</span></div>' : tag + esc(itemNameText(it))) + '</td>' +
       '<td class="c-spec">' + esc(it.spec || '') + '</td>' +
       '<td class="c-qty">' + (it.qty || it.qty === 0 ? esc(trimNum(it.qty)) : '') + '</td>' +
       '<td class="c-price' + (kind === 'service' ? ' is-svc' : '') + '">' + esc(kindPriceText(it)) + '</td>' +
@@ -7229,7 +7501,9 @@ function normalizeFav(f){
     cur: (f && curKnown(f.cur)) ? curCode(f.cur) : 'KRW',
     fx: fxRound2(Number(f && f.fx) || 0),
     kind: normKind(f && f.kind),
-    discountMode: normDiscMode(f && f.discountMode)
+    discountMode: normDiscMode(f && f.discountMode),
+    itemDiscount: Math.max(0, Number(f && f.itemDiscount) || 0),
+    itemDiscountMode: normItemDiscMode(f && f.itemDiscountMode)
   };
 }
 function mergeFavs(localFavs, cloudFavs){
@@ -7751,7 +8025,7 @@ function exportPNG(inv){
     var MONO = "'JetBrains Mono', monospace";
     var W = 900, L = 56, R = W - 56, IW = R - L;
     var items = inv.items || [];
-    var pngBase = normalGross(items);
+    var pngBase = normalNet(items);
     var rows = Math.max(items.length, MIN_ROWS);
     var rowH = 46, headH = 30;
     var H = 156 + 200 + 28 + headH + rows * rowH + 300;
@@ -7912,8 +8186,12 @@ function exportPNG(inv){
       var it = items[i];
       var ikind = normKind(it.kind);
       var ry2 = ty + headH + i * rowH + rowH / 2 + 4;
-      var nameStr = cut(itemNameText(it), cols[1] - cols[0] - 16 - (ikind === 'normal' ? 0 : 32), '500 12.5px ' + SANS);
-      text(nameStr, cols[0] + 8, ry2, '500 12.5px ' + SANS, '#18181B');
+      var nameFont = '500 12.5px ' + SANS;
+      var inote = itemDiscNote(it);
+      var nameMax = cols[1] - cols[0] - 16 - (ikind === 'normal' ? 0 : 32);
+      var nameStr = cut(itemNameText(it), nameMax, nameFont);
+      text(nameStr, cols[0] + 8, inote ? ry2 - 5 : ry2, nameFont, '#18181B');
+      if (inote) text(inote, cols[0] + 8, ry2 + 9, '700 8.5px ' + SANS, '#C83E37');
       if (ikind !== 'normal'){
         ctx.font = '500 12.5px ' + SANS;
         var nw = ctx.measureText(nameStr).width;
@@ -7924,7 +8202,7 @@ function exportPNG(inv){
       text(it.qty ? trimNum(it.qty) : '', cols[3] - 7, ry2, '500 12px ' + MONO, '#18181B', 'right');
       text(kindPriceText(it), cols[4] - 7, ry2, '500 12px ' + MONO, ikind === 'service' ? '#2F6B4F' : '#18181B', 'right');
       text(kindAmountText(it, pngBase), cols[5] - 8, ry2, '600 12.5px ' + MONO,
-        ikind === 'discount' ? '#C83E37' : (ikind === 'service' ? '#7A7A82' : '#18181B'), 'right');
+        ikind === 'discount' ? '#C83E37' : (ikind === 'service' ? '#7A7A82' : (lineDiscount(it) > 0 ? '#C83E37' : '#18181B')), 'right');
     }
 
     /* totals */
@@ -8047,6 +8325,10 @@ function bind(){
       var raw = String(t.value).replace(/[^0-9]/g, '');
       if (raw !== t.value) t.value = raw;
     }
+    if (t && t.getAttribute && t.getAttribute('data-f') === 'itemdisc'){
+      var draw = String(t.value).replace(/[^0-9]/g, '');
+      if (draw !== t.value) t.value = draw;
+    }
     if (t && t.getAttribute && t.getAttribute('data-f') === 'fx'){
       fxRowConvert(t.closest ? t.closest('.item-row') : null);
     }
@@ -8074,6 +8356,19 @@ function bind(){
       }
       return;
     }
+    if (field === 'itemdiscmode'){
+      var irow = t.closest ? t.closest('.item-row') : null;
+      if (irow){
+        /* 금액 할인을 퍼센트로 바꿀 때 100을 넘는 금액은 할인율로 쓸 수 없어 비운다 */
+        if (normItemDiscMode(t.value) === 'percent'){
+          var idEl = irow.querySelector('[data-f="itemdisc"]');
+          if (idEl && num(idEl.value) > 100) idEl.value = '';
+        }
+        applyKind(irow, rowKind(irow));
+        refreshCreate();
+      }
+      return;
+    }
     if (field !== 'fxcur') return;
     fxRowSyncCur(t.closest ? t.closest('.item-row') : null, true);
     refreshCreate();
@@ -8085,6 +8380,12 @@ function bind(){
       var v = intNum(t.value);
       var prow = t.closest ? t.closest('.item-row') : null;
       t.value = v ? (prow && rowKind(prow) === 'discount' && rowDiscMode(prow) === 'percent' ? String(Math.min(100, v)) : comma(v)) : '';
+    } else if (t.getAttribute('data-f') === 'itemdisc'){
+      var dv = intNum(t.value);
+      var drow2 = t.closest ? t.closest('.item-row') : null;
+      /* 퍼센트는 0~100, 금액은 그대로(계산할 때 줄 금액을 넘지 않게 막는다) */
+      if (drow2 && rowItemDiscMode(drow2) === 'percent' && dv > 100) dv = 100;
+      t.value = dv ? comma(dv) : '';
     } else if (t.getAttribute('data-f') === 'qty'){
       var q = num(t.value);
       t.value = q ? trimNum(q) : '';
@@ -8113,6 +8414,8 @@ function bind(){
       row.querySelector('[data-f="spec"]').value = '';
       row.querySelector('[data-f="qty"]').value = '1';
       row.querySelector('[data-f="price"]').value = '';
+      var onlyDisc = row.querySelector('[data-f="itemdisc"]');
+      if (onlyDisc) onlyDisc.value = '';
       applyKind(row, 'normal');
       refreshCreate();
       return;
@@ -8428,6 +8731,18 @@ if (typeof globalThis !== 'undefined' && globalThis.__invoiceTest){
     clampPct: clampPct,
     pctText: pctText,
     normalGross: normalGross,
+    normalNet: normalNet,
+    lineGross: lineGross,
+    lineDiscount: lineDiscount,
+    lineNet: lineNet,
+    normItemDiscMode: normItemDiscMode,
+    itemDiscModeOf: itemDiscModeOf,
+    itemDiscValue: itemDiscValue,
+    itemDiscNote: itemDiscNote,
+    rowItemDiscMode: rowItemDiscMode,
+    rowItemDiscValue: rowItemDiscValue,
+    netAtPrice: netAtPrice,
+    allocateNetPrices: allocateNetPrices,
     discountPctSum: discountPctSum,
     discountFixedSum: discountFixedSum,
     itemsSum: itemsSum,
@@ -8438,6 +8753,8 @@ if (typeof globalThis !== 'undefined' && globalThis.__invoiceTest){
     kindAmountText: kindAmountText,
     rowDiscMode: rowDiscMode,
     applyKind: applyKind,
+    addItemRow: addItemRow,
+    fillRow: fillRow,
     readItems: readItems,
     updateTotals: updateTotals,
     rowKind: rowKind,
