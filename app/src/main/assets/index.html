@@ -435,14 +435,23 @@ textarea.input{resize:vertical;min-height:66px;line-height:1.5;}
 .mini-field{display:block;min-width:0;}
 .mini-field > span{display:block;font-size:10px;font-weight:700;color:var(--ink-3);margin-bottom:3px;}
 .mini-field .input{padding:7px 8px;font-size:13.5px;}
-/* 품목 한 줄의 개별 할인(금액 · %) — 이미 올린 일반 품목에 바로 건다 */
-.item-disc{grid-column:1/-1;display:flex;align-items:center;gap:5px;min-width:0;}
+/* 품목 한 줄의 개별 할인(금액 · %) — 여러 단계를 차례로 겹쳐 적용한다 */
+.item-disc{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;min-width:0;}
 .item-disc[hidden]{display:none;}
+.item-disc .disc-top{display:flex;align-items:center;gap:6px;min-width:0;}
 .item-disc .disc-lab{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.02em;color:var(--ink-3);}
-.item-disc .disc-in{flex:0 1 96px;min-width:56px;padding:4px 6px;font-size:12.5px;text-align:right;}
-.item-disc .kind-sel{max-width:50px;padding:2px 1px 2px 3px;font-size:10px;}
+.item-disc .disc-in{flex:1 1 auto;min-width:0;padding:4px 6px;font-size:12.5px;text-align:right;}
+.item-disc .disc-mode{flex:0 0 auto;max-width:52px;padding:2px 1px 2px 3px;font-size:10px;}
 .item-disc .disc-prev{flex:1 1 auto;min-width:0;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-variant-numeric:tabular-nums;}
+.item-disc .disc-add{flex:0 0 auto;padding:2px 6px;border:1px solid var(--line-2);background:var(--paper-2);
+  color:var(--ink-2);border-radius:6px;font-size:10px;font-weight:800;line-height:1.6;cursor:pointer;white-space:nowrap;}
+.item-disc .disc-add:hover{border-color:var(--navy);color:var(--navy);}
+.item-disc .disc-steps{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.item-disc .disc-step{display:flex;align-items:center;gap:4px;min-width:0;}
+.item-disc .disc-del{flex:0 0 auto;width:22px;height:22px;padding:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-3);border-radius:5px;font-size:13px;line-height:1;cursor:pointer;}
+.item-disc .disc-del:hover{color:var(--stamp);border-color:var(--stamp);}
 .item-row.has-itemdisc .disc-prev{color:var(--stamp);font-weight:700;}
 .item-row.has-itemdisc .item-amt b{color:var(--stamp);}
 .item-row.has-itemdisc .item-amt .amt-pre{color:var(--stamp);}
@@ -1988,6 +1997,9 @@ ko: {
   'item.percentPh': '할인율 (%)',
   'disc.modeAria': '할인 방식',
   'item.discountAria': '이 품목에 적용할 할인 (금액 또는 %)',
+  'item.discAdd': '+ 할인 추가',
+  'item.discStepAria': '할인 단계',
+  'item.discDelAria': '이 할인 단계 빼기',
   'disc.amount': '금액',
   'disc.percent': '%',
   'item.freePh': '무상',
@@ -2292,6 +2304,9 @@ en: {
   'item.percentPh': 'Rate (%)',
   'disc.modeAria': 'Discount type',
   'item.discountAria': 'Discount for this item (amount or %)',
+  'item.discAdd': '+ Add discount',
+  'item.discStepAria': 'Discount step',
+  'item.discDelAria': 'Remove this discount step',
   'disc.amount': 'Amount',
   'disc.percent': '%',
   'item.freePh': 'Free',
@@ -2596,6 +2611,9 @@ ja: {
   'item.percentPh': '割引率 (%)',
   'disc.modeAria': '割引の種類',
   'item.discountAria': 'この品目に適用する割引（金額または%）',
+  'item.discAdd': '+ 割引を追加',
+  'item.discStepAria': '割引の段階',
+  'item.discDelAria': 'この割引を削除',
   'disc.amount': '金額',
   'disc.percent': '%',
   'item.freePh': '無償',
@@ -2900,6 +2918,9 @@ zh: {
   'item.percentPh': '折扣率 (%)',
   'disc.modeAria': '折扣方式',
   'item.discountAria': '此项目的折扣（金额或 %）',
+  'item.discAdd': '+ 添加折扣',
+  'item.discStepAria': '折扣步骤',
+  'item.discDelAria': '移除此折扣',
   'disc.amount': '金额',
   'disc.percent': '%',
   'item.freePh': '赠送',
@@ -3204,6 +3225,9 @@ es: {
   'item.percentPh': 'Tasa (%)',
   'disc.modeAria': 'Tipo de descuento',
   'item.discountAria': 'Descuento de este concepto (importe o %)',
+  'item.discAdd': '+ Añadir descuento',
+  'item.discStepAria': 'Paso de descuento',
+  'item.discDelAria': 'Quitar este descuento',
   'disc.amount': 'Importe',
   'disc.percent': '%',
   'item.freePh': 'Gratis',
@@ -3508,6 +3532,9 @@ fr: {
   'item.percentPh': 'Taux (%)',
   'disc.modeAria': 'Type de remise',
   'item.discountAria': 'Remise de cet article (montant ou %)',
+  'item.discAdd': '+ Ajouter une remise',
+  'item.discStepAria': 'Étape de remise',
+  'item.discDelAria': 'Retirer cette remise',
   'disc.amount': 'Montant',
   'disc.percent': '%',
   'item.freePh': 'Offert',
@@ -3812,6 +3839,9 @@ de: {
   'item.percentPh': 'Satz (%)',
   'disc.modeAria': 'Rabattart',
   'item.discountAria': 'Rabatt für diese Position (Betrag oder %)',
+  'item.discAdd': '+ Rabatt hinzufügen',
+  'item.discStepAria': 'Rabattstufe',
+  'item.discDelAria': 'Diese Rabattstufe entfernen',
   'disc.amount': 'Betrag',
   'disc.percent': '%',
   'item.freePh': 'Gratis',
@@ -4455,6 +4485,52 @@ function itemDiscValue(it){
   var v = Number(it && it.itemDiscount) || 0;
   return v > 0 ? v : 0;
 }
+/* 품목 할인 한 단계: { value, mode }. 순서대로 원본 금액에 겹쳐 적용한다.
+   예: 100,000 에 8% 다음 10% → 92,000 → 82,800 */
+function normItemDiscStep(s){
+  if (!s || typeof s !== 'object') return null;
+  var mode = normItemDiscMode(s.mode);
+  var v = Number(s.value);
+  if (!isFinite(v)) v = 0;
+  if (v < 0) v = 0;
+  if (mode === 'percent' && v > 100) v = 100;
+  return { value: Math.round(v * 100) / 100, mode: mode };
+}
+/* 품목의 할인 단계 목록. 예전 저장본(itemDiscount + itemDiscountMode)은 한 단계로 옮겨 읽는다 */
+function normItemDiscounts(it){
+  var raw = it && it.itemDiscounts;
+  var out = [];
+  if (Object.prototype.toString.call(raw) === '[object Array]'){
+    for (var i = 0; i < raw.length; i++){
+      var s = normItemDiscStep(raw[i]);
+      if (s) out.push(s);
+    }
+    if (out.length) return out;
+  }
+  var legacy = itemDiscValue(it);
+  if (legacy > 0){
+    var lmode = itemDiscModeOf(it);
+    out.push({ value: lmode === 'percent' ? clampPct(legacy) : Math.round(legacy), mode: lmode });
+  }
+  return out;
+}
+/* 할인 단계를 차례로 겹쳐 적용한 금액(원화). 단계마다 반올림하고 0원 아래로는 내려가지 않는다 */
+function applyDiscountSteps(gross, steps){
+  var cur = Math.round(fxNum(gross));
+  if (!(cur > 0)) return 0;
+  var list = (Object.prototype.toString.call(steps) === '[object Array]') ? steps : [];
+  for (var i = 0; i < list.length; i++){
+    if (cur <= 0) break;
+    var s = list[i];
+    var cut;
+    if (normItemDiscMode(s && s.mode) === 'percent') cut = Math.round(cur * clampPct(s && s.value) / 100);
+    else cut = Math.round(fxNum(s && s.value));
+    if (cut < 0) cut = 0;
+    if (cut > cur) cut = cur;
+    cur -= cut;
+  }
+  return cur > 0 ? cur : 0;
+}
 /* 품목 한 줄의 할인 전 금액(원화 피벗) */
 function lineGross(it){
   var q = Number(it && it.qty) || 0;
@@ -4465,15 +4541,20 @@ function lineGross(it){
 function lineDiscount(it){
   var g = lineGross(it);
   if (!(g > 0)) return 0;
-  var v = itemDiscValue(it);
-  if (!(v > 0)) return 0;
-  var d = itemDiscModeOf(it) === 'percent' ? Math.round(g * clampPct(v) / 100) : Math.round(v);
-  if (d > g) d = g;
-  if (d < 0) d = 0;
-  return d;
+  var d = g - calcItemNetFromGross(g, it);
+  return d > 0 ? d : 0;
+}
+/* 할인 전 금액 gross 에 품목의 할인 단계들을 차례로 적용한 금액 */
+function calcItemNetFromGross(gross, it){
+  var g = Math.round(fxNum(gross));
+  if (!(g > 0)) return 0;
+  return applyDiscountSteps(g, normItemDiscounts(it));
 }
 /* 품목 한 줄의 개별 할인 후 금액 */
-function lineNet(it){ return lineGross(it) - lineDiscount(it); }
+function lineNet(it){
+  var g = lineGross(it);
+  return g > 0 ? calcItemNetFromGross(g, it) : 0;
+}
 /* 퍼센트 할인율 합계(%) — 역산 공식에 쓴다 */
 function discountPctSum(items){
   var s = 0;
@@ -4525,13 +4606,28 @@ function kindAmountText(it, base){
   if (kind === 'discount') return amt ? '-' + comma(Math.abs(amt)) : '';
   return amt ? comma(amt) : '';
 }
-/* 미리보기·PNG의 품명 옆 개별 할인 표시: '할인 10% -6,053' */
+/* 할인 단계 표시: '8% → 10%' / '5,000원' / '8% → 5,000원' */
+function itemDiscStepsText(it){
+  var steps = normItemDiscounts(it);
+  var parts = [];
+  for (var i = 0; i < steps.length; i++){
+    var s = steps[i];
+    if (!(Number(s.value) > 0)) continue;
+    parts.push(s.mode === 'percent' ? pctText(s.value) + '%' : comma(Math.round(s.value)) + moneyUnitText());
+  }
+  return parts.join(' → ');
+}
+/* 미리보기·PNG의 품명 옆 개별 할인 표시: '할인 10% -6,053' / '할인 8% → 10% (-17,200)' */
 function itemDiscNote(it){
   if (normKind(it && it.kind) !== 'normal') return '';
   var d = lineDiscount(it);
   if (!(d > 0)) return '';
-  var head = tr('kind.discount');
-  if (itemDiscModeOf(it) === 'percent') head += ' ' + pctText(itemDiscValue(it)) + '%';
+  var text = itemDiscStepsText(it);
+  var head = tr('kind.discount') + (text ? ' ' + text : '');
+  var steps = normItemDiscounts(it);
+  if (steps.length > 1) return head + ' (-' + comma(d) + ')';
+  /* 한 단계 금액 할인은 할인액이 곳 단계 값이다 */
+  if (steps.length === 1 && steps[0].mode === 'amount') return tr('kind.discount') + ' -' + comma(d);
   return head + ' -' + comma(d);
 }
 /* 문서에 보이는 품명: 퍼센트 할인은 '품명 (10%)' */
@@ -4639,7 +4735,8 @@ function loadFavs(){
       kind: normKind(f.kind),
       discountMode: normDiscMode(f.discountMode),
       itemDiscount: Math.max(0, Number(f.itemDiscount) || 0),
-      itemDiscountMode: normItemDiscMode(f.itemDiscountMode)
+      itemDiscountMode: normItemDiscMode(f.itemDiscountMode),
+      itemDiscounts: normItemDiscounts(f)
     });
   }
   return out;
@@ -4657,11 +4754,17 @@ function setFavList(list){
   if (isFavOpen()) renderFavs();
   queueCloudSync();
 }
+function itemDiscKey(f){
+  var steps = normItemDiscounts(f);
+  var out = [];
+  for (var i = 0; i < steps.length; i++) out.push(steps[i].mode + ':' + steps[i].value);
+  return out.join(',');
+}
 function favKey(f){
   var kind = normKind(f && f.kind);
   return [f && f.name || '', f && f.spec || '', (f && f.cur) || 'KRW', kind,
     kind === 'discount' ? normDiscMode(f && f.discountMode) : '',
-    kind === 'normal' ? String(Math.max(0, Number(f && f.itemDiscount) || 0)) + '|' + normItemDiscMode(f && f.itemDiscountMode) : ''].join('\u0001');
+    kind === 'normal' ? itemDiscKey(f) : ''].join('\u0001');
 }
 function isFavOpen(){
   var p = $('favPanel');
@@ -4704,9 +4807,7 @@ function renderFavs(){
     if (f.spec) meta.push(f.spec);
     if (Number(f.qty) !== 1) meta.push('×' + trimNum(f.qty));
     meta.push(priceText);
-    if (kind === 'normal' && Number(f.itemDiscount) > 0){
-      meta.push(tr('kind.discount') + (normItemDiscMode(f.itemDiscountMode) === 'percent' ? ' ' + pctText(f.itemDiscount) + '%' : ' ' + comma(f.itemDiscount) + moneyUnitText()));
-    }
+    if (kind === 'normal' && itemDiscStepsText(f)) meta.push(tr('kind.discount') + ' ' + itemDiscStepsText(f));
     html += '<div class="fav-item">' +
       '<button type="button" class="fav-add" data-act="use" data-i="' + i + '">' +
         '<span class="fav-name">' + tag + esc(f.name || tr('item.namePh')) + '</span>' +
@@ -4738,9 +4839,11 @@ function rowToFav(row){
   var fxv = fxEl ? fxRound2(num(fxEl.value)) : 0;
   if (kind !== 'normal' || cur === 'KRW'){ cur = 'KRW'; fxv = 0; }
   var idisc = kind === 'normal' ? rowItemDiscValue(row) : 0;
+  var isteps = kind === 'normal' ? rowItemDiscounts(row) : [];
   return { name: name, spec: spec, qty: qty || 1, price: price, cur: cur, fx: fxv, kind: kind, discountMode: dmode,
     itemDiscount: kind === 'normal' ? (rowItemDiscMode(row) === 'percent' ? clampPct(idisc) : Math.round(idisc)) : 0,
-    itemDiscountMode: kind === 'normal' ? rowItemDiscMode(row) : 'amount' };
+    itemDiscountMode: kind === 'normal' ? rowItemDiscMode(row) : 'amount',
+    itemDiscounts: isteps };
 }
 function favFromRow(row){
   var fav = rowToFav(row);
@@ -4778,7 +4881,8 @@ function favToItem(f){
   return { name: f.name, spec: f.spec, qty: f.qty || 1, price: f.price, fxCur: f.cur, fx: f.fx, kind: f.kind,
     discountMode: normDiscMode(f.discountMode),
     itemDiscount: Math.max(0, Number(f.itemDiscount) || 0),
-    itemDiscountMode: normItemDiscMode(f.itemDiscountMode) };
+    itemDiscountMode: normItemDiscMode(f.itemDiscountMode),
+    itemDiscounts: normItemDiscounts(f) };
 }
 function insertFav(i){
   var list = favList();
@@ -4914,6 +5018,97 @@ function rowItemDiscValue(row){
   var v = el ? num(el.value) : 0;
   return v > 0 ? v : 0;
 }
+/* 줄에 입력한 할인 단계들 (0보다 큰 값만). 순서가 곱하는 순서다 */
+function rowItemDiscounts(row){
+  var out = [];
+  if (!row || !row.querySelectorAll) return out;
+  var steps = row.querySelectorAll('.disc-step');
+  for (var i = 0; i < steps.length; i++){
+    var inEl = steps[i].querySelector('[data-f="itemdisc"]');
+    var selEl = steps[i].querySelector('[data-f="itemdiscmode"]');
+    var v = inEl ? num(inEl.value) : 0;
+    if (!(v > 0)) continue;
+    var mode = normItemDiscMode(selEl ? selEl.value : 'amount');
+    out.push({ value: mode === 'percent' ? clampPct(v) : Math.round(v), mode: mode });
+  }
+  return out;
+}
+/* 할인 한 단계 칸의 HTML (input · 금액/% · 빼기) */
+function discStepHTML(i, mode, value){
+  var m = normItemDiscMode(mode);
+  return '<div class="disc-step" data-step="' + i + '">' +
+    '<input class="input mono disc-in" data-f="itemdisc" data-i="' + i + '" type="text" inputmode="numeric" placeholder="' + (m === 'percent' ? '%' : '0') +
+      '"' + (value ? ' value="' + esc(value) + '"' : '') + ' autocomplete="off" aria-label="' + esc(tr('item.discStepAria') + ' ' + (i + 1)) + '" data-i18n-aria="item.discStepAria">' +
+    '<select class="kind-sel disc-mode" data-f="itemdiscmode" data-i="' + i + '" aria-label="' + esc(tr('disc.modeAria')) + '" data-i18n-aria="disc.modeAria">' +
+      '<option value="amount"' + (m === 'amount' ? ' selected' : '') + ' data-i18n="disc.amount">' + esc(tr('disc.amount')) + '</option>' +
+      '<option value="percent"' + (m === 'percent' ? ' selected' : '') + ' data-i18n="disc.percent">%</option>' +
+    '</select>' +
+    '<button type="button" class="disc-del" data-act="discdel" data-i="' + i + '" aria-label="' + esc(tr('item.discDelAria')) + '" data-i18n-aria="item.discDelAria">×</button>' +
+  '</div>';
+}
+/* 단계 칸의 방식·자리표시자·번호를 지금 값에 맺춘다 */
+function syncDiscSteps(row){
+  if (!row || !row.querySelectorAll) return;
+  var steps = row.querySelectorAll('.disc-step');
+  for (var i = 0; i < steps.length; i++){
+    steps[i].setAttribute('data-step', String(i));
+    var sel = steps[i].querySelector('[data-f="itemdiscmode"]');
+    var inEl = steps[i].querySelector('[data-f="itemdisc"]');
+    var m = normItemDiscMode(sel ? sel.value : 'amount');
+    if (sel){
+      sel.value = m;
+      sel.setAttribute('data-i', String(i));
+      sel.className = 'kind-sel disc-mode' + (m === 'percent' ? ' is-percent' : '');
+    }
+    if (inEl){
+      inEl.setAttribute('data-i', String(i));
+      inEl.placeholder = m === 'percent' ? '%' : '0';
+    }
+  }
+}
+/* 줄의 할인 단계 칸을 다시 그린다 (비었으면 한 칸) */
+function setDiscSteps(row, steps){
+  var box = row && row.querySelector ? row.querySelector('[data-role="discsteps"]') : null;
+  if (!box) return;
+  var list = (steps && steps.length) ? steps : [{ value: 0, mode: 'amount' }];
+  var html = '';
+  for (var i = 0; i < list.length; i++){
+    var v = Number(list[i] && list[i].value) > 0 ? trimNum(list[i].value) : '';
+    html += discStepHTML(i, list[i] && list[i].mode, v);
+  }
+  box.innerHTML = html;
+  /* 선택 칸의 방식은 값이 아니라 단계에서 정해진다 */
+  var els = box.querySelectorAll('.disc-step');
+  for (var j = 0; j < els.length && j < list.length; j++){
+    var sel = els[j].querySelector('[data-f="itemdiscmode"]');
+    if (sel) sel.value = normItemDiscMode(list[j] && list[j].mode);
+  }
+  syncDiscSteps(row);
+}
+/* 할인 단계 하나 더 (끝에) */
+function addDiscStep(row){
+  var box = row && row.querySelector ? row.querySelector('[data-role="discsteps"]') : null;
+  if (!box) return null;
+  var holder = document.createElement('div');
+  holder.innerHTML = discStepHTML(box.children.length, 'amount', '');
+  var step = holder.firstChild;
+  box.appendChild(step);
+  syncDiscSteps(row);
+  refreshCreate();
+  var inp = step && step.querySelector ? step.querySelector('[data-f="itemdisc"]') : null;
+  if (inp && inp.focus) inp.focus();
+  return step;
+}
+/* 할인 단계 빼기 — 마지막 하나를 빼면 빈 칸 하나만 남긴다 */
+function removeDiscStep(row, step){
+  var box = row && row.querySelector ? row.querySelector('[data-role="discsteps"]') : null;
+  if (!box || !step) return false;
+  box.removeChild(step);
+  if (!box.children.length) setDiscSteps(row, []);
+  else syncDiscSteps(row);
+  refreshCreate();
+  return true;
+}
 /* 화면의 한 줄을 계산용 품목으로 */
 function rowLine(row){
   var qEl = row.querySelector('[data-f="qty"]');
@@ -4923,7 +5118,8 @@ function rowLine(row){
     qty: qEl ? num(qEl.value) : 0,
     price: pEl ? num(pEl.value) : 0,
     itemDiscount: rowItemDiscValue(row),
-    itemDiscountMode: rowItemDiscMode(row)
+    itemDiscountMode: rowItemDiscMode(row),
+    itemDiscounts: rowItemDiscounts(row)
   };
 }
 /* 줄의 종류(일반/서비스/할인)와 할인 방식에 따라 단가칸 상태를 맞춘다 */
@@ -4988,16 +5184,7 @@ function applyKind(row, kind){
   /* 개별 할인 칸은 일반 줄에서만 보인다 */
   var discBox = row.querySelector('.item-disc');
   if (discBox) discBox.hidden = (k !== 'normal');
-  var itemModeSel = row.querySelector('[data-f="itemdiscmode"]');
-  var itemPct = false;
-  if (itemModeSel){
-    /* 값이 비어 있으면 기본값(금액)으로 맞춘다 */
-    itemModeSel.value = normItemDiscMode(itemModeSel.value);
-    itemPct = itemModeSel.value === 'percent';
-    itemModeSel.className = 'kind-sel disc-mode' + (itemPct ? ' is-percent' : '');
-  }
-  var itemIn = row.querySelector('[data-f="itemdisc"]');
-  if (itemIn) itemIn.placeholder = itemPct ? '%' : '0';
+  syncDiscSteps(row);
   /* 서비스·할인 줄은 원화 금액으로만 다룬다 */
   if (k !== 'normal'){
     if (curSel) curSel.value = 'KRW';
@@ -5016,10 +5203,7 @@ function fillRow(row, item){
   row.querySelector('[data-f="price"]').value = pnum ? comma(pnum) : '';
   var discSel = row.querySelector('[data-f="discmode"]');
   if (discSel) discSel.value = normDiscMode(item.discountMode);
-  var itemIn = row.querySelector('[data-f="itemdisc"]');
-  if (itemIn) itemIn.value = itemDiscValue(item) ? trimNum(itemDiscValue(item)) : '';
-  var itemModeSel = row.querySelector('[data-f="itemdiscmode"]');
-  if (itemModeSel) itemModeSel.value = normItemDiscMode(item.itemDiscountMode);
+  setDiscSteps(row, normItemDiscounts(item));
   var curSel = row.querySelector('[data-f="fxcur"]');
   var fxIn = row.querySelector('[data-f="fx"]');
   var cur = curKnown(item.fxCur) ? curCode(item.fxCur) : 'KRW';
@@ -5048,12 +5232,12 @@ function addItemRow(item){
       '<label class="mini-field"><span data-i18n="item.qty">' + esc(tr('item.qty')) + '</span><input class="input mono" data-f="qty" type="text" inputmode="decimal" value="1" autocomplete="off"></label>' +
       '<label class="mini-field"><span data-i18n="item.price">' + esc(tr('item.price')) + '</span><input class="input mono" data-f="price" type="text" inputmode="numeric" placeholder="' + esc(tr('item.pricePh')) + '" autocomplete="off"></label>' +
       '<div class="item-disc" data-role="itemdisc" hidden>' +
-        '<span class="disc-lab" data-i18n="kind.discount">' + esc(tr('kind.discount')) + '</span>' +
-        '<input class="input mono disc-in" data-f="itemdisc" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="' + esc(tr('item.discountAria')) + '" data-i18n-aria="item.discountAria">' +
-        '<select class="kind-sel disc-mode" data-f="itemdiscmode" aria-label="' + esc(tr('disc.modeAria')) + '" data-i18n-aria="disc.modeAria">' +
-          '<option value="amount" data-i18n="disc.amount">' + esc(tr('disc.amount')) + '</option><option value="percent" data-i18n="disc.percent">%</option>' +
-        '</select>' +
-        '<span class="disc-prev" data-role="discpreview"></span>' +
+        '<div class="disc-top">' +
+          '<span class="disc-lab" data-i18n="kind.discount">' + esc(tr('kind.discount')) + '</span>' +
+          '<span class="disc-prev" data-role="discpreview"></span>' +
+          '<button type="button" class="disc-add" data-act="discadd" data-i18n="item.discAdd">' + esc(tr('item.discAdd')) + '</button>' +
+        '</div>' +
+        '<div class="disc-steps" data-role="discsteps">' + discStepHTML(0, 'amount', '') + '</div>' +
       '</div>' +
     '</div>' +
     '<div class="item-foot">' +
@@ -5135,10 +5319,11 @@ function readItems(){
     };
     if (kind === 'discount') item.discountMode = dmode;
     if (kind === 'normal'){
-      var idisc = rowItemDiscValue(r);
-      var imode = rowItemDiscMode(r);
-      item.itemDiscount = imode === 'percent' ? clampPct(idisc) : Math.round(idisc);
-      item.itemDiscountMode = imode;
+      var isteps = rowItemDiscounts(r);
+      item.itemDiscounts = isteps;
+      /* 예전 필드도 첫 단계로 맞춰 둔다 (예전 프로그램이 읽어도 한 단계는 그대로 보인다) */
+      item.itemDiscount = isteps.length ? (isteps[0].mode === 'percent' ? clampPct(isteps[0].value) : Math.round(isteps[0].value)) : 0;
+      item.itemDiscountMode = isteps.length ? isteps[0].mode : 'amount';
     }
     out.push(item);
   }
@@ -5913,16 +6098,12 @@ function fxItemTotals(){
     if (r.price > 0) return r.qty * r.price;
     return 0;
   }
-  /* 품목 줄의 개별 할인(원화) */
+  /* 품목 줄의 개별 할인(원화) — 단계들을 차례로 겹쳐 적용 */
   function rowDisc(r, gross){
     if (!(gross > 0)) return 0;
-    var el = r.row.querySelector('[data-f="itemdisc"]');
-    var v = el ? num(el.value) : 0;
-    if (!(v > 0)) return 0;
-    var sel = r.row.querySelector('[data-f="itemdiscmode"]');
-    var d = normItemDiscMode(sel ? sel.value : 'amount') === 'percent'
-      ? Math.round(gross * clampPct(v) / 100) : Math.round(v);
-    if (d > gross) d = gross;
+    var st = rowItemDiscounts(r.row);
+    if (!st.length) return 0;
+    var d = gross - applyDiscountSteps(gross, st);
     return d > 0 ? d : 0;
   }
   function rowNet(r){
@@ -6144,20 +6325,52 @@ function fxApplySteps(prices, steps){
   for (i = 0; i < steps.length; i++) prices[steps[i].i] += steps[i].d;
   return true;
 }
-/* 단가 price 일 때의 순액: gross*(1 - pct/100) - amt (원 단위 반올림, 줄 금액을 넘지 않는다) */
+/* 단가 price 일 때의 순액. pct 에 할인 단계 배열을 주면 그 단계들을 차례로 적용하고,
+   숫자를 주면 예전처럼 퍼센트 하나(또는 금액 하나)로 본다 */
 function netAtPrice(price, qty, pct, amt){
   var g = Math.round(fxNum(qty) * fxNum(price));
   if (!(g > 0)) return 0;
-  var p = clampPct(fxNum(pct));
-  var d = p > 0 ? Math.round(g * p / 100) : Math.max(0, Math.round(fxNum(amt)));
-  if (d > g) d = g;
-  return g - d;
+  var steps;
+  if (Object.prototype.toString.call(pct) === '[object Array]'){
+    steps = pct;
+  } else {
+    var p = clampPct(fxNum(pct));
+    steps = p > 0 ? [{ value: p, mode: 'percent' }] : [{ value: Math.max(0, Math.round(fxNum(amt))), mode: 'amount' }];
+  }
+  return applyDiscountSteps(g, steps);
+}
+/* 할인 단계를 건 줄이 목표 순액을 받을 수 있는지 (100% 할인 등은 받을 수 없다) */
+function stepsTakeNet(steps){
+  return applyDiscountSteps(100000000, steps) > 0;
+}
+/* gross - (단계 할인) = want 가 되는 gross 를 찾는다.
+   순액은 gross 가 늘면 줄지 않는 함수라 이분 탐색으로 층분히 빠르다 */
+function solveGrossForSteps(want, steps){
+  var w = Math.round(fxNum(want));
+  if (!(w > 0)) return 0;
+  var list = (Object.prototype.toString.call(steps) === '[object Array]') ? steps : [];
+  if (!list.length) return w;
+  if (applyDiscountSteps(w, list) === w) return w;
+  var hi = Math.max(w, 1);
+  var guard = 0;
+  while (applyDiscountSteps(hi, list) < w && guard++ < 60) hi = hi * 2;
+  if (applyDiscountSteps(hi, list) < w) return w;
+  var lo = 0;
+  while (lo < hi){
+    var mid = Math.floor((lo + hi) / 2);
+    if (applyDiscountSteps(mid, list) >= w) hi = mid; else lo = mid + 1;
+  }
+  /* 반올림 차이: lo 와 lo-1 중 목표에 가까운 쪽 */
+  var a = applyDiscountSteps(lo, list);
+  var b = lo > 0 ? applyDiscountSteps(lo - 1, list) : -1;
+  if (lo > 0 && Math.abs(w - b) <= Math.abs(w - a)) return lo - 1;
+  return lo;
 }
 /* 남은 차액을 여러 품목 단가를 ±1 씩 움직여 맞추는 조합 찾기 (개별 할인 반영) */
-function fxNetSteps(prices, qty, pct, amt, act, R){
+function fxNetSteps(prices, qty, steps, act, R){
   function delta(i, sd){
     if (sd < 0 && prices[i] <= 0) return 0;
-    var d = netAtPrice(prices[i] + sd, qty[i], pct[i], amt[i]) - netAtPrice(prices[i], qty[i], pct[i], amt[i]);
+    var d = netAtPrice(prices[i] + sd, qty[i], steps[i]) - netAtPrice(prices[i], qty[i], steps[i]);
     return d;
   }
   function rec(rem, depth){
@@ -6186,18 +6399,29 @@ function allocateNetPrices(target, rows){
   var i;
   for (i = 0; i < n; i++) prices[i] = 0;
   if (!n) return { prices: prices, sum: 0, exact: false };
-  var qty = [], w = [], pct = [], amt = [], act = [], tw = 0;
+  var qty = [], w = [], steps = [], act = [], tw = 0;
   for (i = 0; i < n; i++){
     var q = fxNum(rows[i].qty);
     qty.push(q > 0 ? q : 0);
-    pct.push(q > 0 ? clampPct(fxNum(rows[i].pct)) : 0);
-    amt.push(q > 0 ? Math.max(0, Math.round(fxNum(rows[i].amt))) : 0);
+    var st;
+    if (Object.prototype.toString.call(rows[i].steps) === '[object Array]'){
+      st = [];
+      for (var si = 0; si < rows[i].steps.length; si++){
+        var one = normItemDiscStep(rows[i].steps[si]);
+        if (one) st.push(one);
+      }
+    } else {
+      var lp = clampPct(fxNum(rows[i].pct));
+      var la = Math.max(0, Math.round(fxNum(rows[i].amt)));
+      st = lp > 0 ? [{ value: lp, mode: 'percent' }] : (la > 0 ? [{ value: la, mode: 'amount' }] : []);
+    }
+    steps.push(q > 0 ? st : []);
     var wi = fxNum(rows[i].weight);
     w.push(wi > 0 && q > 0 ? wi : 0);
   }
   /* 100% 할인된 줄은 순액을 받을 수 없으니 뺀다 */
   for (i = 0; i < n; i++){
-    if (qty[i] > 0 && pct[i] < 100){ act.push(i); tw += w[i]; }
+    if (qty[i] > 0 && stepsTakeNet(steps[i])){ act.push(i); tw += w[i]; }
   }
   if (!act.length) return { prices: prices, sum: 0, exact: false };
   if (tw <= 0){
@@ -6206,14 +6430,14 @@ function allocateNetPrices(target, rows){
   }
   function total(){
     var s = 0;
-    for (var k = 0; k < act.length; k++) s += netAtPrice(prices[act[k]], qty[act[k]], pct[act[k]], amt[act[k]]);
+    for (var k = 0; k < act.length; k++) s += netAtPrice(prices[act[k]], qty[act[k]], steps[act[k]]);
     return s;
   }
   /* 1차: 목표 순액을 비중대로 나누고, 개별 할인을 되돌려 놓을 할인 전 금액을 구한다 */
   for (i = 0; i < act.length; i++){
     var idx = act[i];
     var share = Math.max(0, Math.round(t * (w[idx] / tw)));
-    var g = solveGrossForNet(share + amt[idx], pct[idx] > 0 ? [pct[idx]] : []);
+    var g = solveGrossForSteps(share, steps[idx]);
     var p0 = Math.floor(g / qty[idx]);
     prices[idx] = p0 > 0 ? p0 : 0;
   }
@@ -6226,7 +6450,7 @@ function allocateNetPrices(target, rows){
       var ii = act[i];
       for (var sd = 1; sd >= -1; sd -= 2){
         if (sd < 0 && prices[ii] <= 0) continue;
-        var dlt = netAtPrice(prices[ii] + sd, qty[ii], pct[ii], amt[ii]) - netAtPrice(prices[ii], qty[ii], pct[ii], amt[ii]);
+        var dlt = netAtPrice(prices[ii] + sd, qty[ii], steps[ii]) - netAtPrice(prices[ii], qty[ii], steps[ii]);
         if (!dlt) continue;
         if ((R > 0) !== (dlt > 0)) continue;
         var gap = Math.abs(R - dlt);
@@ -6237,7 +6461,7 @@ function allocateNetPrices(target, rows){
     prices[pick] += pickDir;
     R = t - total();
   }
-  if (R !== 0 && fxNetSteps(prices, qty, pct, amt, act, R)) R = t - total();
+  if (R !== 0 && fxNetSteps(prices, qty, steps, act, R)) R = t - total();
   var sum = total();
   return { prices: prices, sum: sum, exact: sum === t };
 }
@@ -6361,12 +6585,11 @@ function fxReverse(){
     var weight = 0;
     if (r.cur !== 'KRW' && r.fx > 0 && p[r.cur] > 0) weight = r.qty * r.fx * p[r.cur];
     else if (r.price > 0) weight = r.qty * r.price;
-    /* 품목 줄 개별 할인(% 또는 금액)도 역산에 반영한다 */
-    var ipct = rowItemDiscMode(r.row) === 'percent' ? clampPct(rowItemDiscValue(r.row)) : 0;
-    var iamt = rowItemDiscMode(r.row) === 'amount' ? Math.max(0, Math.round(rowItemDiscValue(r.row))) : 0;
-    if (r.qty > 0 && ipct < 100) canAdjust = true;
-    if (ipct || iamt) hasItemDisc = true;
-    list.push({ qty: r.qty, weight: weight, pct: ipct, amt: iamt });
+    /* 품목 줄 개별 할인(여러 단계)도 역산에 반영한다 */
+    var isteps = rowItemDiscounts(r.row);
+    if (r.qty > 0 && stepsTakeNet(isteps)) canAdjust = true;
+    if (isteps.length) hasItemDisc = true;
+    list.push({ qty: r.qty, weight: weight, steps: isteps });
   }
   if (!normalCount){ toast(tr('toast.noNormal'), 'warn'); return; }
   if (!canAdjust){ toast(tr('toast.pctTooBig'), 'warn'); return; }
@@ -6381,7 +6604,7 @@ function fxReverse(){
   for (var j = 0; j < rows.length; j++){
     if (rowKind(rows[j].row) !== 'normal') continue;
     /* 100% 할인 줄은 순액에 영향이 없으니 입력한 단가를 그대로 둔다 */
-    if (rowItemDiscMode(rows[j].row) === 'percent' && clampPct(rowItemDiscValue(rows[j].row)) >= 100) continue;
+    if (!stepsTakeNet(rowItemDiscounts(rows[j].row))) continue;
     if (rows[j].el.price) rows[j].el.price.value = res.prices[j] ? comma(res.prices[j]) : '';
   }
   refreshCreate();
@@ -6424,13 +6647,13 @@ function updateTotals(){
       amtBox.classList.toggle('is-svc', kind === 'service');
       amtBox.classList.toggle('is-disc', kind === 'discount');
     }
-    /* 개별 할인 미리보기: 할인 -6,053 → 54,477 */
+    /* 개별 할인 미리보기: 8% → 10% · −17,200 → 82,800 */
     var ldisc = rl ? lineDiscount(rl) : 0;
     var prev = row.querySelector('[data-role="discpreview"]');
     if (prev){
-      if (ldisc > 0){
-        prev.textContent = (itemDiscModeOf(rl) === 'percent' ? pctText(itemDiscValue(rl)) + '% · ' : '') +
-          '−' + comma(ldisc) + ' → ' + comma(lineNet(rl));
+      var ptxt = rl ? itemDiscStepsText(rl) : '';
+      if (ldisc > 0 && ptxt){
+        prev.textContent = ptxt + ' · −' + comma(ldisc) + ' → ' + comma(lineNet(rl));
       } else {
         prev.textContent = '';
       }
@@ -7503,7 +7726,8 @@ function normalizeFav(f){
     kind: normKind(f && f.kind),
     discountMode: normDiscMode(f && f.discountMode),
     itemDiscount: Math.max(0, Number(f && f.itemDiscount) || 0),
-    itemDiscountMode: normItemDiscMode(f && f.itemDiscountMode)
+    itemDiscountMode: normItemDiscMode(f && f.itemDiscountMode),
+    itemDiscounts: normItemDiscounts(f)
   };
 }
 function mergeFavs(localFavs, cloudFavs){
@@ -8359,12 +8583,13 @@ function bind(){
     if (field === 'itemdiscmode'){
       var irow = t.closest ? t.closest('.item-row') : null;
       if (irow){
+        var istep = t.closest ? t.closest('.disc-step') : null;
         /* 금액 할인을 퍼센트로 바꿀 때 100을 넘는 금액은 할인율로 쓸 수 없어 비운다 */
         if (normItemDiscMode(t.value) === 'percent'){
-          var idEl = irow.querySelector('[data-f="itemdisc"]');
+          var idEl = istep && istep.querySelector ? istep.querySelector('[data-f="itemdisc"]') : null;
           if (idEl && num(idEl.value) > 100) idEl.value = '';
         }
-        applyKind(irow, rowKind(irow));
+        syncDiscSteps(irow);
         refreshCreate();
       }
       return;
@@ -8382,9 +8607,10 @@ function bind(){
       t.value = v ? (prow && rowKind(prow) === 'discount' && rowDiscMode(prow) === 'percent' ? String(Math.min(100, v)) : comma(v)) : '';
     } else if (t.getAttribute('data-f') === 'itemdisc'){
       var dv = intNum(t.value);
-      var drow2 = t.closest ? t.closest('.item-row') : null;
+      var dstep = t.closest ? t.closest('.disc-step') : null;
+      var dsel = dstep && dstep.querySelector ? dstep.querySelector('[data-f="itemdiscmode"]') : null;
       /* 퍼센트는 0~100, 금액은 그대로(계산할 때 줄 금액을 넘지 않게 막는다) */
-      if (drow2 && rowItemDiscMode(drow2) === 'percent' && dv > 100) dv = 100;
+      if (dsel && normItemDiscMode(dsel.value) === 'percent' && dv > 100) dv = 100;
       t.value = dv ? comma(dv) : '';
     } else if (t.getAttribute('data-f') === 'qty'){
       var q = num(t.value);
@@ -8404,6 +8630,19 @@ function bind(){
       if (favRow) favFromRow(favRow);
       return;
     }
+    var addBtn = t.closest('[data-act="discadd"]');
+    if (addBtn){
+      var addRow = addBtn.closest('.item-row');
+      if (addRow) addDiscStep(addRow);
+      return;
+    }
+    var delBtn = t.closest('[data-act="discdel"]');
+    if (delBtn){
+      var delRow = delBtn.closest('.item-row');
+      var delStep = delBtn.closest('.disc-step');
+      if (delRow && delStep) removeDiscStep(delRow, delStep);
+      return;
+    }
     var btn = t.closest('[data-act="remove"]');
     if (!btn) return;
     var row = btn.closest('.item-row');
@@ -8414,8 +8653,7 @@ function bind(){
       row.querySelector('[data-f="spec"]').value = '';
       row.querySelector('[data-f="qty"]').value = '1';
       row.querySelector('[data-f="price"]').value = '';
-      var onlyDisc = row.querySelector('[data-f="itemdisc"]');
-      if (onlyDisc) onlyDisc.value = '';
+      setDiscSteps(row, []);
       applyKind(row, 'normal');
       refreshCreate();
       return;
@@ -8739,6 +8977,18 @@ if (typeof globalThis !== 'undefined' && globalThis.__invoiceTest){
     itemDiscModeOf: itemDiscModeOf,
     itemDiscValue: itemDiscValue,
     itemDiscNote: itemDiscNote,
+    itemDiscStepsText: itemDiscStepsText,
+    normItemDiscounts: normItemDiscounts,
+    normItemDiscStep: normItemDiscStep,
+    applyDiscountSteps: applyDiscountSteps,
+    calcItemNetFromGross: calcItemNetFromGross,
+    stepsTakeNet: stepsTakeNet,
+    solveGrossForSteps: solveGrossForSteps,
+    itemDiscKey: itemDiscKey,
+    rowItemDiscounts: rowItemDiscounts,
+    setDiscSteps: setDiscSteps,
+    addDiscStep: addDiscStep,
+    removeDiscStep: removeDiscStep,
     rowItemDiscMode: rowItemDiscMode,
     rowItemDiscValue: rowItemDiscValue,
     netAtPrice: netAtPrice,
