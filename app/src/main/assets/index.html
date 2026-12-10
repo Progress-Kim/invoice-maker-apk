@@ -6634,6 +6634,7 @@ function updateTotals(){
     q = num(row.querySelector('[data-f="qty"]').value);
     p = num(row.querySelector('[data-f="price"]').value);
     var rl = kind === 'normal' ? rowLine(row) : null;
+    if (kind === 'normal') syncDiscSteps(row);
     var a = itemAmount(rl || { kind: kind, qty: q, price: p, discountMode: rowDiscMode(row) }, base);
     sum += a;
     var cell = row.querySelector('[data-role="amount"]');
