@@ -8872,13 +8872,23 @@ function exportPNG(inv){
     ctx.globalAlpha = 0.92;
     var chars = stampChars(profile.name).slice(0, 4);
     if (!chars.length) chars = [tr('stamp.default')];
-    var sz = chars.length <= 2 ? 24 : (chars.length === 3 ? 17 : 15);
-    var stepY = chars.length === 3 ? 15 : sz + 1;
-    var startY = -((chars.length - 1) * stepY) / 2 + sz * 0.34;
     ctx.textAlign = 'center';
-    for (var ci = 0; ci < chars.length; ci++){
-      ctx.font = '700 ' + sz + 'px ' + SANS;
-      ctx.fillText(chars[ci], 0, startY + ci * stepY);
+    if (chars.length === 4){
+      /* 네 글자는 도장처럼 2×2로 (HTML 도장과 같은 순서) */
+      var gsz = 16.5, gx = 16.5;
+      ctx.font = '700 ' + gsz + 'px ' + SANS;
+      ctx.fillText(chars[0], gx, 1);
+      ctx.fillText(chars[1], gx, 25);
+      ctx.fillText(chars[2], -gx, 1);
+      ctx.fillText(chars[3], -gx, 25);
+    } else {
+      var sz = chars.length <= 2 ? 24 : 17;
+      var stepY = chars.length <= 2 ? sz + 1 : 15;
+      var startY = -((chars.length - 1) * stepY) / 2 + sz * 0.34;
+      for (var ci = 0; ci < chars.length; ci++){
+        ctx.font = '700 ' + sz + 'px ' + SANS;
+        ctx.fillText(chars[ci], 0, startY + ci * stepY);
+      }
     }
     ctx.textAlign = 'left';
     ctx.restore();
