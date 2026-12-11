@@ -74,10 +74,32 @@
   --star:#F5A623;
   --shadow:0 1px 2px rgba(25,31,40,.03), 0 2px 12px rgba(25,31,40,.04);
   --shadow-lift:0 8px 28px -14px rgba(25,31,40,.28);
-  --font: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --serif: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Segoe UI', Roboto, 'Malgun Gothic', system-ui, sans-serif;
+  /* 숫자 글꼴: 예전 고정폭 'JetBrains Mono' 대신 같은 산세리프에 고정폭 숫자(tabular-nums)를 쓴다 */
+  --mono: var(--font);
+  --serif: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', Roboto, sans-serif;
   --r:22px;
+  /* 아이콘 타일 파스텔 (토스식) */
+  --t-blue:#E8F3FF;   --t-blue-fg:#3182F6;
+  --t-indigo:#EEF2FF; --t-indigo-fg:#4F46E5;
+  --t-green:#E8FAF0;  --t-green-fg:#00A854;
+  --t-amber:#FFF7E6;  --t-amber-fg:#F59E0B;
+  --t-teal:#E4F8F4;   --t-teal-fg:#0BA98B;
+  --t-slate:#F1F3F6;  --t-slate-fg:#6B7684;
+  --t-red:#FEECEE;    --t-red-fg:#F04452;
+  --grad-blue:linear-gradient(135deg,#4C93FF 0%,#2F7EF3 46%,#1B64DA 100%);
+  /* 버튼·동적 글자 위에 얹는 아이콘 (마스크 · 색은 currentColor) */
+  --i-user:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.1' r='3.7'/%3E%3Cpath d='M4.8 20.4c0-3.9 3.2-6.5 7.2-6.5s7.2 2.6 7.2 6.5'/%3E%3C/svg%3E");
+  --i-cloud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.4 18.4h9.4a4.2 4.2 0 0 0 .5-8.4 6 6 0 0 0-11.5 1.6 3.4 3.4 0 0 0 1.6 6.8z'/%3E%3Cpath d='M12 10.6v5M9.9 13.5L12 15.6l2.1-2.1'/%3E%3C/svg%3E");
+  --i-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5.2v13.6M5.2 12h13.6'/%3E%3C/svg%3E");
+  --i-fx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 8.6h12.4M13 5.4l3.2 3.2L13 11.8M20.2 15.4H7.8M11 12.2l-3.2 3.2 3.2 3.2'/%3E%3C/svg%3E");
+  --i-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.7l2.65 5.35 5.9.86-4.27 4.16 1.01 5.88L12 17.16l-5.29 2.79 1.01-5.88L3.45 9.91l5.9-.86z'/%3E%3C/svg%3E");
+  --i-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.8 12.6l4.9 4.9L19.2 7'/%3E%3C/svg%3E");
+  --i-download:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.8v10.4M8.2 10.6L12 14.4l3.8-3.8M4.8 19.4h14.4'/%3E%3C/svg%3E");
+  --i-close:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8'/%3E%3C/svg%3E");
+  --i-trash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 7.1h14.8M9.6 7.1V5.2h4.8v1.9M6.6 7.1l.9 12.1h9l.9-12.1'/%3E%3C/svg%3E");
+  --i-copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.4' y='8.4' width='11.2' height='11.2' rx='2.6'/%3E%3Cpath d='M15.6 5.4H7a2 2 0 0 0-2 2v8.6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -101,6 +123,14 @@
     --star:#FFC24B;
     --shadow:0 1px 2px rgba(0,0,0,.4), 0 2px 12px rgba(0,0,0,.28);
     --shadow-lift:0 12px 34px -16px rgba(0,0,0,.75);
+    --t-blue:rgba(49,130,246,.18);     --t-blue-fg:#7CB2FF;
+    --t-indigo:rgba(99,102,241,.20);   --t-indigo-fg:#A5A8FF;
+    --t-green:rgba(0,168,84,.18);      --t-green-fg:#4FD69C;
+    --t-amber:rgba(245,158,11,.18);    --t-amber-fg:#FFC24B;
+    --t-teal:rgba(11,169,139,.20);     --t-teal-fg:#4AD9C2;
+    --t-slate:rgba(139,149,161,.16);   --t-slate-fg:#B4BCC7;
+    --t-red:rgba(240,68,82,.18);       --t-red-fg:#FF8A90;
+    --grad-blue:linear-gradient(135deg,#4C93FF 0%,#2F7EF3 46%,#1B64DA 100%);
   }
 }
 
@@ -109,12 +139,14 @@
 html,body{margin:0;padding:0;}
 html{-webkit-text-size-adjust:100%;}
 body{
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font);
   background:var(--paper);
   color:var(--ink);
   font-size:15px;
   line-height:1.45;
   letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:'tnum' 1;
   min-height:100vh;
   -webkit-font-smoothing:antialiased;
   overflow-x:clip;
@@ -140,8 +172,18 @@ body.is-modal{overflow:hidden;}
 button{font-family:inherit;color:inherit;}
 input,select,textarea{font-family:inherit;font-size:16px;color:inherit;}
 h1,h2,h3,p{margin:0;}
-.mono{font-family: 'JetBrains Mono', monospace;font-variant-numeric:tabular-nums;}
+.mono{font-family:var(--font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:-.005em;}
 .svg-defs{position:absolute;width:0;height:0;overflow:hidden;}
+/* ============ icons ============ */
+.ic{width:1em;height:1em;display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.icon-tile{display:inline-grid;place-items:center;flex:0 0 auto;border-radius:12px;background:var(--t-blue);color:var(--t-blue-fg);}
+.icon-tile .ic{width:60%;height:60%;}
+.icon-tile.bt-indigo{background:var(--t-indigo);color:var(--t-indigo-fg);}
+.icon-tile.bt-green{background:var(--t-green);color:var(--t-green-fg);}
+.icon-tile.bt-amber{background:var(--t-amber);color:var(--t-amber-fg);}
+.icon-tile.bt-teal{background:var(--t-teal);color:var(--t-teal-fg);}
+.icon-tile.bt-slate{background:var(--t-slate);color:var(--t-slate-fg);}
+.icon-tile.bt-red{background:var(--t-red);color:var(--t-red-fg);}
 [hidden]{display:none !important;}
 
 /* ============ top bar ============ */
@@ -159,16 +201,19 @@ h1,h2,h3,p{margin:0;}
   .topbar{background:rgba(23,23,28,.88);}
 }
 .topbar-inner{max-width:1080px;margin:0 auto;padding:0 16px;}
-.brand{display:flex;align-items:center;gap:8px;padding:12px 0 10px;min-width:0;}
+.brand{display:flex;align-items:center;gap:9px;padding:13px 0 11px;min-width:0;}
 .brand-mark{
-  width:28px;height:28px;
-  padding:4px;
-  border-radius:10px;
-  background:var(--navy-tint);
-  color:var(--navy);
+  width:34px;height:34px;
+  padding:0;
+  border-radius:11px;
+  background:var(--grad-blue);
+  color:#fff;
   flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  box-shadow:0 6px 14px -8px rgba(27,100,218,.9), inset 0 1px 0 rgba(255,255,255,.28);
 }
-.brand-mark svg{width:100%;height:100%;display:block;}
+.brand-mark svg{width:20px;height:20px;display:block;}
 .brand h1{
   flex:1 1 auto;
   min-width:0;
@@ -220,29 +265,33 @@ h1,h2,h3,p{margin:0;}
 }
 .lang-sel:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
 html:not([lang="ko"]) .krw-word{display:none;}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+.tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;
+  background:var(--paper-2);border-radius:16px;padding:4px;margin:0 0 10px;
+}
 .tab{
   position:relative;
   border:0;
   background:transparent;
-  padding:10px 4px 11px;
-  font-size:13.5px;
+  padding:9px 4px;
+  border-radius:12px;
+  font-size:13px;
   font-weight:700;
   color:var(--ink-3);
   cursor:pointer;
-  border-bottom:2px solid transparent;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
+  gap:6px;
   min-width:0;
-  transition:color .15s ease,border-color .15s ease;
+  transition:color .15s ease,background .15s ease,box-shadow .15s ease;
 }
+.tab .ic{width:16px;height:16px;stroke-width:2.1;}
 .tab .tab-n{
-  font-family:var(--mono);
   font-size:10px;
+  font-weight:800;
   color:var(--ink-3);
-  background:var(--paper-2);
+  background:var(--sheet);
   border-radius:999px;
   padding:1px 6px;
   line-height:1.4;
@@ -250,7 +299,16 @@ html:not([lang="ko"]) .krw-word{display:none;}
 @media (prefers-color-scheme: dark){
   .tab .tab-n{background:#2A2C34;}
 }
-.tab.is-on{color:var(--navy);border-bottom-color:var(--navy);font-weight:800;}
+.tab.is-on{
+  color:var(--ink);
+  background:var(--sheet);
+  font-weight:800;
+  box-shadow:0 1px 3px rgba(25,31,40,.11), 0 1px 1px rgba(25,31,40,.04);
+}
+@media (prefers-color-scheme: dark){
+  .tab.is-on{background:#31333B;color:var(--ink);}
+}
+.tab.is-on .ic{color:var(--navy);}
 .tab.is-on .tab-n{background:var(--navy-tint);color:var(--navy-2);}
 
 /* ============ support button (header) ============ */
@@ -280,6 +338,8 @@ html:not([lang="ko"]) .krw-word{display:none;}
 .support-btn:hover{background:var(--navy-tint);color:var(--navy-2);}
 .support-btn:active{transform:translateY(1px);}
 .support-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
+.support-btn .ic{width:14px;height:14px;stroke-width:2.1;color:var(--t-amber-fg);}
+.support-btn:hover .ic{color:var(--navy-2);}
 
 /* ============ account button (header) ============ */
 .auth-btn{
@@ -309,7 +369,16 @@ html:not([lang="ko"]) .krw-word{display:none;}
 .auth-btn:active{transform:translateY(1px);}
 .auth-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px;}
 .auth-btn.is-signed{background:var(--ok-tint);color:var(--ok);}
-.auth-btn .auth-btn-ico{font-size:12px;line-height:1;}
+.auth-btn .auth-btn-ico{
+  width:14px;height:14px;display:block;font-size:0;line-height:0;
+  background:currentColor;
+  -webkit-mask:var(--i-user) center/contain no-repeat;
+  mask:var(--i-user) center/contain no-repeat;
+}
+.auth-btn.is-signed .auth-btn-ico{
+  -webkit-mask-image:var(--i-cloud);
+  mask-image:var(--i-cloud);
+}
 .auth-btn .auth-btn-t{display:inline-block;max-width:72px;overflow:hidden;text-overflow:ellipsis;}
 .auth-btn.is-signed .auth-btn-t{max-width:1.2em;text-align:center;font-weight:800;}
 .auth-btn.is-signed::after{
@@ -344,21 +413,51 @@ body[data-tab="create"] .main{padding-bottom:calc(112px + env(safe-area-inset-bo
   margin-bottom:12px;
   min-width:0;
 }
-.block-head{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
-.block-no{
-  font-family:var(--mono);
-  font-size:10.5px;
-  font-weight:700;
-  letter-spacing:.02em;
-  color:var(--navy-2);
-  background:var(--navy-tint);
-  border-radius:8px;
-  padding:3px 7px;
-  line-height:1.35;
+.block-head{display:flex;align-items:center;gap:9px;margin-bottom:15px;}
+.block-ico{
+  width:36px;height:36px;
+  border-radius:12px;
+  display:grid;place-items:center;
   flex:0 0 auto;
+  background:var(--t-blue);
+  color:var(--t-blue-fg);
+  box-shadow:inset 0 0 0 1px rgba(49,130,246,.07);
 }
-.block-head h2{font-size:16px;font-weight:800;letter-spacing:-.035em;min-width:0;}
-.block-head .aside{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%;}
+.block-ico .ic{width:19px;height:19px;stroke-width:1.9;}
+.block-ico.bt-indigo{background:var(--t-indigo);color:var(--t-indigo-fg);box-shadow:inset 0 0 0 1px rgba(79,70,229,.07);}
+.block-ico.bt-green{background:var(--t-green);color:var(--t-green-fg);box-shadow:inset 0 0 0 1px rgba(0,168,84,.08);}
+.block-ico.bt-amber{background:var(--t-amber);color:var(--t-amber-fg);box-shadow:inset 0 0 0 1px rgba(245,158,11,.10);}
+.block-ico.bt-teal{background:var(--t-teal);color:var(--t-teal-fg);box-shadow:inset 0 0 0 1px rgba(11,169,139,.09);}
+.block-ico.bt-slate{background:var(--t-slate);color:var(--t-slate-fg);box-shadow:inset 0 0 0 1px rgba(107,118,132,.08);}
+.block-no{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:var(--ink-3);
+  background:var(--paper-2);
+  border-radius:999px;
+  padding:2px 7px;
+  line-height:1.4;
+  flex:0 0 auto;
+  order:2;
+}
+.block-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.035em;min-width:0;order:1;}
+.block-head .aside{
+  margin-left:auto;
+  order:3;
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;
+  color:var(--ink-2);
+  background:var(--paper-2);
+  border-radius:999px;
+  padding:3px 9px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:52%;
+}
+.block-head .fx-fold{margin-left:auto;order:4;}
+.block-head .aside + .fx-fold{margin-left:6px;}
 
 /* ============ segmented ============ */
 .seg{
@@ -419,15 +518,18 @@ body[data-tab="create"] .main{padding-bottom:calc(112px + env(safe-area-inset-bo
   min-width:0;
   background:var(--field);
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px 14px;
+  border-radius:14px;
+  padding:13px 15px;
   font-size:15px;
   line-height:1.35;
+  font-weight:600;
   color:var(--ink);
+  letter-spacing:-.01em;
   transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   -webkit-appearance:none;
   appearance:none;
 }
+.input.mono{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0;}
 .input::placeholder{color:var(--ink-3);opacity:.75;}
 .input:focus,textarea.input:focus{
   outline:0;
@@ -570,19 +672,20 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
 .fav-btn{
   flex:0 0 auto;
   border:0;
-  background:var(--paper-2);
+  background:var(--sheet);
   color:var(--ink-2);
-  border-radius:13px;
-  padding:11px 13px;
-  font-size:12.5px;
-  font-weight:700;
+  border-radius:14px;
+  padding:13px 15px;
+  font-size:13px;
+  font-weight:800;
   letter-spacing:-.02em;
   cursor:pointer;
   white-space:nowrap;
-  transition:background .15s ease,color .15s ease;
+  box-shadow:inset 0 0 0 1px var(--line);
+  transition:background .15s ease,color .15s ease,box-shadow .15s ease;
 }
-.fav-btn:active{background:#E5E8EB;}
-.fav-btn.is-on{background:var(--navy-tint);color:var(--navy-2);}
+.fav-btn:active{background:var(--paper-2);}
+.fav-btn.is-on{background:var(--t-amber);color:var(--t-amber-fg);box-shadow:inset 0 0 0 1px rgba(245,158,11,.18);}
 .fav-panel{
   margin-top:10px;
   border:0;
@@ -602,17 +705,20 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
 .add-row{
   margin-top:10px;
   width:100%;
-  border:1px dashed var(--line-2);
-  background:transparent;
-  border-radius:13px;
-  padding:12px;
-  font-size:13px;
-  font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:0;
+  background:var(--navy-tint);
+  border-radius:14px;
+  padding:13px 12px;
+  font-size:13.5px;
+  font-weight:800;
+  letter-spacing:-.02em;
   color:var(--navy-2);
   cursor:pointer;
-  transition:background .15s ease,border-color .15s ease;
+  transition:background .15s ease,box-shadow .15s ease,transform .12s ease;
 }
-.add-row:active{background:var(--navy-tint);border-color:var(--navy);}
+.add-row:hover{background:#DCEBFF;}
+.add-row:active{transform:scale(.99);background:#D2E4FF;}
 
 /* ============ fx board (환율 · 환산) ============ */
 .fx-fold{
@@ -691,11 +797,13 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
 .fx-add{display:flex;gap:6px;margin-top:8px;}
 .fx-add[hidden]{display:none;}
 .fx-add-sel{
-  flex:1 1 auto;min-width:0;border:1px dashed var(--line-2);background:transparent;
-  border-radius:12px;padding:8px 10px;font-family:var(--mono);font-size:11px;font-weight:700;
-  color:var(--ink-2);-webkit-appearance:none;appearance:none;
+  flex:1 1 auto;min-width:0;border:0;background:var(--navy-tint);
+  border-radius:12px;padding:9px 12px;font-family:var(--font);font-size:11.5px;font-weight:800;
+  letter-spacing:-.01em;color:var(--navy-2);-webkit-appearance:none;appearance:none;
+  cursor:pointer;transition:background .15s ease;
 }
-.fx-add-sel:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 2px rgba(49,130,246,.22);}
+.fx-add-sel:hover{background:#DCEBFF;}
+.fx-add-sel:focus{outline:0;box-shadow:0 0 0 2px rgba(49,130,246,.28);}
 .fx-drop{
   border:0;background:transparent;color:var(--ink-3);
   font-size:14px;line-height:1;padding:2px 1px 2px 4px;cursor:pointer;
@@ -736,36 +844,40 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
   justify-content:space-between;
   align-items:baseline;
   gap:10px;
-  padding:5px 0;
+  padding:6px 0;
   font-size:13.5px;
   color:var(--ink-2);
 }
 .trow > span{min-width:0;}
 .trow b{
-  font-family:var(--mono);
+  font-family:var(--font);
   font-variant-numeric:tabular-nums;
-  font-weight:600;
+  font-feature-settings:'tnum' 1;
+  font-weight:700;
   color:var(--ink);
   white-space:nowrap;
 }
 .trow.grand{
-  margin-top:10px;
+  margin-top:12px;
   border-top:0;
-  padding:14px;
-  background:var(--paper-2);
-  border-radius:14px;
-  font-size:14px;
+  padding:15px 16px;
+  background:var(--grad-blue);
+  border-radius:16px;
+  font-size:13px;
   font-weight:800;
-  color:var(--ink-2);
+  letter-spacing:-.01em;
+  color:rgba(255,255,255,.86);
+  align-items:center;
+  box-shadow:0 12px 26px -16px rgba(27,100,218,.95);
 }
 .trow.disc b{color:var(--stamp);}
-.trow.grand b{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
+.trow.grand b{font-size:21px;font-weight:800;letter-spacing:-.035em;color:#fff;}
 .korean{
   margin-top:12px;
   background:var(--navy-tint);
   color:var(--navy-2);
-  border-radius:12px;
-  padding:11px 13px;
+  border-radius:14px;
+  padding:12px 14px;
   font-size:13px;
   font-weight:700;
   letter-spacing:-.01em;
@@ -777,17 +889,32 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
 .side-paper{
   background:var(--sheet);
   border:0;
-  border-radius:24px;
+  border-radius:26px;
   padding:22px 18px 18px;
-  box-shadow:var(--shadow);
+  box-shadow:0 1px 2px rgba(25,31,40,.03), 0 18px 40px -28px rgba(25,31,40,.45);
   position:relative;
+  overflow:hidden;
+}
+.side-paper::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:3px;
+  background:var(--grad-blue);
+  opacity:.9;
 }
 .side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line);}
-.side-doc{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:-.03em;min-width:0;}
-.side-doc::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:var(--navy);}
-.side-no{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);white-space:nowrap;}
+.side-doc{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:800;letter-spacing:-.03em;min-width:0;}
+.side-doc-ico{
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--t-blue);color:var(--t-blue-fg);
+  font-style:normal;
+}
+.side-doc-ico .ic{width:16px;height:16px;stroke-width:2;}
+.side-no{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:10.5px;color:var(--ink-3);white-space:nowrap;}
 .side-client{display:flex;align-items:center;gap:8px;padding:14px 0 10px;font-size:13px;min-width:0;}
-.side-client span{font-size:10.5px;color:var(--ink-3);font-weight:700;letter-spacing:.02em;}
+.side-client > span{font-size:10.5px;color:var(--ink-3);font-weight:800;letter-spacing:.02em;}
 .side-client b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .side-stamp{
   flex:0 0 auto;
@@ -800,11 +927,11 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
 }
 .side-stamp svg{width:100%;height:100%;display:block;}
 .side-rows{border-top:1px solid var(--line);padding-top:8px;}
-.side-rows > div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:12px;color:var(--ink-3);}
-.side-rows em{font-style:normal;font-family:var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums;}
-.side-rows .g{border-top:0;margin-top:8px;padding:12px;background:var(--paper-2);border-radius:14px;font-size:13px;color:var(--ink-2);font-weight:800;align-items:center;}
-.side-rows .g em{font-size:18px;font-weight:800;color:var(--ink);}
-.side-kor{margin-top:12px;font-size:12px;color:var(--navy-2);background:var(--navy-tint);border-radius:12px;padding:10px 11px;overflow-wrap:anywhere;}
+.side-rows > div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:12px;color:var(--ink-3);}
+.side-rows em{font-style:normal;font-family:var(--font);font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-2);}
+.side-rows .g{border-top:0;margin-top:10px;padding:14px;background:var(--grad-blue);border-radius:16px;font-size:12px;color:rgba(255,255,255,.82);font-weight:800;align-items:center;box-shadow:0 12px 26px -18px rgba(27,100,218,.95);}
+.side-rows .g em{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.03em;}
+.side-kor{margin-top:12px;font-size:12px;color:var(--navy-2);background:var(--navy-tint);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere;font-weight:600;}
 .block-btn{width:100%;margin-top:16px;}
 .side-hint{margin-top:10px;font-size:11px;color:var(--ink-3);text-align:center;}
 
@@ -824,10 +951,13 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
   min-width:0;
   transition:transform .12s ease, background .16s ease, opacity .16s ease;
 }
+.btn .ic{width:17px;height:17px;}
 .btn:active{transform:scale(.985);}
-.btn.primary{background:var(--navy);color:#FFFFFF;box-shadow:0 4px 12px -6px rgba(49,130,246,.7);}
+.btn.primary{background:var(--navy);color:#FFFFFF;box-shadow:0 6px 16px -8px rgba(49,130,246,.75);}
 .btn.primary:hover{background:var(--navy-2);}
+.btn.primary .ic{stroke-width:2.2;}
 .btn.ghost{background:var(--paper-2);border-color:transparent;color:var(--ink-2);}
+.btn.ghost .ic{color:var(--ink-3);}
 .btn.ghost:hover{background:#E5E8EB;}
 @media (prefers-color-scheme: dark){
   .btn.ghost:hover{background:#31333B;}
@@ -857,13 +987,14 @@ textarea.input{resize:vertical;min-height:76px;line-height:1.55;}
 body[data-tab="create"] .actionbar{display:flex;}
 .bar-sum{display:flex;flex-direction:column;gap:1px;flex:0 0 auto;min-width:0;}
 .bar-sum span{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;}
-.bar-sum b{font-family:var(--mono);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.03em;}
+.bar-sum b{font-family:var(--font);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.03em;}
 .actionbar .btn{flex:1;padding:14px 12px;}
 
 /* ============ history ============ */
 .stats{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;
   border:0;
   border-radius:var(--r);
   background:var(--sheet);
@@ -873,15 +1004,25 @@ body[data-tab="create"] .actionbar{display:flex;}
 }
 .stat{padding:14px 12px 15px;min-width:0;}
 .stat + .stat{border-left:1px solid var(--line);}
+.stat-ico{
+  display:grid;place-items:center;
+  width:26px;height:26px;border-radius:9px;
+  margin-bottom:9px;
+  background:var(--t-blue);color:var(--t-blue-fg);
+  font-style:normal;
+}
+.stat-ico .ic{width:15px;height:15px;stroke-width:2;}
+.stat-ico.bt-green{background:var(--t-green);color:var(--t-green-fg);}
+.stat-ico.bt-red{background:var(--t-red);color:var(--t-red-fg);}
 .stat > span{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;}
 .stat b{
   display:block;
   margin-top:5px;
-  font-family:var(--mono);
-  font-size:14.5px;
+  font-family:var(--font);
+  font-size:15px;
   font-weight:800;
   font-variant-numeric:tabular-nums;
-  letter-spacing:-.03em;
+  letter-spacing:-.035em;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -954,8 +1095,9 @@ body[data-tab="create"] .actionbar{display:flex;}
   color:var(--navy-2);
 }
 .hnum{
-  font-family:var(--mono);
+  font-family:var(--font);
   font-size:11.5px;
+  font-weight:600;
   color:var(--ink-3);
   font-variant-numeric:tabular-nums;
   overflow:hidden;
@@ -989,7 +1131,7 @@ body[data-tab="create"] .actionbar{display:flex;}
   white-space:nowrap;
 }
 .hamount{
-  font-family:var(--mono);
+  font-family:var(--font);
   font-size:18px;
   font-weight:800;
   font-variant-numeric:tabular-nums;
@@ -1029,8 +1171,15 @@ body[data-tab="create"] .actionbar{display:flex;}
   background:var(--sheet);
   box-shadow:var(--shadow);
 }
-.empty .empty-mark{width:56px;height:56px;margin:0 auto 12px;color:var(--navy);opacity:.22;}
-.empty .empty-mark svg{width:100%;height:100%;display:block;}
+.empty .empty-mark{
+  width:64px;height:64px;margin:0 auto 14px;
+  border-radius:20px;
+  display:grid;place-items:center;
+  background:var(--t-blue);
+  color:var(--navy);
+  box-shadow:inset 0 0 0 1px rgba(49,130,246,.08);
+}
+.empty .empty-mark svg{width:30px;height:30px;display:block;}
 .empty h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:5px;letter-spacing:-.02em;}
 .empty p{font-size:12.5px;}
 .empty .btn{margin-top:16px;}
@@ -1106,47 +1255,67 @@ body[data-tab="create"] .actionbar{display:flex;}
 .sheet-title{
   display:inline-flex;
   align-items:center;
-  gap:8px;
+  gap:10px;
   font-size:22px;
   font-weight:800;
   letter-spacing:-.04em;
   line-height:1.2;
 }
-.sheet-title::before{
-  content:"";
+.sheet-ic{
   flex:0 0 auto;
-  width:8px;height:8px;
-  border-radius:999px;
-  background:var(--navy);
+  width:34px;height:34px;
+  border-radius:11px;
+  display:grid;place-items:center;
+  background:var(--grad-blue);
+  color:#fff;
+  box-shadow:0 8px 16px -10px rgba(27,100,218,.95);
 }
+.sheet-ic .ic{width:18px;height:18px;stroke-width:1.9;}
 .sheet-no{
-  display:block;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
   width:max-content;
   max-width:100%;
-  margin-top:8px;
-  padding:3px 8px;
-  border-radius:8px;
-  background:var(--paper-2);
-  font-family:var(--mono);
+  margin-top:9px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--navy-tint);
+  color:var(--navy-2);
+  font-family:var(--font);
   font-size:10.5px;
-  color:var(--ink-2);
+  font-weight:800;
   letter-spacing:0;
+  font-variant-numeric:tabular-nums;
 }
+.sheet-no .ic{width:11px;height:11px;stroke-width:2.2;opacity:.85;}
 .sheet-head-r{flex:0 0 auto;text-align:right;}
 .meta-row{display:flex;gap:6px;justify-content:flex-end;align-items:baseline;font-size:10.5px;color:var(--ink-3);line-height:1.75;}
-.meta-row b{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+.meta-row b{font-family:var(--font);font-size:10.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;}
 
 .parties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px;}
 .party{
   position:relative;
   border:0;
-  border-radius:16px;
-  padding:13px 14px 15px;
+  border-radius:18px;
+  padding:14px 14px 15px;
   min-width:0;
   background:var(--paper-2);
 }
 .party.has-stamp{padding-bottom:58px;}
-.party-title{font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--ink-3);margin-bottom:9px;}
+.party-title{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--ink-3);margin-bottom:10px;}
+.party-ico{
+  flex:0 0 auto;
+  width:22px;height:22px;
+  border-radius:7px;
+  display:grid;place-items:center;
+  background:var(--sheet);
+  color:var(--navy);
+  font-style:normal;
+  box-shadow:inset 0 0 0 1px rgba(49,130,246,.10);
+}
+.party-ico .ic{width:13px;height:13px;stroke-width:2.1;}
+.party.p-client .party-ico{color:var(--t-indigo-fg);box-shadow:inset 0 0 0 1px rgba(79,70,229,.10);}
 .prow{display:flex;gap:6px;align-items:flex-end;font-size:11px;line-height:1.5;margin-bottom:3px;min-width:0;}
 .plabel{flex:0 0 42px;font-size:9.5px;color:var(--ink-3);white-space:nowrap;}
 .pval{
@@ -1158,7 +1327,7 @@ body[data-tab="create"] .actionbar{display:flex;}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.pval.mono{font-family:var(--mono);font-size:10.5px;font-variant-numeric:tabular-nums;}
+.pval.mono{font-family:var(--font);font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.005em;}
 .party-stamp{
   position:absolute;
   right:10px;
@@ -1204,9 +1373,9 @@ body[data-tab="create"] .actionbar{display:flex;}
 }
 .sheet-table .c-name{width:35%;text-align:left;}
 .sheet-table .c-spec{width:13%;text-align:center;color:var(--ink-2);}
-.sheet-table .c-qty{width:12%;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-2);}
-.sheet-table .c-price{width:20%;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;}
-.sheet-table .c-amt{width:20%;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;}
+.sheet-table .c-qty{width:12%;text-align:right;font-family:var(--font);font-variant-numeric:tabular-nums;color:var(--ink-2);}
+.sheet-table .c-price{width:20%;text-align:right;font-family:var(--font);font-variant-numeric:tabular-nums;}
+.sheet-table .c-amt{width:20%;text-align:right;font-family:var(--font);font-variant-numeric:tabular-nums;font-weight:700;}
 .sheet-table tr.filler td{border-bottom:1px solid var(--paper-2);height:30px;}
 .tag{display:inline-block;margin-right:5px;padding:1px 6px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:0;vertical-align:middle;}
 .tag-svc{background:var(--ok-tint);color:var(--ok);}
@@ -1219,23 +1388,23 @@ body[data-tab="create"] .actionbar{display:flex;}
 .sheet-table .c-name-in .c-name-t{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .sheet-table .c-name-in .tag-note{margin:0;padding:0 6px;font-size:7.5px;line-height:1.6;}
 
-.sheet-sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,164px);gap:8px;margin-top:14px;align-items:start;}
+.sheet-sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,176px);gap:8px;margin-top:16px;align-items:start;}
 .sheet-kor{
   border:0;
-  border-radius:14px;
+  border-radius:16px;
   background:var(--paper-2);
-  padding:13px 14px;
+  padding:14px 14px;
   min-width:0;
 }
-.sheet-kor .kor-label{display:block;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-3);margin-bottom:4px;}
+.sheet-kor .kor-label{display:block;font-size:9.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-3);margin-bottom:5px;}
 .sheet-kor .kor-text{font-size:12px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;}
-.sheet-lines{min-width:0;border-radius:14px;background:var(--paper-2);padding:11px 13px 12px;}
+.sheet-lines{min-width:0;border-radius:16px;background:var(--paper-2);padding:12px 13px 13px;}
 .sl{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);padding:4px 0;border-bottom:0;}
-.sl b{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+.sl b{font-family:var(--font);font-size:11px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
 .sl.disc b{color:var(--stamp);}
-.sl.grand{border-bottom:0;border-top:1px solid var(--line-2);margin-top:5px;padding-top:9px;font-size:11px;font-weight:800;color:var(--ink);align-items:baseline;}
-.sl.grand b{font-size:17px;font-weight:800;letter-spacing:-.03em;}
-.sheet-cur{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--ink-3);letter-spacing:-.01em;}
+.sl.grand{border-bottom:0;border-top:0;margin:8px -13px -13px;padding:11px 13px;font-size:11px;font-weight:800;color:rgba(255,255,255,.86);align-items:center;background:var(--grad-blue);border-radius:0 0 16px 16px;}
+.sl.grand b{font-size:17px;font-weight:800;letter-spacing:-.03em;color:#fff;}
+.sheet-cur{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:8px;font-family:var(--font);font-size:9px;color:var(--ink-3);letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
 .sheet-cur b{font-weight:700;color:var(--ink-2);}
 
 .sheet-memo{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}
@@ -1660,6 +1829,50 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
   .auth-card{padding:22px 16px 16px;}
   .auth-google{padding:12px 14px;}
 }
+/* ============ 버튼 아이콘 (마스크) · 동적·번역 글자 위에도 살아남는다 ============ */
+.btn::before,
+.add-row::before,
+.mini::before{
+  content:none;
+  flex:0 0 auto;
+  width:17px;height:17px;
+  background:currentColor;
+  -webkit-mask:var(--bi) center/contain no-repeat;
+  mask:var(--bi) center/contain no-repeat;
+}
+.btn.sm::before{width:15px;height:15px;}
+#btnPreview::before,#btnPreviewSide::before{content:"";--bi:var(--i-eye);}
+#btnPng::before{content:"";--bi:var(--i-download);}
+#btnSaveInvoice::before{content:"";--bi:var(--i-check);}
+#btnClose::before{content:"";--bi:var(--i-close);}
+#btnEmptyGo::before{content:"";--bi:var(--i-plus);}
+#btnReverse::before{content:"";--bi:var(--i-fx);}
+#btnApplyFx::before{content:"";--bi:var(--i-check);}
+.mini[data-act="preview"]::before{content:"";--bi:var(--i-eye);}
+.mini[data-act="png"]::before{content:"";--bi:var(--i-download);}
+.mini[data-act="dup"]::before{content:"";--bi:var(--i-copy);}
+.mini[data-act="del"]::before{content:"";--bi:var(--i-trash);}
+.mini::before{width:13px;height:13px;}
+/* 아이콘이 들어가는 버튼은 플렉스로 */
+.mini{display:inline-flex;align-items:center;justify-content:center;gap:5px;}
+
+/* ============ 넓은 화면 보정 ============ */
+@media (min-width:760px){
+  .tabs{display:inline-flex;width:auto;margin-bottom:12px;gap:4px;}
+  .tab{padding:9px 18px;font-size:13.5px;}
+  .tab .ic{width:17px;height:17px;}
+  .block-head h2{font-size:17.5px;}
+  .block-ico{width:38px;height:38px;border-radius:13px;}
+  .block-ico .ic{width:20px;height:20px;}
+}
+@media (max-width:430px){
+  .block-ico{width:32px;height:32px;border-radius:11px;}
+  .block-ico .ic{width:17px;height:17px;}
+  .block-head{gap:8px;}
+  .block-head .aside{max-width:44%;}
+  .tab{gap:5px;font-size:12.5px;}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;}
 }
@@ -1667,13 +1880,38 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
 </head>
 <body data-tab="create">
 
+<svg class="svg-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.4h12a1 1 0 0 1 1 1v15.9l-2.9-1.8-2.1 1.8-2-1.8-2 1.8-2.1-1.8L5 20.3V4.4a1 1 0 0 1 1-1z"/><path d="M9 8.3h6M9 11.8h6M9 15.3h3.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.1" r="3.7"/><path d="M4.8 20.4c0-3.9 3.2-6.5 7.2-6.5s7.2 2.6 7.2 6.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.4" cy="8.4" r="3.4"/><path d="M2.9 20.2c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16.4 5.6a3.2 3.2 0 0 1 0 6.2M18.2 20.2c0-2.6-1-4.4-2.6-5.4 3 .2 5.4 2.4 5.4 5.4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.3l8.1 4.4v8.6L12 20.7l-8.1-4.4V7.7z"/><path d="M3.9 7.7L12 12.1l8.1-4.4M12 12.1v8.6"/></symbol>
+  <symbol id="i-fx" viewBox="0 0 24 24"><path d="M3.8 8.6h12.4M13 5.4l3.2 3.2L13 11.8"/><path d="M20.2 15.4H7.8M11 12.2l-3.2 3.2 3.2 3.2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20.2 8.4V7a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12.6a2 2 0 0 0 2-2v-1.4"/><path d="M20.6 8.4h-4.2a3.2 3.2 0 0 0 0 6.4h4.2z"/><path d="M16.6 11.6h.02"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6.2 3.6h8.3l4.3 4.3v12.5H6.2z"/><path d="M14.3 3.6v4.5h4.4"/><path d="M9.2 12.4h6M9.2 15.8h4.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.6 6.3h10.6M8.6 12h10.6M8.6 17.7h10.6"/><path d="M4.6 6.3h.02M4.6 12h.02M4.6 17.7h.02"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.2v13.6M5.2 12h13.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.7l2.65 5.35 5.9.86-4.27 4.16 1.01 5.88L12 17.16l-5.29 2.79 1.01-5.88L3.45 9.91l5.9-.86z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.8v10.4M8.2 10.6L12 14.4l3.8-3.8"/><path d="M4.8 19.4h14.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.8 12.6l4.9 4.9L19.2 7"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.2 12.3l2.7 2.7 4.9-5.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4.4 8.6h12.2v5.9a5.2 5.2 0 0 1-5.2 5.2H9.6a5.2 5.2 0 0 1-5.2-5.2z"/><path d="M16.6 9.8h2.2a2.9 2.9 0 0 1 0 5.8h-2.2"/><path d="M7.4 3.6v2.2M10.4 3.6v2.2M13.4 3.6v2.2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.4 18.4h9.4a4.2 4.2 0 0 0 .5-8.4 6 6 0 0 0-11.5 1.6 3.4 3.4 0 0 0 1.6 6.8z"/><path d="M12 10.6v5M9.9 13.5L12 15.6l2.1-2.1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.6 7.1h14.8M9.6 7.1V5.2h4.8v1.9M6.6 7.1l.9 12.1h9l.9-12.1"/><path d="M10.6 11v4.8M13.4 11v4.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2.6"/><path d="M15.6 5.4H7a2 2 0 0 0-2 2v8.6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.2l1.75 4.35L17.1 9.3l-4.35 1.75L11 15.4 9.25 11.05 4.9 9.3l4.35-1.75z"/><path d="M17.6 14.6l.95 2.35 2.35.95-2.35.95-.95 2.35-.95-2.35L14.3 17.9l2.35-.95z"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.4 9.4L12 4.4l8.6 5"/><path d="M5.6 10.6v6.8M10 10.6v6.8M14 10.6v6.8M18.4 10.6v6.8"/><path d="M3.4 19.6h17.2"/></symbol>
+</svg>
+
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100">
-          <rect x="8" y="8" width="84" height="84" rx="16" fill="none" stroke="currentColor" stroke-width="7"/>
-          <text x="50" y="68" text-anchor="middle" font-size="54" font-weight="700" fill="currentColor" font-family="'Hahmlet', serif">계</text>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.6 3.6h10.8a1 1 0 0 1 1 1v15.4l-2.7-1.7-2 1.7-1.7-1.7-1.7 1.7-2-1.7-2.8 1.7V4.6a1 1 0 0 1 1-1z" opacity=".95"/>
+          <path d="M9.3 8.2h5.4M9.3 11.6h5.4" opacity=".9"/>
+          <path d="M17.8 3.1l.72 1.78 1.78.72-1.78.72-.72 1.78-.72-1.78-1.78-.72 1.78-.72z" fill="#FFFFFF" stroke="none"/>
         </svg>
       </span>
       <h1 id="appTitle" data-i18n="app.title">계산서 발행기</h1>
@@ -1688,16 +1926,16 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
         <option value="de">DE</option>
       </select>
       <button type="button" class="support-btn" id="btnSupport" aria-haspopup="dialog" aria-controls="supportModal" aria-label="후원하기" data-i18n-aria="support.btn">
-        <span aria-hidden="true">☕</span><span class="support-btn-t" data-i18n="support.btn">후원하기</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg><span class="support-btn-t" data-i18n="support.btn">후원하기</span>
       </button>
       <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog" aria-controls="authModal" aria-label="계정 · 클라우드 동기화" data-i18n-aria="auth.btnAria">
         <span class="auth-btn-ico" id="authBtnIco" aria-hidden="true">👤</span><span class="auth-btn-t" id="authBtnLabel">로그인</span>
       </button>
     </div>
     <nav class="tabs" aria-label="화면 선택" data-i18n-aria="nav.label">
-      <button type="button" class="tab is-on" data-tab="create" aria-selected="true"><span data-i18n="tab.create">새 계산서</span></button>
-      <button type="button" class="tab" data-tab="history" aria-selected="false"><span data-i18n="tab.history">발행 내역</span> <span class="tab-n" id="tabCount">0</span></button>
-      <button type="button" class="tab" data-tab="supplier" aria-selected="false"><span data-i18n="tab.supplier">내 정보</span></button>
+      <button type="button" class="tab is-on" data-tab="create" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span data-i18n="tab.create">새 계산서</span></button>
+      <button type="button" class="tab" data-tab="history" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="tab.history">발행 내역</span> <span class="tab-n" id="tabCount">0</span></button>
+      <button type="button" class="tab" data-tab="supplier" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="tab.supplier">내 정보</span></button>
     </nav>
   </div>
 </header>
@@ -1710,7 +1948,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
       <div class="create-main">
 
     <section class="block">
-      <div class="block-head"><span class="block-no">01</span><h2 data-i18n="block.doc">서류</h2><span class="aside" id="typeHint">거래명세서</span></div>
+      <div class="block-head"><span class="block-ico" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></span><span class="block-no">01</span><h2 data-i18n="block.doc">서류</h2><span class="aside" id="typeHint">거래명세서</span></div>
       <div class="seg" role="group" aria-label="문서 종류" data-i18n-aria="doc.typeAria" data-seg="type">
         <button type="button" class="seg-btn is-on" data-v="statement" data-i18n="doc.statement">거래명세서</button>
         <button type="button" class="seg-btn" data-v="invoice" data-i18n="doc.invoice">청구서</button>
@@ -1733,7 +1971,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
     </section>
 
     <section class="block">
-      <div class="block-head"><span class="block-no">02</span><h2 data-i18n="block.client">공급받는 자</h2></div>
+      <div class="block-head"><span class="block-ico bt-indigo" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span><span class="block-no">02</span><h2 data-i18n="block.client">공급받는 자</h2></div>
       <label class="f"><span><span data-i18n="f.client">상호 / 성함</span> <b>*</b></span>
         <input class="input" id="fClient" type="text" placeholder="예: 한결상사" data-i18n-ph="ph.client" autocomplete="off">
       </label>
@@ -1746,7 +1984,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
     </section>
 
     <section class="block">
-      <div class="block-head"><span class="block-no">03</span><h2 data-i18n="block.items">품목</h2><span class="aside" id="itemsCount">0개</span></div>
+      <div class="block-head"><span class="block-ico bt-green" aria-hidden="true"><svg class="ic"><use href="#i-box"/></svg></span><span class="block-no">03</span><h2 data-i18n="block.items">품목</h2><span class="aside" id="itemsCount">0개</span></div>
       <div class="items" id="itemList"></div>
       <div class="row-add">
         <button type="button" class="add-row" id="btnAddItem" data-i18n="btn.addItem">＋ 품목 추가</button>
@@ -1760,7 +1998,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
 
     <section class="block" id="fxBlock">
       <div class="block-head">
-        <span class="block-no">04</span><h2 data-i18n="block.fx">환율 · 환산</h2>
+        <span class="block-ico bt-amber" aria-hidden="true"><svg class="ic"><use href="#i-fx"/></svg></span><span class="block-no">04</span><h2 data-i18n="block.fx">환율 · 환산</h2>
         <span class="aside" id="fxBoardAside">KRW · USD · CNY</span>
         <button type="button" class="fx-fold" id="btnFxFold" aria-expanded="true" aria-controls="fxBody" aria-label="환율 환산 접기" data-i18n-aria="fx.foldAria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
@@ -1794,7 +2032,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
     </section>
 
     <section class="block">
-      <div class="block-head"><span class="block-no">05</span><h2 data-i18n="block.amount">금액</h2></div>
+      <div class="block-head"><span class="block-ico bt-teal" aria-hidden="true"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="block-no">05</span><h2 data-i18n="block.amount">금액</h2></div>
       <div class="cur-pick">
         <label class="f"><span data-i18n="cur.main">표시 통화</span>
           <select class="input mono" id="fCur" aria-label="표시 통화" data-i18n-aria="cur.main">
@@ -1819,7 +2057,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
     </section>
 
     <section class="block">
-      <div class="block-head"><span class="block-no">06</span><h2 data-i18n="block.memo">메모 · 입금 계좌</h2></div>
+      <div class="block-head"><span class="block-ico bt-slate" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span><span class="block-no">06</span><h2 data-i18n="block.memo">메모 · 입금 계좌</h2></div>
       <label class="f"><span data-i18n="f.memo">비고</span>
         <textarea class="input" id="fMemo" rows="3" placeholder="입금 계좌나 전달 사항을 적어 주세요" data-i18n-ph="ph.memo"></textarea>
       </label>
@@ -1831,7 +2069,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
       <aside class="create-side" aria-hidden="false">
         <div class="side-paper">
           <div class="side-top">
-            <span class="side-doc" id="sideDoc">거래명세서</span>
+            <span class="side-doc"><i class="side-doc-ico" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></i><span id="sideDoc">거래명세서</span></span>
             <span class="side-no mono" id="sideNo">—</span>
           </div>
           <div class="side-client"><span data-i18n="side.receive">수신</span><b id="sideClient">공급받는 자</b><span class="side-stamp" id="sideStamp"></span></div>
@@ -1868,7 +2106,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
     <div class="hist-grid" id="hList"></div>
     <div class="empty" id="hEmpty" hidden>
       <div class="empty-mark">
-        <svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="14" fill="none" stroke="currentColor" stroke-width="6"/><text x="50" y="66" text-anchor="middle" font-size="44" font-weight="700" fill="currentColor" font-family="'Hahmlet', serif">계</text></svg>
+        <svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg>
       </div>
       <h3 id="hEmptyTitle" data-i18n="empty.title">아직 발행한 계산서가 없어요</h3>
       <p id="hEmptyText" data-i18n="empty.text">첫 계산서를 만들어 볼까요?</p>
@@ -1880,7 +2118,7 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
   <section class="view" id="view-supplier" hidden>
     <div class="supplier-grid">
       <section class="block">
-        <div class="block-head"><span class="block-no">01</span><h2 data-i18n="block.supplier">공급자 정보</h2></div>
+        <div class="block-head"><span class="block-ico bt-indigo" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span><span class="block-no">01</span><h2 data-i18n="block.supplier">공급자 정보</h2></div>
         <label class="f"><span data-i18n="p.name">상호 / 이름</span>
           <input class="input" id="pName" type="text" placeholder="예: 승빈상회" data-i18n-ph="ph.pName" autocomplete="off">
         </label>
@@ -5111,17 +5349,25 @@ function stampSVG(name){
   if (!chars.length) chars = [tr('stamp.default')];
   var inner = '';
   var n = chars.length;
-  if (n <= 4){
-    var size = n <= 2 ? 46 : (n === 3 ? 31 : 27);
-    var lh = n === 3 ? 27 : size + 1;
+  var ff = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif";
+  if (n === 4){
+    /* 네 글자는 도장처럼 2×2로 (오른쪽 위 → 아래, 왼쪽 위 → 아래) */
+    var grid = [[68, 42], [68, 80], [32, 42], [32, 80]];
+    for (var g = 0; g < 4; g++){
+      inner += '<text x="' + grid[g][0] + '" y="' + grid[g][1] + '" text-anchor="middle" font-size="28"' +
+        ' font-weight="700" fill="currentColor" font-family="' + ff + '">' + esc(chars[g]) + '</text>';
+    }
+  } else if (n <= 3){
+    var size = n <= 2 ? 44 : 29;
+    var lh = n <= 2 ? 46 : 31;
     var startY = 50 - ((n - 1) * lh) / 2 + size * 0.34;
     for (var i = 0; i < n; i++){
       inner += '<text x="50" y="' + (startY + i * lh).toFixed(1) + '" text-anchor="middle" font-size="' + size +
-        '" font-weight="700" fill="currentColor" font-family="Pretendard, sans-serif">' + esc(chars[i]) + '</text>';
+        '" font-weight="700" fill="currentColor" font-family="' + ff + '">' + esc(chars[i]) + '</text>';
     }
   } else {
     inner = '<text x="50" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor" ' +
-      'textLength="72" lengthAdjust="spacingAndGlyphs" font-family="Pretendard, sans-serif">' +
+      'textLength="72" lengthAdjust="spacingAndGlyphs" font-family="' + ff + '">' +
       esc(chars.slice(0, 5).join('')) + '</text>';
   }
   return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
@@ -6959,12 +7205,14 @@ function syncSegUI(){
 }
 
 /* ---------------- sheet markup ---------------- */
-function partyHTML(title, rows, withStamp){
+function partyHTML(title, rows, withStamp, kind){
   var body = rows.map(function(r){
     return '<div class="prow"><span class="plabel">' + esc(r[0]) + '</span>' +
       '<span class="pval' + (r[2] ? ' mono' : '') + '">' + esc(r[1] || '') + '</span></div>';
   }).join('');
-  return '<section class="party' + (withStamp ? ' has-stamp' : '') + '"><div class="party-title">' + esc(title) + '</div>' + body +
+  var ico = kind === 'client' ? 'users' : 'bank';
+  return '<section class="party' + (kind === 'client' ? ' p-client' : ' p-supplier') + (withStamp ? ' has-stamp' : '') + '">' +
+    '<div class="party-title"><i class="party-ico" aria-hidden="true"><svg class="ic"><use href="#i-' + ico + '"/></svg></i>' + esc(title) + '</div>' + body +
     (withStamp ? '<div class="party-stamp">' + stampSVG(profile.name) + '</div>' : '') + '</section>';
 }
 
@@ -7030,8 +7278,8 @@ function sheetHTML(inv){
   return '<article class="sheet">' +
     '<header class="sheet-head">' +
       '<div class="sheet-head-l">' +
-        '<h2 class="sheet-title">' + esc(typeLabel) + '</h2>' +
-        '<div class="sheet-no">No. ' + esc(inv.number || '—') + '</div>' +
+        '<h2 class="sheet-title"><i class="sheet-ic" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></i>' + esc(typeLabel) + '</h2>' +
+        '<div class="sheet-no"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>No. ' + esc(inv.number || '—') + '</div>' +
       '</div>' +
       '<div class="sheet-head-r">' +
         '<div class="meta-row"><span>' + esc(tr('sheet.issueDate')) + '</span><b>' + esc(dateDot(inv.issueDate)) + '</b></div>' +
@@ -7040,8 +7288,8 @@ function sheetHTML(inv){
       '</div>' +
     '</header>' +
     '<div class="parties">' +
-      partyHTML(tr('sheet.supplier'), supplierRows, true) +
-      partyHTML(tr('sheet.client'), clientRows, false) +
+      partyHTML(tr('sheet.supplier'), supplierRows, true, 'supplier') +
+      partyHTML(tr('sheet.client'), clientRows, false, 'client') +
     '</div>' +
     '<table class="sheet-table">' +
       '<thead><tr><th class="c-name">' + esc(tr('sheet.colName')) + '</th><th class="c-spec">' + esc(tr('sheet.colSpec')) + '</th><th class="c-qty">' + esc(tr('sheet.colQty')) + '</th><th class="c-price">' + esc(tr('sheet.colPrice')) + '</th><th class="c-amt">' + esc(tr('sheet.colAmount')) + '</th></tr></thead>' +
@@ -7199,9 +7447,9 @@ function renderHistory(){
   var stats = $('hStats');
   if (stats){
     stats.innerHTML =
-      '<div class="stat"><span>' + esc(tr('stats.issued')) + '</span><b>' + count + '<em>' + esc(tr('unit.count')) + '</em></b></div>' +
-      '<div class="stat"><span>' + esc(tr('stats.total')) + '</span><b>' + comma(total) + '<em>' + esc(tr('unit.money').trim()) + '</em></b></div>' +
-      '<div class="stat"><span>' + esc(tr('stats.unpaid')) + '</span><b class="' + (unpaid > 0 ? 'warn' : '') + '">' + comma(unpaid) + '<em>' + esc(tr('unit.money').trim()) + '</em></b></div>';
+      '<div class="stat"><i class="stat-ico" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></i><span>' + esc(tr('stats.issued')) + '</span><b>' + count + '<em>' + esc(tr('unit.count')) + '</em></b></div>' +
+      '<div class="stat"><i class="stat-ico bt-green" aria-hidden="true"><svg class="ic"><use href="#i-wallet"/></svg></i><span>' + esc(tr('stats.total')) + '</span><b>' + comma(total) + '<em>' + esc(tr('unit.money').trim()) + '</em></b></div>' +
+      '<div class="stat"><i class="stat-ico ' + (unpaid > 0 ? 'bt-red' : '') + '" aria-hidden="true"><svg class="ic"><use href="#i-' + (unpaid > 0 ? 'note' : 'check-circle') + '"/></svg></i><span>' + esc(tr('stats.unpaid')) + '</span><b class="' + (unpaid > 0 ? 'warn' : '') + '">' + comma(unpaid) + '<em>' + esc(tr('unit.money').trim()) + '</em></b></div>';
   }
   var list = filteredInvoices();
   var box = $('hList');
@@ -8401,7 +8649,7 @@ function switchTab(tab, silent){
 function exportPNG(inv){
   try {
     var SANS = "Pretendard, -apple-system, 'Hiragino Sans', 'Yu Gothic', 'Microsoft YaHei', 'Noto Sans JP', 'Noto Sans SC', sans-serif";
-    var MONO = "'JetBrains Mono', monospace";
+    var MONO = SANS;   /* 숫자도 같은 산세리프로 (고정폭 글꼴 없음) */
     var INK = '#191F28', INK2 = '#4E5968', MUTED = '#8B95A1';
     var LINE = '#E5E8EB', LINE2 = '#DDE1E6', BAND = '#F2F4F6';
     var BLUE = '#3182F6', RED = '#F04452', GREEN = '#00A854';
@@ -8413,8 +8661,11 @@ function exportPNG(inv){
     var rowH = 48, headH = 34;
     var py = 164, ph = 190, gap = 14;
     var ty = py + ph + 30;
+    /* 합계 카드: 줄 수(할인 포함 여부)에 맞춰 높이를 잡는다 */
+    var lineN = pngBd.total > 0 ? 4 : 2;
+    var bandTop = 36 + (lineN - 1) * 21 + 15;
     var sy = ty + headH + rows * rowH + 28;
-    var sumH = 180;
+    var sumH = bandTop + 40 + 16;
     var H = sy + sumH + 196;
     var scale = 2;
     var canvas = document.createElement('canvas');
@@ -8481,31 +8732,100 @@ function exportPNG(inv){
       return out;
     }
 
+    /* 24단위 아이콘을 획으로 그린다 (arc 없는 path 만 사용) */
+    function drawIco(name, cx, cy, s, color, lw){
+      var k = s / 24;
+      function X(v){ return cx - s / 2 + v * k; }
+      function Y(v){ return cy - s / 2 + v * k; }
+      function line(x1, y1, x2, y2){
+        ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2));
+      }
+      function circle(cxx, cyy, r){
+        var l = cxx - r, rt = cxx + r, t = cyy - r, b = cyy + r;
+        ctx.moveTo(X(cxx), Y(t));
+        ctx.quadraticCurveTo(X(rt), Y(t), X(rt), Y(cyy));
+        ctx.quadraticCurveTo(X(rt), Y(b), X(cxx), Y(b));
+        ctx.quadraticCurveTo(X(l), Y(b), X(l), Y(cyy));
+        ctx.quadraticCurveTo(X(l), Y(t), X(cxx), Y(t));
+      }
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw || Math.max(1, s * 0.085);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (name === 'user'){
+        circle(12, 8.1, 3.6);
+        ctx.moveTo(X(4.8), Y(20.4));
+        ctx.quadraticCurveTo(X(12), Y(13.2), X(19.2), Y(20.4));
+      } else if (name === 'users'){
+        circle(9.6, 8.4, 3.3);
+        ctx.moveTo(X(3.1), Y(20.2));
+        ctx.quadraticCurveTo(X(9.6), Y(13.4), X(16.1), Y(20.2));
+        ctx.moveTo(X(16.6), Y(5.6));
+        ctx.quadraticCurveTo(X(19.4), Y(8.4), X(16.6), Y(11.8));
+      } else if (name === 'box'){
+        line(12, 3.4, 20.1, 7.7); line(20.1, 7.7, 20.1, 16.3); line(20.1, 16.3, 12, 20.6);
+        line(12, 20.6, 3.9, 16.3); line(3.9, 16.3, 3.9, 7.7); line(3.9, 7.7, 12, 3.4);
+        line(3.9, 7.7, 12, 12.1); line(12, 12.1, 20.1, 7.7); line(12, 12.1, 12, 20.6);
+      } else if (name === 'receipt'){
+        line(6.4, 3.6, 17.6, 3.6); line(17.6, 3.6, 17.6, 20.4);
+        line(17.6, 20.4, 15.1, 18.9); line(15.1, 18.9, 13.2, 20.4);
+        line(13.2, 20.4, 12, 19.4); line(12, 19.4, 10.8, 20.4);
+        line(10.8, 20.4, 8.9, 18.9); line(8.9, 18.9, 6.4, 20.4); line(6.4, 20.4, 6.4, 3.6);
+        line(9.2, 8.4, 14.8, 8.4); line(9.2, 11.8, 14.8, 11.8);
+      } else if (name === 'check'){
+        line(5.2, 12.6, 10, 17.4); line(10, 17.4, 19, 7.2);
+      } else if (name === 'sparkle'){
+        ctx.moveTo(X(12), Y(3.6));
+        ctx.quadraticCurveTo(X(13.4), Y(8.6), X(18.4), Y(10));
+        ctx.quadraticCurveTo(X(13.4), Y(11.4), X(12), Y(16.4));
+        ctx.quadraticCurveTo(X(10.6), Y(11.4), X(5.6), Y(10));
+        ctx.quadraticCurveTo(X(10.6), Y(8.6), X(12), Y(3.6));
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
     /* 종이 */
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, W, H);
 
     var typeLabel = typeLabelOf(inv.type);
-    ctx.fillStyle = BLUE;
-    rr(L, 86, 10, 10, 5); ctx.fill();
-    text(typeLabel, L + 20, 98, '800 32px ' + SANS, INK);
-    text(tr('png.subtitle'), L + 20, 122, '500 11px ' + SANS, MUTED);
+    /* 머리: 파란 아이콘 타일 + 문서명 */
+    ctx.fillStyle = '#E8F3FF';
+    rr(L, 74, 42, 42, 14); ctx.fill();
+    drawIco('receipt', L + 21, 95, 22, BLUE, 1.9);
+    text(typeLabel, L + 54, 95, '800 26px ' + SANS, INK);
+    text(tr('png.subtitle'), L + 54, 116, '500 10.5px ' + SANS, MUTED);
 
-    var my = 60;
-    text('No. ' + (inv.number || '—'), R, my, '500 12px ' + MONO, INK2, 'right');
-    text(tr('sheet.issueDate') + ' ' + dateDot(inv.issueDate), R, my + 21, '500 11.5px ' + SANS, MUTED, 'right');
-    if (inv.dueDate) text(tr('sheet.dueDate') + ' ' + dateDot(inv.dueDate), R, my + 42, '500 11.5px ' + SANS, MUTED, 'right');
+    /* 문서번호 파란 알약 */
+    var noTxt = 'No. ' + (inv.number || '—');
+    ctx.font = '700 11.5px ' + SANS;
+    var noW = ctx.measureText(noTxt).width + 36;
+    ctx.fillStyle = '#E8F3FF';
+    rr(R - noW, 48, noW, 25, 12.5); ctx.fill();
+    drawIco('sparkle', R - noW + 13, 60.5, 11, '#1B64DA', 1.6);
+    text(noTxt, R - 12, 64, '700 11.5px ' + SANS, '#1B64DA', 'right');
+
+    var my = 92;
+    text(tr('sheet.issueDate') + ' ' + dateDot(inv.issueDate), R, my, '500 11.5px ' + SANS, MUTED, 'right');
+    if (inv.dueDate) text(tr('sheet.dueDate') + ' ' + dateDot(inv.dueDate), R, my + 21, '500 11.5px ' + SANS, MUTED, 'right');
 
     ctx.fillStyle = LINE;
     ctx.fillRect(L, 140, IW, 1);
 
     var bw = Math.round((IW - gap) * 0.54), bw2 = IW - gap - bw;
 
-    function party(x, y, w, label, list, stampW){
+    function party(x, y, w, label, list, stampW, kind){
       ctx.fillStyle = BAND;
-      rr(x, y, w, ph, 18); ctx.fill();
-      text(label, x + 18, y + 28, '700 10.5px ' + SANS, MUTED);
-      var ry = y + 54;
+      rr(x, y, w, ph, 20); ctx.fill();
+      /* 제목 앞 작은 아이콘 칩 */
+      ctx.fillStyle = '#FFFFFF';
+      rr(x + 16, y + 13, 25, 25, 8); ctx.fill();
+      drawIco(kind === 'client' ? 'users' : 'box', x + 28.5, y + 25.5, 14, kind === 'client' ? '#4F46E5' : BLUE, 1.9);
+      text(label, x + 49, y + 30, '700 10.5px ' + SANS, MUTED);
+      var ry = y + 58;
       var reserve = stampW || 0;
       /* 언어마다 라벨 폭이 달라 값 칸 시작을 라벨에 맞춘다 */
       ctx.font = '600 10px ' + SANS;
@@ -8529,12 +8849,12 @@ function exportPNG(inv){
       [tr('sheet.ceo'), profile.ceo, false],
       [tr('sheet.address'), profile.address, false],
       [tr('sheet.phone'), profile.phone, true]
-    ], 62);
+    ], 62, 'supplier');
     party(L + bw + gap, py, bw2, tr('sheet.client'), [
       [tr('sheet.regNo'), inv.clientBizNo, true],
       [tr('sheet.name'), inv.clientName, false],
       [tr('sheet.phone'), inv.clientContact, true]
-    ], 0);
+    ], 0, 'client');
 
     /* 도장 */
     var sx = L + bw - 46, syS = py + ph - 46;
@@ -8616,38 +8936,42 @@ function exportPNG(inv){
     var pngWords = mcur === 'KRW' ? amountWords(inv.vatMode, t.grand) : tr('cur.refKrw', { amt: won(t.grand) });
     var pngWordsLabel = mcur === 'KRW' ? tr('sheet.wordsLabel') : tr('cur.baseLabel');
 
+    /* 합계 카드: 왼쪽 말표기 + 오른쪽 숫자 카드(파란 합계 띠) */
     ctx.fillStyle = BAND;
-    rr(L, sy, IW, sumH, 18); ctx.fill();
+    rr(L, sy, IW, sumH, 20); ctx.fill();
     text(pngWordsLabel, L + 20, sy + 30, '700 10px ' + SANS, MUTED);
-    var wlines = wrapTo(pngWords, Math.round(IW * 0.5) - 30, 2, '700 12.5px ' + SANS);
+    var wlines = wrapTo(pngWords, Math.round(IW * 0.5) - 34, 2, '700 12.5px ' + SANS);
     for (var wi = 0; wi < wlines.length; wi++){
       text(wlines[wi], L + 20, sy + 56 + wi * 19, '700 12.5px ' + SANS, INK);
     }
     var refTxt = mcur !== 'KRW' ? mcur : '';
     if (scur) refTxt = (refTxt ? refTxt + ' · ' : '') + '≈ ' + curSym(scur) + fxAmtText(scur, invConv(inv, t.grand, scur));
-    if (refTxt) text(cut(refTxt, Math.round(IW * 0.5) - 30, '500 9.5px ' + MONO), L + 20, sy + sumH - 22, '500 9.5px ' + MONO, MUTED);
+    if (refTxt) text(cut(refTxt, Math.round(IW * 0.5) - 34, '600 9.5px ' + SANS), L + 20, sy + sumH - 22, '600 9.5px ' + SANS, MUTED);
 
     var rx0 = L + Math.round(IW * 0.54), rx1 = R - 20;
-    var lny = sy + 30;
+    var wl = rx0 - 14, wr = rx1 + 14;
+    ctx.fillStyle = '#FFFFFF';
+    rr(wl, sy + 14, wr - wl, bandTop + 40 + 2 - 14, 14); ctx.fill();
+    var lny = sy + 36;
     if (pngBd.total > 0){
-      text(cut(tr('t.gross'), rx1 - rx0 - 100, '500 10.5px ' + SANS), rx0, lny, '500 10.5px ' + SANS, INK2);
-      text(sheetMoney(mcur, dispMoney(pngBd.gross, mcur, invRate(inv, mcur))), rx1, lny, '500 11.5px ' + MONO, INK, 'right');
-      lny += 22;
-      text(cut(tr('t.totalDiscount'), rx1 - rx0 - 100, '500 10.5px ' + SANS), rx0, lny, '500 10.5px ' + SANS, INK2);
-      text('-' + sheetMoney(mcur, dispMoney(pngBd.total, mcur, invRate(inv, mcur))), rx1, lny, '500 11.5px ' + MONO, RED, 'right');
-      lny += 22;
+      text(cut(tr('t.gross'), rx1 - rx0 - 100, '600 10.5px ' + SANS), rx0, lny, '600 10.5px ' + SANS, INK2);
+      text(sheetMoney(mcur, dispMoney(pngBd.gross, mcur, invRate(inv, mcur))), rx1, lny, '600 11.5px ' + SANS, INK, 'right');
+      lny += 21;
+      text(cut(tr('t.totalDiscount'), rx1 - rx0 - 100, '600 10.5px ' + SANS), rx0, lny, '600 10.5px ' + SANS, INK2);
+      text('-' + sheetMoney(mcur, dispMoney(pngBd.total, mcur, invRate(inv, mcur))), rx1, lny, '600 11.5px ' + SANS, RED, 'right');
+      lny += 21;
     }
-    text(cut(tr('sheet.supply'), rx1 - rx0 - 100, '500 10.5px ' + SANS), rx0, lny, '500 10.5px ' + SANS, INK2);
-    text(sheetMoney(mcur, disp.supply), rx1, lny, '500 11.5px ' + MONO, INK, 'right');
-    lny += 22;
-    text(cut(vatShort(inv.vatMode), rx1 - rx0 - 100, '500 10.5px ' + SANS), rx0, lny, '500 10.5px ' + SANS, INK2);
-    text(sheetMoney(mcur, disp.vat), rx1, lny, '500 11.5px ' + MONO, INK, 'right');
-    lny += 20;
-    ctx.strokeStyle = LINE2;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(rx0, lny); ctx.lineTo(rx1, lny); ctx.stroke();
-    text(cut(tr('sheet.grand'), rx1 - rx0 - 100, '800 12px ' + SANS), rx0, lny + 30, '800 12px ' + SANS, INK);
-    text(mcur === 'KRW' ? comma(t.grand) + moneyUnitText() : sheetMoney(mcur, disp.grand), rx1, lny + 32, '800 22px ' + MONO, INK, 'right');
+    text(cut(tr('sheet.supply'), rx1 - rx0 - 100, '600 10.5px ' + SANS), rx0, lny, '600 10.5px ' + SANS, INK2);
+    text(sheetMoney(mcur, disp.supply), rx1, lny, '600 11.5px ' + SANS, INK, 'right');
+    lny += 21;
+    text(cut(vatShort(inv.vatMode), rx1 - rx0 - 100, '600 10.5px ' + SANS), rx0, lny, '600 10.5px ' + SANS, INK2);
+    text(sheetMoney(mcur, disp.vat), rx1, lny, '600 11.5px ' + SANS, INK, 'right');
+    /* 파란 합계 띠 */
+    var by = sy + bandTop, bh = 40;
+    ctx.fillStyle = BLUE;
+    rr(wl + 8, by, wr - wl - 16, bh, 12); ctx.fill();
+    text(cut(tr('sheet.grand'), wr - wl - 150, '800 11px ' + SANS), wl + 22, by + 25, '800 11px ' + SANS, 'rgba(255,255,255,.88)');
+    text(mcur === 'KRW' ? comma(t.grand) + moneyUnitText() : sheetMoney(mcur, disp.grand), wr - 22, by + 27, '800 20px ' + SANS, '#FFFFFF', 'right');
 
     /* 비고 */
     var my2 = sy + sumH + 34;
