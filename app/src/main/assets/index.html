@@ -709,6 +709,7 @@ textarea.input{resize:vertical;min-height:66px;line-height:1.5;}
   font-weight:800;
   color:var(--ink);
 }
+.trow.disc b{color:var(--stamp);}
 .trow.grand b{font-size:19px;font-weight:700;letter-spacing:-.02em;}
 .korean{
   margin-top:10px;
@@ -1160,6 +1161,7 @@ body[data-tab="create"] .actionbar{display:flex;}
 .sheet-lines{min-width:0;}
 .sl{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:var(--ink-3);padding:3px 0;border-bottom:1px dotted var(--line-2);}
 .sl b{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
+.sl.disc b{color:var(--stamp);}
 .sl.grand{border-bottom:0;border-top:2px solid var(--ink);margin-top:3px;padding-top:5px;font-size:10.5px;font-weight:800;color:var(--ink);}
 .sl.grand b{font-size:13.5px;font-weight:700;}
 .sheet-cur{display:flex;flex-wrap:wrap;gap:1px 10px;margin-top:5px;font-family:var(--mono);font-size:8.5px;color:var(--ink-3);letter-spacing:-.01em;}
@@ -1716,6 +1718,8 @@ body[data-tab="create"] .toast{bottom:calc(102px + env(safe-area-inset-bottom));
         </label>
       </div>
       <div class="totals">
+        <div class="trow" id="tGrossRow" hidden><span data-i18n="t.gross">정가 합계</span><b id="tGross">0원</b></div>
+        <div class="trow disc" id="tDiscRow" hidden><span data-i18n="t.totalDiscount">총 할인</span><b id="tDisc">0원</b></div>
         <div class="trow"><span data-i18n="t.supply">공급가액</span><b id="tSupply">0원</b></div>
         <div class="trow"><span id="tVatLabel" data-i18n="t.vat10">부가세 (10%)</span><b id="tVat">0원</b></div>
         <div class="trow grand"><span data-i18n="t.grand">합계금액</span><b id="tGrand">0원</b></div>
@@ -2051,6 +2055,8 @@ ko: {
   'fx.aria.usdRmb': '1달러 위안 환율',
   'fx.foldAria': '환율 환산 접기',
   't.supply': '공급가액',
+  't.gross': '정가 합계',
+  't.totalDiscount': '총 할인',
   't.vat10': '부가세 (10%)',
   't.vatIncl': '부가세 (포함)',
   't.vatExempt': '면세',
@@ -2358,6 +2364,8 @@ en: {
   'fx.aria.usdRmb': 'RMB per USD',
   'fx.foldAria': 'Collapse the currency converter',
   't.supply': 'Supply',
+  't.gross': 'Original',
+  't.totalDiscount': 'Total discount',
   't.vat10': 'VAT (10%)',
   't.vatIncl': 'VAT (included)',
   't.vatExempt': 'Tax free',
@@ -2665,6 +2673,8 @@ ja: {
   'fx.aria.usdRmb': '1ドルの元為替',
   'fx.foldAria': '為替換算を折りたたむ',
   't.supply': '供給価額',
+  't.gross': '定価小計',
+  't.totalDiscount': '割引合計',
   't.vat10': '消費税 (10%)',
   't.vatIncl': '消費税 (込)',
   't.vatExempt': '免税',
@@ -2972,6 +2982,8 @@ zh: {
   'fx.aria.usdRmb': '1美元兑人民币',
   'fx.foldAria': '折叠汇率换算',
   't.supply': '不含税金额',
+  't.gross': '原价小计',
+  't.totalDiscount': '总折扣',
   't.vat10': '税额 (10%)',
   't.vatIncl': '税额 (含)',
   't.vatExempt': '免税',
@@ -3279,6 +3291,8 @@ es: {
   'fx.aria.usdRmb': 'RMB por USD',
   'fx.foldAria': 'Contraer el conversor',
   't.supply': 'Base imponible',
+  't.gross': 'Subtotal orig.',
+  't.totalDiscount': 'Descuento total',
   't.vat10': 'IVA (10%)',
   't.vatIncl': 'IVA (incluido)',
   't.vatExempt': 'Exento',
@@ -3586,6 +3600,8 @@ fr: {
   'fx.aria.usdRmb': 'RMB pour 1 USD',
   'fx.foldAria': 'Réduire le convertisseur',
   't.supply': 'Total HT',
+  't.gross': 'Sous-total brut',
+  't.totalDiscount': 'Remise totale',
   't.vat10': 'TVA (10 %)',
   't.vatIncl': 'TVA (incluse)',
   't.vatExempt': 'Exonéré',
@@ -3893,6 +3909,8 @@ de: {
   'fx.aria.usdRmb': 'RMB je USD',
   'fx.foldAria': 'Währungsrechner einklappen',
   't.supply': 'Nettobetrag',
+  't.gross': 'Urspr. Zwischensumme',
+  't.totalDiscount': 'Gesamtrabatt',
   't.vat10': 'MwSt. (10 %)',
   't.vatIncl': 'MwSt. (enthalten)',
   't.vatExempt': 'Steuerfrei',
@@ -4658,6 +4676,32 @@ function totalsFromSum(vatMode, sum){
 }
 function calcTotals(vatMode, items){
   return totalsFromSum(vatMode, itemsSum(items));
+}
+/* 할인 내역: 정가 합계(어떤 할인도 붙기 전) · 품목별 할인 합 · 문서 전체 할인 합 · 총 할인.
+   할인이 없으면 total 0 이라 합계 칸에 추가 줄을 그리지 않는다. */
+function discountBreakdown(items){
+  var gross = Math.round(normalGross(items));
+  var base = normalNet(items);
+  var item = gross - base;
+  if (!(item > 0)) item = 0;
+  var inv = 0;
+  (items || []).forEach(function(it){
+    if (normKind(it && it.kind) !== 'discount') return;
+    var amt = Math.abs(itemAmount(it, base));
+    if (amt > 0) inv += amt;
+  });
+  item = Math.round(item);
+  inv = Math.round(inv);
+  return { gross: gross, item: item, invoice: inv, total: item + inv };
+}
+/* 원화 금액을 표시 통화 값으로 (정가 합계·총 할인 줄). rate 는 1단위=몇 원 */
+function dispMoney(krw, cur, rate){
+  var c = curCode(cur);
+  var v = fxNum(krw);
+  if (c === 'KRW') return Math.round(v);
+  var per = fxNum(rate) > 0 ? fxNum(rate) : fxPer(fx.rates)[c];
+  if (!(per > 0)) return Math.round(v);
+  return fxRound(c, v / per);
 }
 
 /* ---------------- storage ---------------- */
@@ -6628,6 +6672,7 @@ function updateTotals(){
     base += lineNet(rowLine(rows[i]));
   }
   var sum = 0;
+  var dbItems = [];
   for (i = 0; i < rows.length; i++){
     row = rows[i];
     kind = rowKind(row);
@@ -6635,7 +6680,9 @@ function updateTotals(){
     p = num(row.querySelector('[data-f="price"]').value);
     var rl = kind === 'normal' ? rowLine(row) : null;
     if (kind === 'normal') syncDiscSteps(row);
-    var a = itemAmount(rl || { kind: kind, qty: q, price: p, discountMode: rowDiscMode(row) }, base);
+    var ritem = rl || { kind: kind, qty: q, price: p, discountMode: rowDiscMode(row) };
+    dbItems.push(ritem);
+    var a = itemAmount(ritem, base);
     sum += a;
     var cell = row.querySelector('[data-role="amount"]');
     if (cell) cell.textContent = kind === 'service' ? tr('sheet.free') : comma(a);
@@ -6679,6 +6726,15 @@ function updateTotals(){
   var cur = fxMainCur();
   var disp = curDispTotals(t, cur);
   if ($('tSupply')) $('tSupply').textContent = moneyFor(cur, disp.supply);
+  /* 할인이 있으면 공급가액 위에 정가 합계와 총 할인을 보여 준다 (없으면 그대로) */
+  var bd = discountBreakdown(dbItems);
+  var hasDisc = bd.total > 0;
+  if ($('tGrossRow')) $('tGrossRow').hidden = !hasDisc;
+  if ($('tDiscRow')) $('tDiscRow').hidden = !hasDisc;
+  if (hasDisc){
+    if ($('tGross')) $('tGross').textContent = moneyFor(cur, dispMoney(bd.gross, cur));
+    if ($('tDisc')) $('tDisc').textContent = '-' + moneyFor(cur, dispMoney(bd.total, cur));
+  }
   if ($('tVat')) $('tVat').textContent = moneyFor(cur, disp.vat);
   if ($('tVatLabel')) $('tVatLabel').textContent = vatLabel(state.form.vatMode);
   if ($('tGrand')) $('tGrand').textContent = moneyFor(cur, disp.grand);
@@ -6828,6 +6884,7 @@ function sheetHTML(inv){
   var t = calcTotals(inv.vatMode, inv.items);
   var items = inv.items || [];
   var base = normalNet(items);
+  var bd = discountBreakdown(items);
   var rows = items.map(function(it){
     var kind = normKind(it.kind);
     var tag = kind === 'service' ? '<span class="tag tag-svc">' + esc(tr('kind.service')) + '</span>' :
@@ -6864,6 +6921,13 @@ function sheetHTML(inv){
   var scur = sraw ? curCode(sraw) : '';
   if (scur === mcur) scur = '';
   var disp = curDispTotals(t, mcur, invRate(inv, mcur));
+  /* 할인이 있을 때만 정가 합계·총 할인 줄을 더한다 (할인 없으면 그대로) */
+  var discLines = '';
+  if (bd.total > 0){
+    discLines =
+      '<div class="sl"><span>' + esc(tr('t.gross')) + '</span><b>' + esc(sheetMoney(mcur, dispMoney(bd.gross, mcur, invRate(inv, mcur)))) + '</b></div>' +
+      '<div class="sl disc"><span>' + esc(tr('t.totalDiscount')) + '</span><b>-' + esc(sheetMoney(mcur, dispMoney(bd.total, mcur, invRate(inv, mcur)))) + '</b></div>';
+  }
   var words = mcur === 'KRW' ? amountWords(inv.vatMode, t.grand) : tr('cur.refKrw', { amt: won(t.grand) });
   var wordsLabel = mcur === 'KRW' ? tr('sheet.wordsLabel') : tr('cur.baseLabel');
   var curLine = '';
@@ -6897,6 +6961,7 @@ function sheetHTML(inv){
     '<div class="sheet-sum">' +
       '<div class="sheet-kor"><span class="kor-label">' + esc(wordsLabel) + '</span><span class="kor-text">' + esc(words) + '</span></div>' +
       '<div class="sheet-lines">' +
+        discLines +
         '<div class="sl"><span>' + esc(tr('sheet.supply')) + '</span><b>' + esc(sheetMoney(mcur, disp.supply)) + '</b></div>' +
         '<div class="sl"><span>' + esc(vatShort(inv.vatMode)) + '</span><b>' + esc(sheetMoney(mcur, disp.vat)) + '</b></div>' +
         '<div class="sl grand"><span>' + esc(tr('sheet.grand')) + '</span><b>' + esc(sheetMoney(mcur, disp.grand)) + '</b></div>' +
@@ -8251,6 +8316,7 @@ function exportPNG(inv){
     var W = 900, L = 56, R = W - 56, IW = R - L;
     var items = inv.items || [];
     var pngBase = normalNet(items);
+    var pngBd = discountBreakdown(items);
     var rows = Math.max(items.length, MIN_ROWS);
     var rowH = 46, headH = 30;
     var H = 156 + 200 + 28 + headH + rows * rowH + 300;
@@ -8467,8 +8533,15 @@ function exportPNG(inv){
       text(lines[li], L, dy + 18 + li * 17, '500 11.5px ' + SANS, '#41414A');
     }
 
-    var tl = dy;
+    var tl = dy + (pngBd.total > 0 ? 38 : 0);
     var tlx = R - 172;
+    /* 할인이 있으면 공급가액 위에 정가 합계·총 할인 */
+    if (pngBd.total > 0){
+      text(cut(tr('t.gross'), 150, '500 10.5px ' + SANS), tlx, tl - 38, '500 10.5px ' + SANS, '#8A8578');
+      text(sheetMoney(mcur, dispMoney(pngBd.gross, mcur, invRate(inv, mcur))), R, tl - 38, '500 11px ' + MONO, '#18181B', 'right');
+      text(cut(tr('t.totalDiscount'), 150, '500 10.5px ' + SANS), tlx, tl - 19, '500 10.5px ' + SANS, '#8A8578');
+      text('-' + sheetMoney(mcur, dispMoney(pngBd.total, mcur, invRate(inv, mcur))), R, tl - 19, '500 11px ' + MONO, '#C83E37', 'right');
+    }
     text(cut(tr('sheet.supply'), 150, '500 10.5px ' + SANS), tlx, tl, '500 10.5px ' + SANS, '#8A8578');
     text(sheetMoney(mcur, disp.supply), R, tl, '500 11px ' + MONO, '#18181B', 'right');
     text(cut(vatShort(inv.vatMode), 150, '500 10.5px ' + SANS), tlx, tl + 19, '500 10.5px ' + SANS, '#8A8578');
@@ -8971,6 +9044,8 @@ if (typeof globalThis !== 'undefined' && globalThis.__invoiceTest){
     pctText: pctText,
     normalGross: normalGross,
     normalNet: normalNet,
+    discountBreakdown: discountBreakdown,
+    dispMoney: dispMoney,
     lineGross: lineGross,
     lineDiscount: lineDiscount,
     lineNet: lineNet,
