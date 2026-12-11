@@ -1640,9 +1640,18 @@ body[data-tab="create"] .toast{bottom:calc(104px + env(safe-area-inset-bottom));
   .brand h1{font-size:16px;}
   .block{padding:16px 14px 18px;border-radius:20px;}
 }
+@media (max-width:430px){
+  .sheet-sum{grid-template-columns:minmax(0,1fr);}
+}
 @media (max-width:370px){
   .parties{grid-template-columns:minmax(0,1fr);}
-  .sheet-sum{grid-template-columns:minmax(0,1fr) minmax(0,132px);}
+  .sheet-table{font-size:10px;}
+  .sheet-table th{padding:8px 4px;font-size:9.5px;}
+  .sheet-table td{padding:9px 4px;height:28px;font-size:10.5px;}
+  .sheet-table .c-name{width:33%;}
+  .sheet-table .c-spec{width:13%;}
+  .sheet-table .c-price{width:21%;}
+  .sheet-table .c-amt{width:22%;}
   .stat b{font-size:13px;}
   .hamount{font-size:16px;}
   .support-card{padding:22px 16px 16px;}
